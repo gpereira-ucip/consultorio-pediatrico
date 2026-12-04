@@ -3,7 +3,7 @@
 App de Gonzalo Gabriel Pereira (pediatra) para escribir evoluciones en la historia clínica del consultorio. Un único HTML sin conexión que se abre en una pestaña al lado del sistema de turnos; se copia el texto generado y se pega en la HC.
 
 ## Estado
-- Versión actual: 1.5.24 (03/12/2026)
+- Versión actual: 1.6.0 (04/12/2026)
 - Archivo de la app: `index.html` de este artifact (es el código fuente completo; no hay build).
 
 ## Qué hace (v1.0.0)
@@ -88,6 +88,7 @@ App de Gonzalo Gabriel Pereira (pediatra) para escribir evoluciones en la histor
 ## Identidad visual
 - **Rediseño v1.5.0 (pedido directo de Gonzalo, 13/11/2026; reemplaza lo anterior):** un solo logo, dibujado en SVG (`<symbol id="logo">`: corazón con pulso sobre degradé verde azulado), en el encabezado y la pantalla de inicio. Sin dibujos en pestañas ni en Control / Intercurrencia / Apto (íconos de línea del sprite). Los logos viejos (niño rompecabezas, figura collage) se quitaron.
 - Paleta (v1.5.1, pedido de Gonzalo: azul y fondo blanco, sin verde agua): fondo #fff, tarjetas #fff con borde #e2e9ef, acento azul #1d4ed8 (oscuro #1e3a8a), coral #e8604c (intercurrencia), cálido #c9733f (apto), texto #14232f. Una sola tipografía: Inter embebida (se sacó Lora). Estilos nuevos al final del `<style>` (sección «Rediseño v1.5.0»).
+- **Pulido integral v1.6.0 (pedido directo de Gonzalo, 04/12/2026):** último bloque `<style>` del `<head>` (comentario «v1.6.0: pulido integral») y un `<script>` al final del `<body>`. El color de la pestaña activa vive en `html[data-tab]` (lo pone un MutationObserver sobre `#tabs`) y define `--tab`/`--tabbg`: franja superior de la ficha del paciente, píldora de edad, ícono lleno de las tarjetas abiertas y ícono del título. Barra de copiar como dock flotante (≥601 px). Rótulos en tipo oración (sin `text-transform:uppercase`). Íconos nuevos del sprite: i-luna, i-diente, i-pantalla, i-libro, i-mas, i-columnas, i-plegar, i-desplegar. Botón «Abrir todo / Plegar todo» (`.secTools`) en Control e Intercurrencia. Celular: encabezado en una fila (sin botón compacto), pestañas con desvanecido a la derecha y autodeslizamiento a la activa, fecha/edad en grilla de 2 y mediciones/signos vitales en 4 columnas. Para estilos nuevos, seguir agregando al final de ese bloque y respetar estos tokens.
 - Signos vitales separados de las mediciones: dos bloques `.grp` dentro de `.meds` («Mediciones»: peso, talla, PC, PN, EG; «Signos vitales»: T, FC, FR, SatO₂, TA). Los ids no cambiaron.
 
 ## Reglas de trabajo
@@ -227,6 +228,7 @@ Al aprobar, la primera sería la 1.
 - v1.4.59 Superficie corporal: fórmula de Mosteller RD, «Simplified calculation of body-surface area», N Engl J Med 1987;317:1098 (PMID 3657876), confirmada por búsqueda web (no pude abrir el artículo original); verificado con 170 cm y 70 kg = 1,82 m².
 
 ## Historial
+- 1.6.0 (04/12/2026) — Pedido de Gonzalo: mejora estética integral y más funcional (ver «Identidad visual»). Solo interfaz: texto generado idéntico al de 1.5.24 (comparado en 10 combinaciones de sexo y edad para control, intercurrencia, apto y percentilos). Probado con Playwright: autodiagnóstico 1487 comprobaciones sin fallas, sin errores de consola, sin scroll horizontal en las 7 pestañas a 1440, 390 y 360 px, tema claro y oscuro.
 - 1.5.24 (03/12/2026): ítems 37-38 (parcial) — `ALERTA.urti`: banderas rojas y derivación de la urticaria (SAP, Comité Nacional de Alergia, Arch Argent Pediatr 2021;119(2):S54-S66). Contenido clínico → pendiente de revisión médica. Probado con Playwright (1440/390 px, sin errores de consola ni scroll horizontal; autodiagnóstico 1487 comprobaciones sin fallas). No cambia el texto generado.
 - 1.5.23 (02/12/2026): ítem 37 (parcial) — `ALERTA.escab`: banderas rojas de la escabiosis (SAP, Comité de Dermatología Pediátrica, «Escabiosis», sap.org.ar, cita Arch Argent Pediatr 2001;99(1):69-73). Contenido clínico → pendiente de revisión médica. Probado con Playwright (RN a 14 años, ambos sexos, 3 modos, 1440/390 px, sin errores; autodiagnóstico 1486 comprobaciones sin fallas). No cambia el texto generado.
 - 1.5.22 (01/12/2026): ítems 37-38 (parcial) — `ALERTA.celul`: banderas rojas y derivación de la celulitis (SAP, Infecciones de piel y partes blandas en pediatría, Parte 2, Arch Argent Pediatr 2014;112(2):183-191: complicaciones, hemocultivos, indicaciones de incisión y drenaje, celulitis complicada, necrotizante). Contenido clínico → pendiente de revisión médica: confirmar la redacción contra el consenso (no se cargaron dosis). Probado con Playwright (1440/390 px, sin errores de consola ni scroll horizontal; autodiagnóstico 1485 comprobaciones sin fallas). No cambia el texto generado.
