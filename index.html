@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.7.0 (2026-12-07)
+  VERSION: 1.7.1 (2026-12-08)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.7.1 — Signos vitales: FC y FR se marcan en color si están fuera del rango normal para la edad (PALS 2020), con botón «＋ agregar» para sumar «taquicardia / taquipnea para la edad» a datos positivos (no se agrega solo). Fiebre en menores de 3 meses: aviso con acceso directo a los criterios de bajo riesgo de la SAP (2017). Vacunas: recordatorios de antigripal según la época del año, vacunas de la madre en el embarazo y de los convivientes en los primeros 6 meses, y vacuna contra el dengue según edad (nueva casilla «departamento priorizado para dengue»).
   1.7.0 — Escalas clínicas en Intercurrencia (tarjeta nueva, se abre sola según el cuadro): Westley (laringitis), Pulmonary Score con SatO2 (crisis asmática), McIsaac (faringitis), evaluación de la hidratación A/B/C del MSAL con el plan A, B o C calculado por peso (diarrea), y Glasgow modificado (TEC). Cuando una escala está completa, sale en el examen físico (reemplaza «Score de Westley: 0-2» y «Glasgow 15/15» de la plantilla); si no se usa, el texto no cambia. Ficha del paciente plegable (recuerda la elección). Botón de calculadoras en el encabezado. Encabezado que entra en una fila de 900 a 1440 px. Vacunas y signos vitales más legibles en el celular.
   1.6.1 — Ítem 37 (parcial): banderas rojas y derivación de la dermatitis del pañal en pantalla (SAP, Comité de Dermatología). No cambia el texto generado.
   1.6.0 — Pulido estético integral (pedido de Gonzalo): ficha del paciente con franja del color de la pestaña (azul Control, coral Intercurrencia, cálido Apto) y edad destacada; barra de copiar flotante; secciones abiertas con ícono lleno; rótulos sin mayúsculas sostenidas; íconos propios en lugar de emojis en el interrogatorio; botón «Abrir todo / Plegar todo» en Control e Intercurrencia; en el celular, encabezado en una fila, pestañas que se deslizan solas a la activa y mediciones en 4 columnas. No cambia el texto generado.
@@ -288,7 +289,7 @@ html[data-tema="oscuro"] ::selection{background:#2e5fd6;color:#fff}
 #fichaBtn .i{width:14px;height:14px}
 #fichaRes{display:none}
 #ficha.fold{padding-top:16px!important;padding-bottom:12px!important}
-#ficha.fold>*:not(#fichaBtn):not(#fichaRes):not(#valTxt){display:none!important}
+#ficha.fold>*:not(#fichaBtn):not(#fichaRes):not(#valTxt):not(#svBox){display:none!important}
 #ficha.fold #fichaRes{display:block;width:100%;text-align:left;background:none;border:0;padding:2px 110px 2px 2px;font:500 15px/1.35 var(--font);color:var(--ink);cursor:pointer}
 #ficha.fold #fichaRes b{font-weight:700}
 #ficha.fold #fichaRes .ps-x{color:var(--muted);font-weight:500}
@@ -325,6 +326,16 @@ html[data-tema="oscuro"] .esctabs button.done::before{box-shadow:none}
 @media(min-width:601px){header .wrap.topbar{max-width:1240px}}
 @media(min-width:601px){header .wrap.topbar{padding-left:16px;padding-right:16px;box-sizing:border-box}}
 @media(min-width:601px){body.compact .brand{font-size:0;gap:0}body.compact #nuevo .lbl-l{display:none}body.compact nav.tabs button[data-t]{padding-left:10px;padding-right:10px}}
+/* v1.7.1: signos vitales por edad, fiebre en menores de 3 meses, recordatorios de vacunas */
+input.n.fuera{border-color:var(--coral)!important;background:var(--coralbg)!important;color:#9b3a2f}
+#svBox{margin-top:10px;border-color:#ecc9a6;background:var(--warnbg)}
+#svBox .sv3m{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--coralbg);border:1px solid #f0b8ab;font-size:13.5px;line-height:1.45}
+#svBox ul+.sv3m{margin-top:8px}
+#vExtra{margin:10px 0}
+#vExtra li{display:block;line-height:1.5}
+html[data-tema="oscuro"] input.n.fuera{color:#ffb3a6}
+html[data-tema="oscuro"] #svBox{border-color:#5a4426}
+html[data-tema="oscuro"] #svBox .sv3m{border-color:#6b3a31}
 </style>
 </head>
 <body>
@@ -393,6 +404,7 @@ html[data-tema="oscuro"] .esctabs button.done::before{box-shadow:none}
     </div></div>
   </div>
   <div id="valTxt" class="alert hidden" role="status" aria-live="polite"></div>
+  <div id="svBox" class="crecbox hidden" role="status" aria-live="polite"></div>
   <div id="crecTxt" class="crecbox hidden" role="status" aria-live="polite"></div>
   <details style="margin-top:10px"><summary>Nombre y DNI (solo para recetas, constancias y curvas)</summary>
     <div class="row" style="margin-top:6px">
@@ -741,10 +753,12 @@ html[data-tema="oscuro"] .esctabs button.done::before{box-shadow:none}
   <section class="card">
     <div class="row">
       <label class="chk"><input type="checkbox" id="vZona"> Reside en zona de riesgo (fiebre amarilla / FHA)</label>
+      <label class="chk"><input type="checkbox" id="vDengue"> Reside en un departamento priorizado para dengue</label>
       <label class="chk"><input type="checkbox" id="vPrevias"> Mostrar dosis previas (verificar carnet)</label>
     </div>
     <div class="row" style="margin-top:6px;gap:8px;align-items:center"><button type="button" class="btn sec sm" id="vRecPrev">✓ Carnet al día: tildar todas las previas como recibidas</button><button type="button" class="linkbtn" id="vRecClear">borrar tildes</button><span class="hint" id="vRecInfo"></span></div>
     <div id="vMsg"></div>
+    <div id="vExtra" class="crecbox hidden" role="status"></div>
     <table class="vac"><thead><tr><th><span class="sr">Aplicada</span></th><th>Vacuna</th><th>Dosis</th><th>Edad</th><th>Estado</th><th class="thRec" title="Tildá las dosis que figuran en el carnet">Ya recibida</th></tr></thead><tbody id="vTabla"></tbody></table>
   </section>
   <section class="card">
@@ -1127,7 +1141,7 @@ html[data-tema="oscuro"] .esctabs button.done::before{box-shadow:none}
 
 <script>
 "use strict";
-const VERSION = "1.7.0";
+const VERSION = "1.7.1";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -3368,6 +3382,10 @@ const FUENTES = [
   ["Smith SR, Baty JD, Hodge D. Validation of the pulmonary score. Acad Emerg Med 2002;9:99-104; tabla y gravedad con SatO2 de SEUP, Protocolos 4.ª ed., «Crisis asmática»","2024","Escalas clínicas: Pulmonary Score","v1.7.0 (07/12/2026)"],
   ["McIsaac WJ y col. A clinical score to reduce unnecessary antibiotic use in patients with sore throat. CMAJ 1998;158:75-83 (calculadora del Manual MSD)","1998","Escalas clínicas: puntaje de McIsaac","v1.7.0 (07/12/2026)"],
   ["Manual MSD para profesionales, «Escala del coma de Glasgow modificada para lactantes y niños» (adaptada de Davis RJ y col., 1985)","2025","Escalas clínicas: Glasgow modificado","v1.7.0 (07/12/2026)"],
+  ["American Heart Association, PALS 2020: frecuencia cardíaca (despierto) y respiratoria normales por edad (tabla reproducida por San Francisco EMS Agency, protocolo 14.1, 2025)","2020","Signos vitales fuera de rango para la edad (pantalla y botón «＋ agregar»)","v1.7.1 (08/12/2026)"],
+  ["SAP, Consenso para el uso adecuado de antibióticos en el niño menor de 36 meses con fiebre sin foco de infección evidente, Arch Argent Pediatr 2017;115 Supl 2:S27-S37","2017","Aviso de fiebre en menores de 3 meses","v1.7.1 (08/12/2026)"],
+  ["Ministerio de Salud de la Nación, argentina.gob.ar/salud/vacunas/antigripal y glosario «gripe» (vacunas en el embarazo, convivientes de prematuros < 1500 g); campaña antigripal 2026 iniciada el 11/03/2026","2026","Recordatorios de vacunas: antigripal, embarazo y convivientes","v1.7.1 (08/12/2026)"],
+  ["Ministerio de Salud de la Nación, distribución de la vacuna contra el dengue (argentina.gob.ar/node/490259, 21/01/2026): Qdenga, 15-39 años en departamentos priorizados, 2 dosis separadas por 3 meses; ANMAT desde los 4 años","2026","Recordatorio de vacuna contra el dengue","v1.7.1 (08/12/2026)"],
   ["Plantillas propias de evoluciones e historia clínica del Dr. Pereira","2026","Cuadros de intercurrencia originales y sus dosis (pendientes de revisión médica)","v1.0.0 (06/11/2026)"]
 ];
 function renderFuentes(){ const ul=$("fuentesList"); if(ul) ul.innerHTML = FUENTES.map(f=>"<li><b>"+mfEsc(f[0])+"</b><span>Referencia: "+mfEsc(f[1])+" · Se usa en: "+mfEsc(f[2])+" · Cargada en la app: "+mfEsc(f[3])+"</span></li>").join(""); }
@@ -3397,10 +3415,10 @@ function update(){
   $("imcTxt").textContent = (p&&t&&e&&e.months>=24)? "IMC "+fmtN(p/((t/100)**2)) : "";
   $("gananciaTxt").textContent = ganancia();
   $("blancoTxt").textContent = blanco();
-  renderVac();
+  renderVac(); if(window.renderVacExtra) renderVacExtra();
   const eRN=edad(); $("pnL").classList.toggle("hidden", !!(eRN && eRN.days>60) && !$("pn").value && !esPrem());
   renderPrem(); renderPesq(); renderSD(); renderEsc();
-  validar(); renderCrec(); psActualizar();
+  validar(); renderCrec(); if(window.renderSV) renderSV(); psActualizar();
   if(cB && !cDxDirty) $("cDx").value = dxControlAuto();
   $("cDxReset").classList.toggle("hidden", !cDxDirty); $("cDxHint").textContent = cDxDirty? "Editada a mano (ya no se actualiza sola)." : "Se arma sola con percentilos, pautas madurativas y vacunas; escribí encima para cambiarla.";
   if($("sumDx")) $("sumDx").textContent = $("cDx").value;
@@ -4101,7 +4119,8 @@ async function autodiag(){
       ok(escTotal("pulm")===4, "Pulmonary Score 4"); ok(escTotal("glas")===15 && /^Glasgow 15\/15 \(O4 V5 M6\)/.test(escLinea("glas")), "Glasgow 15");
       ok(escTotal("desh")==="B", "hidratación MSAL: 3 signos B = plan B");
       escS.desh={sed:2,ori:2,asp:0,ojo:1,boc:0,res:0,pli:0,fon:0,pul:0,rel:0}; ok(escTotal("desh")==="C", "hidratación MSAL: 2 signos C = plan C");
-      escS={}; ok(efConEsc("x")==="x", "sin escalas el examen físico no cambia"); escS=bk; } $("hsPeso").value=""; calcHS(); ok(Math.abs(Phi(0)-0.5)<1e-6 && Math.abs(Phi(1.881)-0.97)<0.001, "Phi");
+      escS={}; ok(efConEsc("x")==="x", "sin escalas el examen físico no cambia"); escS=bk; }
+    if(window.svGrupo){ ok(svGrupo({days:10,months:0}).fc[1]===205 && svGrupo({days:200,months:6}).fr[0]===30 && svGrupo({days:900,months:30}).fc[0]===98 && svGrupo({days:3000,months:100}).fr[1]===25 && svGrupo({days:6000,months:200}).fc[1]===100, "rangos PALS por edad"); } $("hsPeso").value=""; calcHS(); ok(Math.abs(Phi(0)-0.5)<1e-6 && Math.abs(Phi(1.881)-0.97)<0.001, "Phi");
     ok(BP_T.v.length===17 && BP_T.m.length===17 && BP_T.v.every(r=>r.length===6 && r.every(c=>c.length===7)), "tabla de presión arterial incompleta");
     ok(BP_T.v.every(r=>r[0].every((x,i)=>x<r[1][i] && r[1][i]<r[2][i])) && BP_T.m.every(r=>r[3].every((x,i)=>x<r[4][i] && r[4][i]<r[5][i])), "presión arterial: P50 < P90 < P95");
     ok(dm(sumar(new Date(2026,11,28),10))==="07/01", "suma de fechas"); const rr=parseMedLinea("12/3 7,2kg 66cm", new Date(2026,10,11)); ok(rr && rr.w===7.2 && rr.h===66, "lector de mediciones");
@@ -4155,6 +4174,66 @@ function bkAplicar(reemplazar){ const o=BK; if(!o) return; let nf=0, np=0;
   saveSettings(); mfSave(); plSave(); $("fmtBar").value=$("sEnc").value; $("sInicioChk").checked=$("sInicio").value!=="no"; aplicarTema(); aplicarCompacto(); aplicarZoom(); usoResumen(); update();
   BK=null; $("bkBox").classList.add("hidden"); toast((reemplazar? "Respaldo restaurado: " : "Respaldo agregado: ")+nf+" frases y "+np+" plantillas"); }
 $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(true);
+</script>
+<script>/* v1.7.1: signos vitales por edad (PALS), fiebre en menores de 3 meses y recordatorios de vacunas. Solo en pantalla; al texto va únicamente lo que se agrega con «＋ agregar».
+   Fuentes (verificadas 08/12/2026):
+   - FC despierto y FR normales por edad: American Heart Association, PALS 2020 (tabla tal como la reproduce el San Francisco EMS Agency, protocolo 14.1, 2025).
+   - Fiebre sin foco en < 3 meses: SAP, Consenso para el uso adecuado de antibióticos en el niño menor de 36 meses con fiebre sin foco, Arch Argent Pediatr 2017;115 Supl 2:S27-S37.
+   - Antigripal: MSAL, argentina.gob.ar/salud/vacunas/antigripal (embarazadas: cualquier trimestre; dTpa desde la semana 20; VSR semanas 32 a 36,6) y glosario «gripe» (convivientes de recién nacidos prematuros < 1500 g). Campaña 2026 iniciada el 11/03/2026; circulación viral en aumento entre abril y julio (MSAL).
+   - Dengue: MSAL, noticia del 21/01/2026 (argentina.gob.ar/node/490259): Qdenga, 15 a 39 años en departamentos priorizados de NOA, NEA y Centro, por etapas desde 15-19 años; 2 dosis separadas por 3 meses; ANMAT desde los 4 años. */
+(function(){
+  const PALS=[ {h:1,  n:"neonato",          fc:[100,205], fr:[30,53]},
+               {h:12, n:"lactante",         fc:[100,190], fr:[30,53]},
+               {h:36, n:"1-2 años",         fc:[98,140],  fr:[22,37]},
+               {h:72, n:"3-5 años",         fc:[80,120],  fr:[20,28]},
+               {h:144,n:"6-11 años",        fc:[75,118],  fr:[18,25]},
+               {h:1e9,n:"12 años o más",    fc:[60,100],  fr:[12,20]} ];
+  function grupo(e){ if(!e) return null; if(e.days!==undefined && e.days<28) return PALS[0]; return PALS.slice(1).find(g=>e.months<g.h) || PALS[5]; }
+  function svFuera(){ const e=edad(), g=grupo(e), out=[]; if(!g) return out;
+    const fc=num("fcard"), fr=num("fr"), t=num("temp");
+    if(fc!==null && fc>20 && fc<300){ if(fc>g.fc[1]) out.push({k:"fc", t:`FC ${fc} lpm: alta para la edad`, f:`taquicardia para la edad (FC ${fc} lpm)`, r:`${g.fc[0]}-${g.fc[1]}`});
+      else if(fc<g.fc[0]) out.push({k:"fc", t:`FC ${fc} lpm: baja para la edad`, f:`bradicardia para la edad (FC ${fc} lpm)`, r:`${g.fc[0]}-${g.fc[1]}`}); }
+    if(fr!==null && fr>3 && fr<150){ if(fr>g.fr[1]) out.push({k:"fr", t:`FR ${fr} rpm: alta para la edad`, f:`taquipnea para la edad (FR ${fr} rpm)`, r:`${g.fr[0]}-${g.fr[1]}`});
+      else if(fr<g.fr[0]) out.push({k:"fr", t:`FR ${fr} rpm: baja para la edad`, f:`bradipnea para la edad (FR ${fr} rpm)`, r:`${g.fr[0]}-${g.fr[1]}`}); }
+    return out; }
+  window.svFuera=svFuera; window.svGrupo=grupo;
+  function render(){
+    const box=$("svBox"); if(!box) return; const e=edad(), g=grupo(e), a=svFuera(), t=num("temp");
+    ["fcard","fr"].forEach(id=>$(id).classList.toggle("fuera", a.some(x=>x.k===(id==="fcard"?"fc":"fr"))));
+    const fiebre3m = t!==null && t>=38 && e && e.days!==undefined && e.days<90;
+    const dest = S.tab==="inter"? "iPos" : S.tab==="apto"? "aPos" : "cPos";
+    let h="";
+    if(a.length) h += `<b><svg class=i aria-hidden=true><use href=#i-termo></use></svg> Signos vitales fuera de rango para la edad</b> <span class="hint">(PALS 2020, ${g.n}, despierto${t!==null&&t>=38?"; la fiebre y el llanto los elevan":""})</span><ul>`+a.map((x,i)=>`<li><span>${x.t} (normal ${x.r})</span><button type="button" class="btn sec sm" data-sv="${i}" data-dest="${dest}">＋ agregar</button></li>`).join("")+"</ul>";
+    if(fiebre3m) h += `<div class="sv3m"><b>Fiebre en menor de 3 meses.</b> ${e.days<28? "Menor de 1 mes: se interna siempre (SAP 2017)." : "De 30 a 90 días: definir bajo o alto riesgo con los criterios de la SAP (2017)."} <button type="button" class="linkbtn" id="svSfsf">Ver criterios en «Síndrome febril sin foco»</button></div>`;
+    box.classList.toggle("hidden", !h); if(box._h!==h){ box.innerHTML=h; box._h=h; }
+    render._ult=a;
+  }
+  window.renderSV=render;
+  document.addEventListener("click", ev=>{
+    const b=ev.target.closest("button[data-sv]");
+    if(b){ const x=(render._ult||[])[+b.dataset.sv]; if(!x) return; const el=$(b.dataset.dest), f=cap(x.f);
+      if(el.value.includes(f)){ toast("Ya está en datos positivos"); return; }
+      el.value = el.value.trim()? el.value.trim().replace(/[.;]?$/,"; ")+f : f; el.dispatchEvent(new Event("input",{bubbles:true})); toast("Agregado a datos positivos"); return; }
+    if(ev.target.id==="svSfsf"){ irTab("inter"); $("iSel").value="sfsf"; loadInter("sfsf"); update(); setTimeout(()=>{ const c=document.getElementById("alertCard"); if(c){ if(c.tagName==="DETAILS") c.open=true; c.scrollIntoView({behavior:"smooth",block:"start"}); } },60); }
+  });
+  /* Recordatorios de vacunas */
+  function vacExtra(){
+    const box=$("vExtra"); if(!box) return; const e=edad(); if(!e){ box.innerHTML=""; box.classList.add("hidden"); return; }
+    const fc=parseD($("fc").value)||new Date(), mes=fc.getMonth()+1, a=e.months/12, L=[];
+    if(e.months>=6 && e.months<24){ const temp = mes>=3 && mes<=7;
+      L.push(`<li><b>Antigripal (6-24 meses):</b> estrategia estacional. ${temp? "Estamos en el período de campaña: conviene aplicarla antes del invierno (la circulación aumenta entre abril y julio)." : "La fecha del turno está fuera del período habitual de campaña (en 2026 empezó el 11 de marzo): confirmá disponibilidad en el vacunatorio."}</li>`); }
+    if(e.months<6) L.push(`<li><b>Vacunas de la madre en el embarazo</b> (protegen al bebé): antigripal en cualquier trimestre, triple bacteriana acelular desde la semana 20 y VSR entre las semanas 32 y 36,6. Preguntá si las recibió.</li><li><b>Convivientes:</b> antigripal para los convivientes de recién nacidos prematuros de menos de 1500 g (Calendario Nacional).</li>`);
+    if($("vDengue") && $("vDengue").checked){
+      L.push(a>=15 && a<40? `<li><b>Dengue:</b> corresponde por la estrategia focalizada del Ministerio (15 a 39 años en departamentos priorizados de NOA, NEA y Centro; por etapas, empezando por 15-19 años). Qdenga, 2 dosis separadas por 3 meses.</li>`
+        : a>=4? `<li><b>Dengue:</b> fuera de la estrategia nacional (15 a 39 años). ANMAT aprueba Qdenga desde los 4 años: indicación individual, no provista por el Calendario.</li>`
+        : `<li><b>Dengue:</b> la vacuna (Qdenga) está aprobada desde los 4 años; no corresponde a esta edad.</li>`); }
+    const h = L.length? `<b><svg class=i aria-hidden=true><use href=#i-vacuna></use></svg> Recordatorios</b> <span class="hint">MSAL 2026; solo en pantalla</span><ul>${L.join("")}</ul>` : "";
+    box.classList.toggle("hidden", !h); if(box._h!==h){ box.innerHTML=h; box._h=h; } }
+  window.renderVacExtra=vacExtra;
+  const dz=$("vDengue"); if(dz) dz.addEventListener("change", ()=>{ try{ localStorage.setItem("cp_vDengue", dz.checked?"1":""); }catch(e){} vacExtra(); });
+  try{ if(dz && localStorage.getItem("cp_vDengue")==="1") dz.checked=true; }catch(e){}
+  render(); vacExtra();
+})();
 </script>
 <script>/* v1.7.0: interacciones de las escalas, ficha plegable y acceso a calculadoras. */
 (function(){

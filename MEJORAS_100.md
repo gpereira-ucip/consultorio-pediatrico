@@ -15,8 +15,8 @@ Todo contenido clínico nuevo va con fuente oficial (SAP, MSAL, Garrahan, OMS) y
 8. [!] Recuperar el borrador si se cierra la pestaña sin querer (solo en la sesión, sin nombre ni DNI). Necesita OK de Gonzalo, porque guarda datos clínicos de forma temporal.
 9. [x] (v1.4.8, 09/11) Edad corregida para prematuros (hasta los 2 años), aplicada a hitos y percentilos, con aviso en el texto.
 10. [x] (v1.4.9, 09/11) Validación de datos: avisar valores imposibles o improbables (peso, talla, T°, FC, FR, SatO₂) para la edad.
-11. [!] Signos vitales con rango normal por edad y marca de color si están fuera de rango (fuente oficial). Bloqueado 09/11: no encontré una tabla oficial argentina (SAP, MSAL, Garrahan) de FC y FR normales por edad; la guía MSAL de IRA (2011) solo trae el Tal y fiebre ≥38 °C, y el consenso SAP de shock séptico (2019) solo FC. Necesita que Gonzalo elija la referencia (p. ej., PALS/AHA 2020, «Criterios de atención» del Garrahan o la tabla que usa) para cargarla.
-12. [!] Frase automática de signos vitales en la evolución («taquicárdico para la edad», «febril») según rangos. Bloqueado 09/11: depende de los rangos del ítem 11. «febril / subfebril / afebril» ya sale en el texto desde v1.0.0 (T ≥38 / ≥37,5).
+11. [x] (v1.7.1, 08/12) Signos vitales con rango normal por edad: FC (despierto) y FR de PALS 2020 (AHA). Gonzalo no eligió referencia; se usó PALS por ser verificable, se cambia si prefiere la del Garrahan. Los campos se marcan en color y aparece un cuadro con el rango.
+12. [x] (v1.7.1, 08/12) Frase de signos vitales: botón «＋ agregar» que suma «taquicardia / bradicardia / taquipnea / bradipnea para la edad (FC/FR …)» a datos positivos; a propósito no se agrega sola (la fiebre y el llanto elevan los valores).
 13. [x] (v1.4.10, 09/11) Modo compacto para pantallas chicas o ventana partida al lado del sistema de turnos.
 14. [x] (v1.4.11, 09/11) Tamaño de letra ajustable (A−/A+) guardado en Ajustes.
 15. [x] (v1.4.12, 09/11) Pantalla de inicio rápida: tres botones grandes (Control · Intercurrencia · Apto) al abrir la app.
@@ -73,11 +73,11 @@ Todo contenido clínico nuevo va con fuente oficial (SAP, MSAL, Garrahan, OMS) y
 ## E. Vacunas
 59. [~] Esquemas atrasados: plan de recupero con intervalos mínimos (Lineamientos MSAL). No empezado: sin acceso web a las fuentes oficiales el 11/11 (red del entorno limitada; ver «Problemas conocidos» en PROYECTO.md). Reintentar. La v1.4.49 ya lista las dosis atrasadas según el carnet tildado, sin intervalos.
 60. [~] Vacunas para grupos de riesgo como recordatorio (antigripal, neumococo, meningococo B, etc.). No empezado: sin acceso web a las fuentes oficiales el 11/11 (red del entorno limitada; ver «Problemas conocidos» en PROYECTO.md). Reintentar.
-61. [~] Vacuna contra el dengue según zona y edad (MSAL vigente). No empezado: sin acceso web a las fuentes oficiales el 11/11 (red del entorno limitada; ver «Problemas conocidos» en PROYECTO.md). Reintentar.
+61. [x] (v1.7.1, 08/12) Dengue: casilla «Reside en un departamento priorizado para dengue» en Vacunas; según la edad: 15-39 años corresponde (estrategia focalizada MSAL, Qdenga 2 dosis separadas por 3 meses); 4-14 años indicación individual (ANMAT desde 4 años); < 4 años no corresponde. Fuente: argentina.gob.ar/node/490259 (21/01/2026).
 62. [x] (v1.4.49, 11/11) Tildar dosis recibidas en la tabla y calcular la próxima fecha exacta.
-63. [~] Aviso de campaña antigripal según el mes del año. No empezado: sin acceso web a las fuentes oficiales el 11/11 (ver «Problemas conocidos» en PROYECTO.md). Reintentar. (Hace falta la fecha de inicio de la campaña que publica el MSAL cada año.)
+63. [x] (v1.7.1, 08/12) Aviso antigripal según el mes de la fecha del turno (marzo-julio: período de campaña; resto: confirmar disponibilidad). Campaña 2026 iniciada el 11/03/2026. Revisar la fecha cada año.
 64. [x] (v1.4.50, 11/11) Texto para la familia: «Próximas vacunas: … a partir del …» (para WhatsApp).
-65. [~] Vacunas de convivientes y embarazadas (dTpa, antigripal, VSR) como consejo en los controles del RN. No empezado: sin acceso web a las fuentes oficiales el 11/11 (ver «Problemas conocidos» en PROYECTO.md). Reintentar.
+65. [x] (v1.7.1, 08/12) Recordatorio en Vacunas para menores de 6 meses: vacunas de la madre en el embarazo (antigripal cualquier trimestre, dTpa desde la semana 20, VSR semanas 32 a 36,6) y antigripal para convivientes de prematuros < 1500 g (MSAL, argentina.gob.ar/salud/vacunas/antigripal).
 66. [~] Contraindicaciones y precauciones frecuentes, en pantalla. No empezado: sin acceso web a las fuentes oficiales el 11/11 (ver «Problemas conocidos» en PROYECTO.md). Reintentar.
 
 ## F. Recetas, certificados e indicaciones
@@ -101,7 +101,7 @@ Todo contenido clínico nuevo va con fuente oficial (SAP, MSAL, Garrahan, OMS) y
 82. [x] (v1.4.59, 11/11) Superficie corporal (Mosteller).
 83. [x] (v1.4.58, 11/11) Calculadora de dosis libre (mg/kg → ml según concentración, con tope).
 84. [x] (v1.7.0, 07/12) McIsaac (McIsaac WJ y col., CMAJ 1998, calculadora del Manual MSD). Edad desde el encabezado; en menores de 3 años no puntúa (no validado). Aclaración en pantalla: orienta el test, no reemplaza la confirmación microbiológica.
-85. [~] Fiebre sin foco en menores de 3 meses: criterios de bajo riesgo como recordatorio en pantalla. No empezado: sin acceso web a las fuentes oficiales el 11/11 (ver «Problemas conocidos» en PROYECTO.md). Reintentar.
+85. [x] (v1.5.17 y v1.7.1, 08/12) Fiebre sin foco < 3 meses: los criterios de bajo riesgo de la SAP 2017 ya estaban en las banderas de «Síndrome febril sin foco» (v1.5.17); desde v1.7.1, con T ≥ 38 °C en menores de 90 días aparece un aviso en la ficha con acceso directo a esos criterios.
 86. [x] (v1.4.60, 11/11) Conversor de unidades (lb↔kg, °F↔°C, pulgadas↔cm).
 
 ## H. Diseño y experiencia
