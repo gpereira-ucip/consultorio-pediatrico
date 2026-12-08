@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.7.1 (2026-12-08)
+  VERSION: 1.7.2 (2026-12-08)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.7.2 — Neurodesarrollo ampliado (pedido de Gonzalo): lenguaje esperable según la edad exacta (CDC 2022), señales de alerta acumuladas (MSAL) y «Si no cumple pautas» con la conducta de la SAP (2017) y botones que suman evaluación auditiva, fonoaudiología, PRUNAPE o interconsulta a los estudios del control; se resalta y se abre cuando se destilda lenguaje o psicosocial. Hojas para la familia en Control (alimentación, sueño seguro y prevención de lesiones según la edad) para copiar a WhatsApp o imprimir. Vacunas: tarjeta de contraindicaciones, precauciones y falsas contraindicaciones (MSAL).
   1.7.1 — Signos vitales: FC y FR se marcan en color si están fuera del rango normal para la edad (PALS 2020), con botón «＋ agregar» para sumar «taquicardia / taquipnea para la edad» a datos positivos (no se agrega solo). Fiebre en menores de 3 meses: aviso con acceso directo a los criterios de bajo riesgo de la SAP (2017). Vacunas: recordatorios de antigripal según la época del año, vacunas de la madre en el embarazo y de los convivientes en los primeros 6 meses, y vacuna contra el dengue según edad (nueva casilla «departamento priorizado para dengue»).
   1.7.0 — Escalas clínicas en Intercurrencia (tarjeta nueva, se abre sola según el cuadro): Westley (laringitis), Pulmonary Score con SatO2 (crisis asmática), McIsaac (faringitis), evaluación de la hidratación A/B/C del MSAL con el plan A, B o C calculado por peso (diarrea), y Glasgow modificado (TEC). Cuando una escala está completa, sale en el examen físico (reemplaza «Score de Westley: 0-2» y «Glasgow 15/15» de la plantilla); si no se usa, el texto no cambia. Ficha del paciente plegable (recuerda la elección). Botón de calculadoras en el encabezado. Encabezado que entra en una fila de 900 a 1440 px. Vacunas y signos vitales más legibles en el celular.
   1.6.1 — Ítem 37 (parcial): banderas rojas y derivación de la dermatitis del pañal en pantalla (SAP, Comité de Dermatología). No cambia el texto generado.
@@ -336,6 +337,18 @@ input.n.fuera{border-color:var(--coral)!important;background:var(--coralbg)!impo
 html[data-tema="oscuro"] input.n.fuera{color:#ffb3a6}
 html[data-tema="oscuro"] #svBox{border-color:#5a4426}
 html[data-tema="oscuro"] #svBox .sv3m{border-color:#6b3a31}
+/* v1.7.3: hojas para la familia y neurodesarrollo ampliado */
+#hojaTxt{font:14px/1.55 var(--font);background:var(--field)}
+#vContra h3{margin:10px 0 4px}
+#vContra ul{margin:0 0 4px;padding-left:18px;line-height:1.5}
+#neuroPlus{margin-top:12px;display:grid;gap:10px}
+#neuroPlus .np-blk{border:1px solid var(--hair);background:#fafbfd;border-radius:12px;padding:10px 14px;font-size:13.5px}
+#neuroPlus .np-blk ul{margin:6px 0 2px;padding-left:18px;line-height:1.5}
+#neuroPlus .np-que.on{border-color:#ecc9a6;background:var(--warnbg)}
+#neuroPlus .np-acc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+#neuroPlus .np-acc button[disabled]{opacity:.6;cursor:default}
+html[data-tema="oscuro"] #neuroPlus .np-blk{background:var(--field)}
+html[data-tema="oscuro"] #neuroPlus .np-que.on{border-color:#5a4426}
 </style>
 </head>
 <body>
@@ -501,6 +514,7 @@ html[data-tema="oscuro"] #svBox .sv3m{border-color:#6b3a31}
       <div id="cHitos" class="hitos"></div>
       <label class="chk" style="margin-top:6px"><input type="checkbox" id="cHitosDetalle"> escribir los hitos en la evolución (si no, “acorde a edad”)</label>
       <details style="margin-top:6px"><summary>Señales de alerta para esta edad</summary><ul id="cAlertas" class="hint"></ul></details>
+      <div id="neuroPlus" class="hidden"></div>
     </div>
   </details>
 
@@ -583,6 +597,15 @@ html[data-tema="oscuro"] #svBox .sv3m{border-color:#6b3a31}
         <label class="f">Próximo control<input id="cProx" style="width:230px"></label>
         <label class="f" style="flex:1">Observaciones<input id="cObs"></label>
       </div>
+    </div>
+  </details>
+
+  <details class="card" id="hojaCard">
+    <summary><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>Hojas para la familia<span class="sum">alimentación, sueño seguro y prevención según la edad</span></summary>
+    <div class="inner">
+      <div class="esctabs" id="hojaTabs" role="group" aria-label="Elegir hoja"><button type="button" data-h="alim" class="on">Alimentación</button><button type="button" data-h="sueno">Sueño seguro</button><button type="button" data-h="prev">Prevención de lesiones</button><button type="button" data-h="todo">Todo junto</button></div>
+      <textarea id="hojaTxt" class="sm" readonly style="width:100%;min-height:230px" aria-label="Hoja para la familia"></textarea>
+      <div class="btns" style="margin-top:8px"><button type="button" class="btn sm" id="hojaCopy">Copiar para WhatsApp</button><button type="button" class="btn sec sm" id="hojaPrint">Imprimir</button><span class="hint">Texto para la familia según la edad; no va a la historia clínica. Fuentes: MSAL (Guías Alimentarias para la Población Infantil, prevención de accidentes) y SAP (sueño seguro 2025, prevención de lesiones).</span></div>
     </div>
   </details>
 </div>
@@ -785,6 +808,19 @@ html[data-tema="oscuro"] #svBox .sv3m{border-color:#6b3a31}
       </ul>
     </details>
   </section>
+
+  <details class="card" id="vContra" style="margin-top:14px">
+    <summary><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-alerta"/></svg></span>Contraindicaciones y precauciones<span class="sum">generales del Ministerio de Salud</span></summary>
+    <div class="inner">
+      <h3>Contraindicaciones verdaderas</h3>
+      <ul class="hint"><li>Reacción alérgica grave (anafilaxia) a una dosis previa o a un componente de la vacuna: es la única contraindicación aplicable a todas las vacunas.</li><li>Vacunas a gérmenes vivos (BCG, rotavirus, triple viral, varicela, fiebre amarilla, FHA): no en personas gravemente inmunocomprometidas ni en embarazadas.</li></ul>
+      <h3>Precauciones (postergar o evaluar)</h3>
+      <ul class="hint"><li>Enfermedad aguda moderada o grave: postergar hasta la recuperación.</li><li>Productos hemáticos o inmunoglobulinas recientes: respetar los intervalos antes de las vacunas a virus vivos.</li></ul>
+      <h3>Falsas contraindicaciones (vacunar igual)</h3>
+      <ul class="hint"><li>Enfermedad aguda leve (rinitis, catarro, diarrea), con o sin fiebre baja.</li><li>Estar tomando antibióticos o en la convalecencia de una enfermedad leve.</li><li>Reacciones leves a dosis previas.</li><li>Convivir con una embarazada o haber tenido contacto reciente con alguien con una infección.</li><li>Lactancia.</li><li>Antecedentes personales o familiares de alergias inespecíficas.</li></ul>
+      <div class="hint" style="margin-top:6px">Fuentes: MSAL, Recomendaciones Nacionales de Vacunación 2012 (precauciones y contraindicaciones de orden general); MSAL, Normas Nacionales de Vacunación 2008 (Res. 498/2008, falsas contraindicaciones); MSAL, preguntas frecuentes sobre sarampión (precauciones). Ante situaciones especiales, ver los lineamientos de cada vacuna.</div>
+    </div>
+  </details>
 </div>
 
 <!-- ================= APTO ================= -->
@@ -1141,7 +1177,7 @@ html[data-tema="oscuro"] #svBox .sv3m{border-color:#6b3a31}
 
 <script>
 "use strict";
-const VERSION = "1.7.1";
+const VERSION = "1.7.2";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -3386,6 +3422,10 @@ const FUENTES = [
   ["SAP, Consenso para el uso adecuado de antibióticos en el niño menor de 36 meses con fiebre sin foco de infección evidente, Arch Argent Pediatr 2017;115 Supl 2:S27-S37","2017","Aviso de fiebre en menores de 3 meses","v1.7.1 (08/12/2026)"],
   ["Ministerio de Salud de la Nación, argentina.gob.ar/salud/vacunas/antigripal y glosario «gripe» (vacunas en el embarazo, convivientes de prematuros < 1500 g); campaña antigripal 2026 iniciada el 11/03/2026","2026","Recordatorios de vacunas: antigripal, embarazo y convivientes","v1.7.1 (08/12/2026)"],
   ["Ministerio de Salud de la Nación, distribución de la vacuna contra el dengue (argentina.gob.ar/node/490259, 21/01/2026): Qdenga, 15-39 años en departamentos priorizados, 2 dosis separadas por 3 meses; ANMAT desde los 4 años","2026","Recordatorio de vacuna contra el dengue","v1.7.1 (08/12/2026)"],
+  ["CDC, «Aprenda los signos. Reaccione pronto.», indicadores del desarrollo en español (1 año a 4 años; Zubler y col., Pediatrics 2022)","2022","Neurodesarrollo: lenguaje esperable por edad","v1.7.2 (08/12/2026)"],
+  ["SAP, Comité de Crecimiento y Desarrollo, guía para la evaluación del desarrollo, Arch Argent Pediatr 2017;115 Supl 3:s53-s62; MSAL, señales de alerta de TEA (argentina.gob.ar/node/141185)","2017","Neurodesarrollo: señales de alerta y qué hacer si no cumple pautas","v1.7.2 (08/12/2026)"],
+  ["MSAL, Guías Alimentarias para la Población Infantil (Resolución 12/2006); SAP, Campaña de sueño seguro (septiembre de 2025); MSAL, prevención de accidentes en el hogar y viaje en auto","2025","Hojas para la familia","v1.7.2 (08/12/2026)"],
+  ["MSAL, Recomendaciones Nacionales de Vacunación 2012 y Normas Nacionales de Vacunación 2008 (Res. 498/2008)","2012","Vacunas: contraindicaciones, precauciones y falsas contraindicaciones","v1.7.2 (08/12/2026)"],
   ["Plantillas propias de evoluciones e historia clínica del Dr. Pereira","2026","Cuadros de intercurrencia originales y sus dosis (pendientes de revisión médica)","v1.0.0 (06/11/2026)"]
 ];
 function renderFuentes(){ const ul=$("fuentesList"); if(ul) ul.innerHTML = FUENTES.map(f=>"<li><b>"+mfEsc(f[0])+"</b><span>Referencia: "+mfEsc(f[1])+" · Se usa en: "+mfEsc(f[2])+" · Cargada en la app: "+mfEsc(f[3])+"</span></li>").join(""); }
@@ -3418,7 +3458,7 @@ function update(){
   renderVac(); if(window.renderVacExtra) renderVacExtra();
   const eRN=edad(); $("pnL").classList.toggle("hidden", !!(eRN && eRN.days>60) && !$("pn").value && !esPrem());
   renderPrem(); renderPesq(); renderSD(); renderEsc();
-  validar(); renderCrec(); if(window.renderSV) renderSV(); psActualizar();
+  validar(); renderCrec(); if(window.renderSV) renderSV(); if(window.renderHoja) renderHoja(); if(window.renderNeuro) renderNeuro(); psActualizar();
   if(cB && !cDxDirty) $("cDx").value = dxControlAuto();
   $("cDxReset").classList.toggle("hidden", !cDxDirty); $("cDxHint").textContent = cDxDirty? "Editada a mano (ya no se actualiza sola)." : "Se arma sola con percentilos, pautas madurativas y vacunas; escribí encima para cambiarla.";
   if($("sumDx")) $("sumDx").textContent = $("cDx").value;
@@ -4120,7 +4160,7 @@ async function autodiag(){
       ok(escTotal("desh")==="B", "hidratación MSAL: 3 signos B = plan B");
       escS.desh={sed:2,ori:2,asp:0,ojo:1,boc:0,res:0,pli:0,fon:0,pul:0,rel:0}; ok(escTotal("desh")==="C", "hidratación MSAL: 2 signos C = plan C");
       escS={}; ok(efConEsc("x")==="x", "sin escalas el examen físico no cambia"); escS=bk; }
-    if(window.svGrupo){ ok(svGrupo({days:10,months:0}).fc[1]===205 && svGrupo({days:200,months:6}).fr[0]===30 && svGrupo({days:900,months:30}).fc[0]===98 && svGrupo({days:3000,months:100}).fr[1]===25 && svGrupo({days:6000,months:200}).fc[1]===100, "rangos PALS por edad"); } $("hsPeso").value=""; calcHS(); ok(Math.abs(Phi(0)-0.5)<1e-6 && Math.abs(Phi(1.881)-0.97)<0.001, "Phi");
+    if(window.svGrupo){ ok(typeof hojaFamilia==="function" && typeof renderNeuro==="function", "hojas para la familia y neurodesarrollo cargados"); ok(svGrupo({days:10,months:0}).fc[1]===205 && svGrupo({days:200,months:6}).fr[0]===30 && svGrupo({days:900,months:30}).fc[0]===98 && svGrupo({days:3000,months:100}).fr[1]===25 && svGrupo({days:6000,months:200}).fc[1]===100, "rangos PALS por edad"); } $("hsPeso").value=""; calcHS(); ok(Math.abs(Phi(0)-0.5)<1e-6 && Math.abs(Phi(1.881)-0.97)<0.001, "Phi");
     ok(BP_T.v.length===17 && BP_T.m.length===17 && BP_T.v.every(r=>r.length===6 && r.every(c=>c.length===7)), "tabla de presión arterial incompleta");
     ok(BP_T.v.every(r=>r[0].every((x,i)=>x<r[1][i] && r[1][i]<r[2][i])) && BP_T.m.every(r=>r[3].every((x,i)=>x<r[4][i] && r[4][i]<r[5][i])), "presión arterial: P50 < P90 < P95");
     ok(dm(sumar(new Date(2026,11,28),10))==="07/01", "suma de fechas"); const rr=parseMedLinea("12/3 7,2kg 66cm", new Date(2026,10,11)); ok(rr && rr.w===7.2 && rr.h===66, "lector de mediciones");
@@ -4174,6 +4214,115 @@ function bkAplicar(reemplazar){ const o=BK; if(!o) return; let nf=0, np=0;
   saveSettings(); mfSave(); plSave(); $("fmtBar").value=$("sEnc").value; $("sInicioChk").checked=$("sInicio").value!=="no"; aplicarTema(); aplicarCompacto(); aplicarZoom(); usoResumen(); update();
   BK=null; $("bkBox").classList.add("hidden"); toast((reemplazar? "Respaldo restaurado: " : "Respaldo agregado: ")+nf+" frases y "+np+" plantillas"); }
 $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(true);
+</script>
+<script>/* v1.7.3: neurodesarrollo ampliado (pedido de Gonzalo 08/12/2026): lenguaje esperable por edad, señales de alerta acumuladas y qué hacer si no cumple, con botones que suman estudios o derivaciones al control.
+   Fuentes (verificadas 08/12/2026):
+   - Lenguaje por edad: CDC, «Aprenda los signos. Reaccione pronto.», indicadores del desarrollo en español (1 año, 15 y 18 meses, 2 años, 30 meses, 3 y 4 años); son pautas que alcanzan la mayoría de los niños (Zubler y col., Pediatrics 2022).
+   - Señales de alerta: MSAL, «Para concientizar e incluir» (argentina.gob.ar/node/141185): sin balbuceo ni gestos a los 12 meses, ninguna palabra a los 16, sin frases de 2 palabras con intención comunicativa a los 24; regresión.
+   - Qué hacer: SAP, Comité de Crecimiento y Desarrollo, Guía para la evaluación del desarrollo, Arch Argent Pediatr 2017;115 Supl 3:s53-s62 (preocupación de los padres, examen, PRUNAPE a los 18 y 36 meses y ante alarma, equipo interdisciplinario, intervención antes del diagnóstico); AAP (healthychildren.org, retraso del lenguaje: prueba de audición y fonoaudiología); CDC/AAP: pesquisa específica de autismo a los 18 y 24 meses. */
+(function(){
+  const LEN=[
+    {m:12, t:["dice «adiós» con la mano","llama a los padres «mamá» o «papá» (u otro nombre especial)","entiende el «no»"]},
+    {m:15, t:["trata de decir 1 o 2 palabras además de mamá o papá","mira un objeto conocido cuando se lo nombran","señala para pedir algo o pedir ayuda"]},
+    {m:18, t:["intenta decir 3 palabras o más además de mamá o papá","sigue órdenes de 1 paso sin gestos («dámelo»)"]},
+    {m:24, t:["dice al menos 2 palabras juntas («más leche»)","señala cosas en un libro cuando se le pregunta","señala al menos 2 partes del cuerpo","usa más gestos (tira besos, dice que sí con la cabeza)"]},
+    {m:30, t:["dice alrededor de 50 palabras","junta 2 o más palabras, una de ellas una acción («perrito corre»)"]},
+    {m:36, t:["conversa con al menos 2 intercambios","pregunta «qué», «dónde», «por qué»","dice su nombre","se le entiende la mayor parte del tiempo"]},
+    {m:48, t:["arma oraciones de 4 o más palabras","cuenta algo que le pasó en el día","responde preguntas sencillas («¿para qué es el abrigo?»)"]} ];
+  const ALERTA=[
+    {m:12, t:"no balbucea a los 12 meses"},
+    {m:12, t:"no usa gestos (señalar, mostrar, saludar con la mano) a los 12 meses"},
+    {m:16, t:"no dice ninguna palabra a los 16 meses"},
+    {m:24, t:"no arma frases de 2 palabras con intención comunicativa (no repetidas) a los 24 meses"} ];
+  const ACC=[
+    {k:"aud", t:"Evaluación auditiva (audiometría u otoemisiones/potenciales evocados auditivos según la edad)"},
+    {k:"fono", t:"Derivación a fonoaudiología"},
+    {k:"prun", t:"PRUNAPE (pesquisa del desarrollo)"},
+    {k:"des", t:"Interconsulta con pediatría del desarrollo o neurología infantil"} ];
+  function render(){
+    const box=$("neuroPlus"); if(!box) return;
+    const e=(typeof edadC==="function" && edadC()) || edad(); const m = e? (e.days!==undefined? e.days/30.4375 : e.months) : null;
+    if(m===null || m<11.5 || m>=72 || (cB && cB.ado)){ box.innerHTML=""; box._h=""; box.classList.add("hidden"); return; }
+    const L=LEN.filter(x=>m>=x.m-0.5).pop();
+    const al=ALERTA.filter(x=>m>=x.m-0.5);
+    const falla = cHitosState && (cHitosState.len===false || cHitosState.ps===false);
+    const ya=new Set((cEstState||[]).map(x=>x[0]));
+    let h=`<div class="np-blk"><b>Lenguaje esperable${L? " desde los "+(L.m>=36? (L.m/12)+" años" : L.m+" meses") : ""}</b> <span class="hint">(lo logra la mayoría; CDC 2022)</span><ul>${L.t.map(x=>"<li>"+x+"</li>").join("")}</ul></div>`;
+    h+=`<div class="np-blk"><b>Señales de alerta</b> <span class="hint">(MSAL; SAP 2017)</span><ul>${al.map(x=>"<li>"+x.t+"</li>").join("")}<li>pérdida de pautas ya adquiridas (dejar de hablar, perder interés social o el contacto visual), a cualquier edad</li><li>sin atención conjunta (no mira hacia donde se le señala ni muestra cosas)</li></ul></div>`;
+    h+=`<div class="np-blk np-que${falla? " on":""}"><b>Si no cumple pautas</b><ul>
+      <li>Escuchá la preocupación de la familia: cuando los padres la refieren, hay alrededor de 80 % de probabilidad de un problema real.</li>
+      <li>Usá la edad corregida si fue prematuro. Examen neurológico completo, perímetro cefálico, dismorfias, manchas o estigmas neurocutáneos, visión y audición.</li>
+      <li>Solo lenguaje, con buena atención conjunta y gestos: retraso del lenguaje. Sin atención conjunta (aunque hable), o retraso en más de un área: pensar en trastorno del espectro autista o retraso global y derivar a evaluación especializada.</li>
+      <li>Retraso del lenguaje: siempre evaluar la audición y derivar a fonoaudiología.</li>
+      <li>No esperar el diagnóstico para empezar la intervención.</li>
+      <li>Pesquisa: PRUNAPE a los 18 y 36 meses (anual si hay riesgo, y siempre ante señales de alerta); pesquisa específica de autismo a los 18 y 24 meses.</li></ul>
+      <div class="np-acc">${ACC.map(a=>`<button type="button" class="btn sec sm" data-np="${a.k}" ${ya.has(a.t)?"disabled":""}>${ya.has(a.t)? "✓ " : "＋ "}${a.t.replace(/ \(.+\)$/,"")}</button>`).join("")}</div>
+      <div class="hint">Los botones suman el pedido a «Estudios» del control (sale en el texto).</div></div>`;
+    box.classList.remove("hidden"); if(box._h!==h){ box.innerHTML=h; box._h=h; }
+    const card=box.closest("details"); if(falla && card && !card.open) card.open=true;
+  }
+  window.renderNeuro=render;
+  document.addEventListener("click", ev=>{ const b=ev.target.closest("button[data-np]"); if(!b) return; const a=ACC.find(x=>x.k===b.dataset.np); if(!a) return;
+    if(!cEstState.some(x=>x[0]===a.t)) cEstState.push([a.t,1]); if(typeof renderControl==="function") renderControl(); update(); toast("Agregado a estudios"); });
+  render();
+})();
+</script>
+<script>/* v1.7.2: hojas para la familia (alimentación, sueño seguro, prevención de lesiones) en Control. Textos para la familia; no van a la HC.
+   Fuentes (verificadas 08/12/2026):
+   - Alimentación: MSAL, Guías Alimentarias para la Población Infantil (Resolución 12/2006, argentina.gob.ar/normativa/nacional/norma-113218): 9 mensajes; inicio a los 6 meses con 1 comida espesa, 7-8 meses 2-3 comidas, 9-12 meses 3-4 comidas, desde el año la mesa familiar; qué evitar.
+   - Sueño seguro: SAP, Grupo de Trabajo de Muerte Súbita y Trastornos del Sueño y Comité de Pediatría Ambulatoria, «Campaña de sueño seguro», septiembre de 2025.
+   - Prevención: frases ya cargadas en PREV_CHIPS (SAP, Manual de prevención de lesiones 2012) + MSAL «Prevención de accidentes en tu hogar» (1 a 5 años) y «Viajar en auto con el bebé» (menores de 10 años atrás con sistema de retención; menores de 15 meses y hasta 13 kg mirando hacia atrás); Centro Nacional de Intoxicaciones 0800-333-0160. */
+(function(){
+  const FUENTE={alim:"Ministerio de Salud de la Nación, Guías Alimentarias para la Población Infantil.",
+    sueno:"Sociedad Argentina de Pediatría, Campaña de sueño seguro (2025).",
+    prev:"Sociedad Argentina de Pediatría, Manual de prevención de lesiones; Ministerio de Salud de la Nación."};
+  const B=a=>a.map(x=>"• "+x).join("\n");
+  function alim(m){
+    const L=[];
+    if(m<6) L.push(B(["Hasta los 6 meses, solo leche materna, a demanda.","Seguí amamantando hasta los 2 años o más."]));
+    else if(m<7) L.push(B(["A partir de los 6 meses se suman de a poco otros alimentos, sin dejar el pecho a demanda.","Empezá con una comida por día, espesa (no sopas, caldos ni jugos): papillas de cereales y purés de verduras.","A la semana, sumá un poco de carne bien cocida y desmenuzada.","Agregá una cucharadita de aceite o manteca a cada comida."]));
+    else if(m<9) L.push(B(["De 2 a 3 comidas por día, con pecho a demanda.","Se pueden sumar yema de huevo, legumbres sin piel, quesos frescos, pan tostado o galletitas simples y postres con leche.","Todos los días, una fruta y una verdura amarilla, naranja o verde oscura.","Hacia los 8 meses, alrededor de medio plato mediano por comida."]));
+    else if(m<12) L.push(B(["De 3 a 4 comidas por día, con pecho a demanda.","Ya puede comer frutas frescas en trocitos, huevo entero bien cocido, pescado sin espinas y pastas.","Alrededor de tres cuartos de plato mediano por comida.","Para tomar, agua potable."]));
+    else if(m<24) L.push(B(["Desde el año, comparte la mesa familiar y la misma comida.","Seguí amamantando hasta los 2 años o más si los dos lo desean.","Para tomar, agua."]));
+    else L.push(B(["Compartir la comida en familia, con tiempo y sin pantallas.","Para tomar, agua.","Frutas y verduras todos los días."]));
+    L.push("\nEvitar:\n"+B([m<12? "Miel antes del año." : null,"Agregar sal; el azúcar, muy poca y solo en postres.","Gaseosas y jugos artificiales.","Fiambres, embutidos, salchichas y productos de copetín.","Caldos en cubitos, sopas de sobre y comidas muy condimentadas.","Alimentos con semillas, espinas, trozos grandes o pegajosos; maní y similares, porque se aspiran con facilidad."].filter(Boolean)));
+    L.push("\nSi se enferma: comidas pequeñas, livianas y más frecuentes, sin suspender la lactancia ni la comida.");
+    return L.join("\n"); }
+  function sueno(m){
+    const L=m>=12? ["Estas recomendaciones son sobre todo para el primer año de vida.\n"] : [];
+    L.push(B(["Acostalo siempre boca arriba (de costado no: facilita que gire boca abajo).","Que duerma en su cuna, en la misma habitación que quien lo cuida y sin compartir la cama, al menos los primeros 6 meses.","Colchón firme, plano y sin inclinación, sin espacios entre el colchón y la cuna.","Nada dentro de la cuna: ni almohadas, nidos, protectores, peluches, ropa suelta, colchas ni edredones.","No lo dejes dormir sentado o inclinado (huevito, silla de auto, cuñas o posicionadores).","Sin exceso de abrigo: la sábana o manta hasta las axilas, sin gorro en ambientes templados y sin ropa con cordones. No fajarlo.","Que nadie fume en ningún ambiente donde vive el bebé.","La leche materna lo protege. El chupete para dormir, una vez que la lactancia está bien establecida.","Si duermen juntos en la cama: el riesgo aumenta mucho con cansancio, alcohol, sedantes, drogas o tabaco, si la mamá fumó en el embarazo, con colchón blando, almohadas, sobrepeso de los padres, otros niños o mascotas. Evitá dormirte con el bebé en un sillón."]));
+    return L.join("\n"); }
+  function prev(m){
+    const pv=((typeof PREV_CHIPS!=="undefined"? PREV_CHIPS : []).find(x=>m>=x.min && m<x.max)||{c:[]}).c.map(x=>cap(x).replace(/\.?$/,"."));
+    const ext=[];
+    if(m<12) ext.push("No lo alces mientras tomás una bebida caliente.");
+    if(m>=6 && m<72) ext.push("Medicamentos, insecticidas y productos de limpieza bajo llave y en su envase original.","No le des cordones, bolsas de plástico, globos ni objetos pequeños para jugar.","Nunca lo dejes solo cerca del agua (baldes, bañeras, piletas).");
+    if(m<120 && !pv.some(x=>/silla de auto|retención/i.test(x))) ext.push(m<15? "En el auto: siempre atrás, en su silla mirando hacia atrás (hasta los 15 meses y 13 kg, o lo que permita la silla)." : "En el auto: los menores de 10 años viajan atrás, en un sistema de retención adecuado a su peso y tamaño.");
+    const L=[B(pv.concat(ext.filter(x=>!pv.some(p=>p.toLowerCase().slice(0,18)===x.toLowerCase().slice(0,18)))))];
+    L.push("\nIntoxicaciones: Centro Nacional de Intoxicaciones, 0800-333-0160 (gratis, todo el país). Tené a mano el envase del producto.");
+    return L.join("\n"); }
+  const TIT={alim:"Alimentación", sueno:"Sueño seguro", prev:"Prevención de lesiones"};
+  let sel="alim";
+  function edadTxt(){ const t=($("edadTxt")||{}).textContent||""; return /\d/.test(t)? t.trim() : ""; }
+  function hoja(k){ const e=edad(), m=e? e.months : null; if(m===null) return "";
+    const nom=(($("nombre")||{}).value||"").trim().split(/\s+/)[0];
+    const ks = k==="todo"? ["alim","sueno","prev"].filter(x=>!(x==="sueno" && m>=24)) : [k];
+    const cuerpo = ks.map(x=>(ks.length>1? TIT[x].toUpperCase()+"\n" : "")+({alim,sueno,prev})[x](m)).join("\n\n");
+    const fuentes = ks.map(x=>FUENTE[x]).filter((v,i,a)=>a.indexOf(v)===i).join(" ");
+    return `Recomendaciones${ks.length===1? " de "+TIT[k].toLowerCase() : ""} para ${nom? nom : "tu hijo/a"}${edadTxt()? " ("+edadTxt()+")" : ""}\n\n${cuerpo}\n\nAnte cualquier duda, consultá con tu pediatra.\nFuente: ${fuentes}`; }
+  window.hojaFamilia=hoja;
+  function render(){ const box=$("hojaTxt"); if(!box) return; const t=hoja(sel);
+    document.querySelectorAll("#hojaTabs button").forEach(b=>b.classList.toggle("on", b.dataset.h===sel));
+    box.value = t || "Cargá la fecha de nacimiento para armar la hoja según la edad."; }
+  window.renderHoja=render;
+  const tabs=$("hojaTabs"); if(tabs) tabs.addEventListener("click", ev=>{ const b=ev.target.closest("button[data-h]"); if(!b) return; sel=b.dataset.h; render(); });
+  const cp=$("hojaCopy"); if(cp) cp.onclick=()=>{ const t=hoja(sel); t? copy(t,"Hoja copiada") : toast("Cargá la fecha de nacimiento"); };
+  const pr=$("hojaPrint"); if(pr) pr.onclick=()=>{ const t=hoja(sel); if(!t){ toast("Cargá la fecha de nacimiento"); return; }
+    const sh=$("printSheet"); sh.innerHTML=""; const p=document.createElement("pre"); p.className="ptxt"; p.textContent=t; sh.appendChild(p);
+    const f=document.createElement("div"); f.className="pfoot"; f.textContent="Consultorio Pediátrico · "+new Date().toLocaleDateString("es-AR"); sh.appendChild(f);
+    document.body.classList.add("pr"); setTimeout(()=>{ window.print(); setTimeout(()=>{ if(typeof limpiarImpresion==="function") limpiarImpresion(); },500); },50); };
+  render();
+})();
 </script>
 <script>/* v1.7.1: signos vitales por edad (PALS), fiebre en menores de 3 meses y recordatorios de vacunas. Solo en pantalla; al texto va únicamente lo que se agrega con «＋ agregar».
    Fuentes (verificadas 08/12/2026):
