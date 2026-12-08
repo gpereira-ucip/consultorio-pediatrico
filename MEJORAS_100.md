@@ -54,7 +54,7 @@ Todo contenido clínico nuevo va con fuente oficial (SAP, MSAL, Garrahan, OMS) y
 43. [x] (v1.4.38, 10/11) Peso ≥40 kg o adolescente: aviso de dosis de adulto y topes visibles.
 44. [x] (v1.4.39, 11/11) Fecha de fin del tratamiento calculada («por 10 días, hasta el 19/11»).
 45. [x] (v1.4.40, 11/11) Control evolutivo con chips (mejoró / igual / peor, afebril desde…, completa tratamiento).
-46. [~] Hidratación: plan A/B/C de la OMS con volúmenes calculados por peso. No empezado: el 11/11 la sesión no tuvo acceso web a las fuentes (red del entorno limitada: sap.org.ar, argentina.gob.ar, who.int, etc. no resolvían). Fuente a usar: MSAL, «Plan de abordaje integral de la enfermedad diarreica aguda», Guía para el equipo de salud N.º 8 (planes A, B y C). Reintentar cuando haya acceso.
+46. [x] (v1.7.0, 07/12) Hidratación: plan A/B/C con volúmenes por peso. Hecho con la fuente argentina: MSAL, «Plan de abordaje integral de la enfermedad diarreica aguda», Guía para el equipo de salud n.º 8, 2015 (con SAP, SADI, SAIP y OPS): tabla de evaluación A/B/C y planes A, B y C en la tarjeta «Escalas clínicas» de Intercurrencia (se abre sola en Gastroenteritis y Dolor abdominal/vómitos). Botones «Copiar plan» y «Agregar el plan a la conducta».
 47. [~] Presentaciones comerciales frecuentes en Argentina por fármaco y redondeo práctico a ml o gotas (revisión médica). No empezado: sin acceso web el 11/11 (ver ítem 46); además conviene que Gonzalo pase la lista de presentaciones que receta. Reintentar.
 48. [x] (v1.4.41, 11/11) Revisar y unificar el estilo de todas las plantillas de intercurrencia (abreviaturas, tildes, orden).
 
@@ -93,14 +93,14 @@ Todo contenido clínico nuevo va con fuente oficial (SAP, MSAL, Garrahan, OMS) y
 76. [x] (v1.4.57, 11/11) Pedido de estudios redactado (laboratorio, Rx, ecografía) con diagnóstico presuntivo.
 
 ## G. Scores y calculadoras
-77. [~] Pulmonary Score (Guía SAP de asma; conseguir la tabla oficial). No empezado: sin acceso web a las fuentes oficiales el 11/11 (ver «Problemas conocidos» en PROYECTO.md). Reintentar.
-78. [~] Score de Westley (laringitis) con texto para la HC. No empezado: sin acceso web a las fuentes oficiales el 11/11 (ver «Problemas conocidos» en PROYECTO.md). Reintentar.
-79. [~] Escala de Gorelick (deshidratación). No empezado: sin acceso web a las fuentes oficiales el 11/11 (ver «Problemas conocidos» en PROYECTO.md). Reintentar.
-80. [~] Glasgow pediátrico. No empezado: sin acceso web a las fuentes oficiales el 11/11 (ver «Problemas conocidos» en PROYECTO.md). Reintentar.
+77. [x] (v1.7.0, 07/12) Pulmonary Score. La guía SAP de asma ≥ 6 años 2021 no usa puntaje (clasifica con la tabla 11, sin puntos), así que se usó el original: Smith SR y col., Acad Emerg Med 2002;9:99-104, con la tabla y la gravedad combinada con SatO2 de SEUP, Protocolos 4.ª ed. 2024. Toma la SatO2 del encabezado.
+78. [x] (v1.7.0, 07/12) Westley (Westley CR y col., Am J Dis Child 1978; cortes de SEUP 2024). Cuando está completa reemplaza «Score de Westley: 0-2 (leve).» de la plantilla de laringitis.
+79. [!] (07/12) Gorelick: las publicaciones no coinciden en los ítems ni en los cortes (versión de 10 signos en Gorelick 1997 frente a versiones de 8 o 4 signos en otras fuentes). En su lugar se cargó la tabla oficial del MSAL (ítem 46). Si Gonzalo quiere Gorelick igual, decidir qué versión.
+80. [x] (v1.7.0, 07/12) Glasgow modificado para lactantes y niños (Manual MSD, adaptado de Davis RJ y col., 1985). Reemplaza «Glasgow 15/15.» de la plantilla de TEC.
 81. [~] (v1.5.14, 24/11) Holliday-Segar y déficit de líquidos. Hecho: calculadora de líquidos de mantenimiento por peso (100/50/20 ml/kg/día; fuente: Bilkis y col., Arch Argent Pediatr 2007;105(5):436, que cita a Holliday y Segar). Falta: la parte de déficit (planes A/B/C del MSAL, Guía N.º 8: el PDF no se pudo leer el 24/11, ver «Problemas conocidos»).
 82. [x] (v1.4.59, 11/11) Superficie corporal (Mosteller).
 83. [x] (v1.4.58, 11/11) Calculadora de dosis libre (mg/kg → ml según concentración, con tope).
-84. [~] Score de McIsaac para faringitis (en pantalla, apoya la decisión del test). No empezado: sin acceso web a las fuentes oficiales el 11/11 (ver «Problemas conocidos» en PROYECTO.md). Reintentar.
+84. [x] (v1.7.0, 07/12) McIsaac (McIsaac WJ y col., CMAJ 1998, calculadora del Manual MSD). Edad desde el encabezado; en menores de 3 años no puntúa (no validado). Aclaración en pantalla: orienta el test, no reemplaza la confirmación microbiológica.
 85. [~] Fiebre sin foco en menores de 3 meses: criterios de bajo riesgo como recordatorio en pantalla. No empezado: sin acceso web a las fuentes oficiales el 11/11 (ver «Problemas conocidos» en PROYECTO.md). Reintentar.
 86. [x] (v1.4.60, 11/11) Conversor de unidades (lb↔kg, °F↔°C, pulgadas↔cm).
 

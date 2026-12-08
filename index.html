@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.6.1 (2026-12-07)
+  VERSION: 1.7.0 (2026-12-07)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.7.0 — Escalas clínicas en Intercurrencia (tarjeta nueva, se abre sola según el cuadro): Westley (laringitis), Pulmonary Score con SatO2 (crisis asmática), McIsaac (faringitis), evaluación de la hidratación A/B/C del MSAL con el plan A, B o C calculado por peso (diarrea), y Glasgow modificado (TEC). Cuando una escala está completa, sale en el examen físico (reemplaza «Score de Westley: 0-2» y «Glasgow 15/15» de la plantilla); si no se usa, el texto no cambia. Ficha del paciente plegable (recuerda la elección). Botón de calculadoras en el encabezado. Encabezado que entra en una fila de 900 a 1440 px. Vacunas y signos vitales más legibles en el celular.
   1.6.1 — Ítem 37 (parcial): banderas rojas y derivación de la dermatitis del pañal en pantalla (SAP, Comité de Dermatología). No cambia el texto generado.
   1.6.0 — Pulido estético integral (pedido de Gonzalo): ficha del paciente con franja del color de la pestaña (azul Control, coral Intercurrencia, cálido Apto) y edad destacada; barra de copiar flotante; secciones abiertas con ícono lleno; rótulos sin mayúsculas sostenidas; íconos propios en lugar de emojis en el interrogatorio; botón «Abrir todo / Plegar todo» en Control e Intercurrencia; en el celular, encabezado en una fila, pestañas que se deslizan solas a la activa y mediciones en 4 columnas. No cambia el texto generado.
   1.5.24 — Ítem 37 (parcial): banderas rojas de la urticaria en pantalla (SAP, Comité Nacional de Alergia 2021). No cambia el texto generado.
@@ -265,6 +266,65 @@ html[data-tema="oscuro"] details.card[open]>summary .ic{color:#0f1720}
 html[data-tema="oscuro"] details.card>summary .sum{color:var(--muted)}
 html[data-tema="oscuro"] ::selection{background:#2e5fd6;color:#fff}
 @media print{main>section.card:first-of-type::before{display:none}}
+
+/* v1.7.0: escalas clínicas, ficha del paciente plegable, botón de calculadoras en el encabezado, tabla de vacunas legible en el celular. */
+#calcHdr{flex:none;width:36px!important;min-width:36px;height:36px;padding:0!important;display:inline-grid;place-items:center;border-radius:10px}
+#calcHdr .i{width:18px;height:18px}
+.esctabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.esctabs button{border:1px solid var(--fline);background:var(--field);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.esctabs button:hover{border-color:var(--acc)}
+.esctabs button.on{background:var(--tab);border-color:var(--tab);color:#fff}
+.esctabs button.done::before{content:"";width:7px;height:7px;border-radius:50%;background:#2f9e63;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.esctabs .sugg{font:500 11px var(--font);opacity:.85;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.22)}
+.esctabs button:not(.on) .sugg{background:var(--tabbg);color:var(--tab)}
+#escNota{margin-bottom:10px}
+.escplan{margin-top:6px;font-size:13.5px;line-height:1.5}
+#iEscCard .tal{grid-template-columns:150px 1fr}
+#iEscCard .tal .to button b{display:inline-block;min-width:14px;text-align:center}
+/* Ficha plegable */
+#ficha{position:relative}
+#fichaBtn{position:absolute;top:10px;right:12px;z-index:2;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--hair);background:var(--card,#fff);color:var(--muted);font:600 12px var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+#fichaBtn:hover{color:var(--acc);border-color:var(--acc)}
+#fichaBtn .i{width:14px;height:14px}
+#fichaRes{display:none}
+#ficha.fold{padding-top:16px!important;padding-bottom:12px!important}
+#ficha.fold>*:not(#fichaBtn):not(#fichaRes):not(#valTxt){display:none!important}
+#ficha.fold #fichaRes{display:block;width:100%;text-align:left;background:none;border:0;padding:2px 110px 2px 2px;font:500 15px/1.35 var(--font);color:var(--ink);cursor:pointer}
+#ficha.fold #fichaRes b{font-weight:700}
+#ficha.fold #fichaRes .ps-x{color:var(--muted);font-weight:500}
+#ficha.fold #fichaRes .ps-v{color:var(--boy)}
+#ficha.fold #fichaRes .ps-m{color:var(--girl)}
+@media(min-width:601px){#ficha:not(.fold) .patient{padding-right:96px}}
+@media print{#fichaBtn{display:none}}
+/* Celular */
+@media(max-width:600px){
+ #calcHdr{display:none}
+ .grp:nth-child(2) .grow{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grp:nth-child(2) .grow>label.f:last-of-type{grid-column:span 2}
+ table.vac td{overflow-wrap:normal;word-break:normal}
+ table.vac .st{font-size:11px;padding:2px 7px;display:inline-block;line-height:1.3}
+ #ta{width:100%}
+ table.vac td:nth-child(4){font-size:11.5px;color:var(--muted)}
+ #iEscCard .tal{grid-template-columns:1fr}
+ #iEscCard .tal .tl{padding-top:6px}
+ #fichaBtn{top:8px;right:8px}
+}
+html[data-tema="oscuro"] #fichaBtn{background:var(--field);border-color:#2a3744}
+html[data-tema="oscuro"] .esctabs button.done::before{box-shadow:none}
+#ficha.fold #fichaRes{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+@media(min-width:601px){
+ .topbar{gap:8px}
+ nav.tabs button[data-t]{padding-left:13px;padding-right:13px}
+ #calcHdr,#temaBtn,#compBtn{width:34px!important;min-width:34px;height:34px}
+}
+@media(min-width:601px) and (max-width:1180px){
+ .brand{font-size:0;gap:0}
+ #nuevo .lbl-l{display:none}
+}
+@media(min-width:601px) and (max-width:900px){#calcHdr{display:none}}
+@media(min-width:601px){header .wrap.topbar{max-width:1240px}}
+@media(min-width:601px){header .wrap.topbar{padding-left:16px;padding-right:16px;box-sizing:border-box}}
+@media(min-width:601px){body.compact .brand{font-size:0;gap:0}body.compact #nuevo .lbl-l{display:none}body.compact nav.tabs button[data-t]{padding-left:10px;padding-right:10px}}
 </style>
 </head>
 <body>
@@ -284,6 +344,7 @@ html[data-tema="oscuro"] ::selection{background:#2e5fd6;color:#fff}
       <button data-t="docs">Recetas</button>
       <button data-t="ajustes">Ajustes</button>
     </nav>
+    <button class="btn ghost sm" id="calcHdr" type="button" title="Calculadoras (Alt+0)" aria-label="Abrir calculadoras"><svg class="i" aria-hidden="true"><use href="#i-calc"/></svg></button>
     <button class="btn ghost sm" id="temaBtn" type="button" aria-pressed="false" aria-label="Cambiar tema claro u oscuro"><svg class="i" aria-hidden="true"><use href="#i-tema"></use></svg></button>
     <button class="btn ghost sm" id="compBtn" type="button" title="Modo compacto (para usar en media pantalla al lado del sistema de turnos)" aria-pressed="false" aria-label="Modo compacto"><svg class="i" aria-hidden="true"><use href="#i-columnas"/></svg></button>
     <button class="btn ghost sm" id="nuevo" title="Borra los datos del paciente"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg>Nuevo<span class="lbl-l"> paciente</span></button>
@@ -294,7 +355,9 @@ html[data-tema="oscuro"] ::selection{background:#2e5fd6;color:#fff}
 <main class="wrap" id="formPanel" tabindex="-1">
 
 <!-- ================= PACIENTE ================= -->
-<section class="card">
+<section class="card" id="ficha">
+  <button type="button" id="fichaBtn" aria-expanded="true" title="Plegar o desplegar los datos del paciente"><svg class="i" aria-hidden="true"><use href="#i-plegar"/></svg><span>Plegar</span></button>
+  <button type="button" id="fichaRes" aria-label="Datos del paciente: desplegar para editar"></button>
   <div class="patient">
     <div class="sexo need" id="sexoBox">
       <button data-s="v" class="v">♂ Varón</button>
@@ -597,6 +660,17 @@ html[data-tema="oscuro"] ::selection{background:#2e5fd6;color:#fff}
       <div class="tal" id="iTal"></div>
       <div class="talres" id="talRes"></div>
       <div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" class="btn ghost sm" id="talBorrar">Borrar puntaje</button></div>
+    </div>
+  </details>
+
+  <details class="card" id="iEscCard">
+    <summary><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-calc"/></svg></span>Escalas clínicas<span class="sum" id="sumEscal"></span></summary>
+    <div class="inner">
+      <div class="esctabs" id="escTabs" role="group" aria-label="Elegir escala"></div>
+      <div class="hint" id="escNota"></div>
+      <div class="tal" id="escGrid"></div>
+      <div class="talres" id="escRes" aria-live="polite"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" class="btn ghost sm" id="escBorrar">Borrar esta escala</button></div>
     </div>
   </details>
 
@@ -1053,7 +1127,7 @@ html[data-tema="oscuro"] ::selection{background:#2e5fd6;color:#fff}
 
 <script>
 "use strict";
-const VERSION = "1.6.1";
+const VERSION = "1.7.0";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -2183,12 +2257,112 @@ function efConTal(ef){
   const re=/Score de Tal:\s*_\s*\/\s*12\.?/i;
   return re.test(ef)? ef.replace(re, t+".") : (ef? ef+"\n" : "")+t+".";
 }
+
+/* v1.7.0: escalas clínicas en Intercurrencia (ítems 77, 78, 80, 84 y 46/79). Cada escala se completa con un clic por fila; cuando están todas las filas, la línea se agrega al examen físico del texto. Si no se usa, el texto no cambia.
+   Fuentes (verificadas el 07/12/2026):
+   - Westley: Westley CR, Cotton EK, Brooks JG. Am J Dis Child 1978;132:484-7. Cortes de gravedad: SEUP, Protocolos de Urgencias 4.ª ed. 2024, «Laringitis» (leve ≤ 2; moderada 3-7; grave 8-11; ≥ 12 insuficiencia respiratoria inminente).
+   - Pulmonary Score: Smith SR, Baty JD, Hodge D. Acad Emerg Med 2002;9:99-104. Tabla, nota y gravedad combinada con SatO2: SEUP, Protocolos 4.ª ed. 2024, «Crisis asmática» (leve 0-3 y SatO2 > 94 %; moderada 4-6 o 91-94 %; grave > 6 o < 91 %; ante discordancia, la más grave).
+   - McIsaac: McIsaac WJ y col. CMAJ 1998;158:75-83 (tal como lo presenta el Manual MSD, calculadora «Modificación de McIsaac de los criterios de Centor»).
+   - Deshidratación: Ministerio de Salud de la Nación, «Plan de abordaje integral de la enfermedad diarreica aguda», Guía para el equipo de salud n.º 8, 2.ª ed., 2015 (con SAP, SADI, SAIP y OPS): tabla A/B/C, planes A, B y C.
+   - Glasgow modificado para lactantes y niños: Manual MSD (adaptado de Davis RJ y col., 1985, y Morray JP y col.). */
+const ESC = {
+  westley:{n:"Escala de Westley", corto:"Westley", cuadros:["laring"], icon:"pulmon",
+    nota:"Laringitis. Westley CR y col., Am J Dis Child 1978. Cortes según SEUP 2024: leve ≤ 2; moderada 3-7; grave 8-11; ≥ 12 insuficiencia respiratoria inminente.",
+    f:[{k:"est",n:"Estridor",o:[["no",0],["con la agitación",1],["en reposo",2]]},
+       {k:"ret",n:"Retracciones",o:[["no",0],["leves",1],["moderadas",2],["graves",3]]},
+       {k:"ent",n:"Entrada de aire",o:[["normal",0],["disminuida",1],["muy disminuida",2]]},
+       {k:"cia",n:"Cianosis",o:[["no",0],["con la agitación",4],["en reposo",5]]},
+       {k:"con",n:"Conciencia",o:[["normal",0],["alterada / desorientado",5]]}],
+    max:17, grav:n=> n<=2?["leve","leve"] : n<=7?["moderada","mod"] : n<=11?["grave","grave"] : ["insuficiencia respiratoria inminente","grave"]},
+  pulm:{n:"Pulmonary Score", corto:"Pulmonary Score", cuadros:["asma"], icon:"pulmon",
+    nota:"Crisis asmática. Smith SR y col., Acad Emerg Med 2002. SEUP 2024: si no hay sibilancias y el esternocleidomastoideo está activo, puntuar sibilancias con 3. Leve 0-3 y SatO₂ > 94 %; moderada 4-6 o SatO₂ 91-94 %; grave > 6 o SatO₂ < 91 % (si no coinciden, vale la más grave).",
+    f:[{k:"fr",n:"FR",edad:true,o:[["< 30 | < 20",0],["31-45 | 21-35",1],["46-60 | 36-50",2],["> 60 | > 50",3]]},
+       {k:"sib",n:"Sibilancias",o:[["no",0],["final de la espiración, con estetoscopio",1],["toda la espiración, con estetoscopio",2],["inspiración y espiración sin estetoscopio",3]]},
+       {k:"ecm",n:"Uso del esternocleidomastoideo",o:[["no",0],["leve",1],["moderado",2],["máximo",3]]}],
+    max:9, grav:(n)=>{ const s=num("sat"); let g = n<=3?0 : n<=6?1 : 2; if(s!==null){ const gs = s>94?0 : s>=91?1 : 2; g=Math.max(g,gs); } return [["leve","leve"],["moderada","mod"],["grave","grave"]][g]; }},
+  mcisaac:{n:"Puntaje de McIsaac", corto:"McIsaac", cuadros:["faring"], icon:"lupa",
+    nota:"Faringitis. McIsaac WJ y col., CMAJ 1998 (Manual MSD). La edad se toma del encabezado. Orienta a quién hacerle test rápido o cultivo; no reemplaza la confirmación microbiológica.",
+    f:[{k:"t",n:"Temperatura > 38 °C",o:[["no",0],["sí",1]]},
+       {k:"tos",n:"Tos",o:[["presente",0],["ausente",1]]},
+       {k:"gang",n:"Adenopatía cervical anterior dolorosa",o:[["no",0],["sí",1]]},
+       {k:"amig",n:"Hipertrofia o exudado amigdalino",o:[["no",0],["sí",1]]}],
+    extra:()=>{ const e=edad(); if(!e) return null; const a=e.months/12; return a>=45? -1 : a>=15? 0 : a>=3? 1 : null; },
+    max:5, grav:n=> n<=1?["0-1: probabilidad baja; sin test ni antibiótico","leve"] : n<=3?["2-3: test rápido o cultivo; tratar si es positivo","mod"] : ["4-5: probabilidad alta; test o cultivo","grave"]},
+  desh:{n:"Evaluación de la hidratación", corto:"Hidratación", cuadros:["gea","abd"], icon:"gota",
+    nota:"Diarrea aguda. MSAL, Plan de abordaje integral de la enfermedad diarreica aguda (Guía n.º 8, 2015): dos o más signos de la columna B = deshidratación (plan B); dos o más de la C = deshidratación grave (plan C).",
+    f:[{k:"sed",n:"Sed",o:[["normal",0],["aumentada",1],["excesiva",2]]},
+       {k:"ori",n:"Orina",o:[["normal",0],["poca y oscura",1],["sin orina hace 6 h",2]]},
+       {k:"asp",n:"Aspecto",o:[["alerta",0],["irritable o letárgico",1],["deprimido o comatoso",2]]},
+       {k:"ojo",n:"Ojos",o:[["normales",0],["hundidos",1],["muy hundidos",2]]},
+       {k:"boc",n:"Boca y lengua",o:[["húmedas",0],["secas",1],["muy secas, sin saliva",2]]},
+       {k:"res",n:"Respiración",o:[["normal",0],["más rápida de lo normal",1],["muy rápida y profunda",2]]},
+       {k:"pli",n:"Pliegue",o:[["se deshace rápido",0],["lento",1],["muy lento (> 2 s)",2]]},
+       {k:"fon",n:"Fontanela",opc:true,o:[["normal",0],["hundida",1],["muy hundida",2]]},
+       {k:"pul",n:"Pulso",o:[["normal",0],["más rápido de lo normal",1],["muy rápido, débil o no palpable",2]]},
+       {k:"rel",n:"Relleno capilar",o:[["< 2 s",0],["3-5 s",1],["> 5 s",2]]}]},
+  glas:{n:"Glasgow modificado", corto:"Glasgow", cuadros:["tec"], icon:"cerebro",
+    nota:"Glasgow modificado para lactantes y niños (Manual MSD; adaptado de Davis RJ y col., 1985). Cada opción muestra lactante | niño cuando difieren. MSD: ≤ 8 sugiere posible necesidad de intubación.",
+    f:[{k:"o",n:"Apertura ocular",o:[["espontánea",4],["a la voz",3],["al dolor",2],["no",1]]},
+       {k:"v",n:"Respuesta verbal",o:[["balbucea | orientada",5],["llanto irritable | confusa",4],["llora al dolor | palabras inadecuadas",3],["se queja al dolor | sonidos incomprensibles",2],["no",1]]},
+       {k:"m",n:"Respuesta motora",o:[["movimientos espontáneos | obedece",6],["se retira al tacto | localiza el dolor",5],["se retira al dolor",4],["flexión anormal (decorticación)",3],["extensión anormal (descerebración)",2],["no",1]]}],
+    max:15}
+};
+let escS = {}, escSel = null;
+function escFilas(id){ return ESC[id].f.filter(r=>!(r.opc && (!escS[id] || escS[id][r.k]===undefined) && escOpcOmit(id,r))); }
+function escOpcOmit(id,r){ if(id==="desh" && r.k==="fon"){ const e=edad(); return !e || e.months>=18; } return false; }
+function escCompleta(id){ const v=escS[id]||{}; return escFilas(id).every(r=>v[r.k]!==undefined); }
+function escTotal(id){ const E=ESC[id], v=escS[id]||{}; if(!escCompleta(id)) return null;
+  if(id==="desh"){ const sel=escFilas(id).map(r=>v[r.k]); const c=sel.filter(x=>x===2).length, b=sel.filter(x=>x>=1).length; return c>=2? "C" : b>=2? "B" : "A"; }
+  let n=escFilas(id).reduce((a,r)=>a+r.o[v[r.k]][1],0); if(E.extra){ const x=E.extra(); if(x===null) return null; n+=x; } return Math.max(0,n); }
+function escOptTxt(id,r,i){ let t=r.o[i][0]; if(r.edad){ const e=edad(), p=t.split(" | "); return !e? p[0]+" (< 6 a) / "+p[1]+" (≥ 6 a)" : e.months<72? p[0] : p[1]; } return t; }
+function escLinea(id){ const E=ESC[id], v=escS[id]||{}, n=escTotal(id); if(n===null) return "";
+  if(id==="desh"){ const g={A:"sin deshidratación (A)",B:"deshidratación (B)",C:"deshidratación grave (C)"}[n];
+    const alt=escFilas(id).filter(r=>v[r.k]>0).map(r=>r.n.toLowerCase()+": "+r.o[v[r.k]][0]);
+    return `Evaluación de la hidratación (MSAL): ${g}`+(alt.length? ` (${alt.join("; ")})` : "")+"."; }
+  if(id==="glas"){ return `Glasgow ${n}/15 (O${E.f[0].o[v.o][1]} V${E.f[1].o[v.v][1]} M${E.f[2].o[v.m][1]}).`; }
+  if(id==="mcisaac"){ const x=E.extra(), pos={t:"T > 38 °C",tos:"sin tos",gang:"adenopatía cervical anterior dolorosa",amig:"hipertrofia o exudado amigdalino"};
+    const det=[x>0? "edad 3-14 años +1" : x<0? "edad ≥ 45 años −1" : "edad 15-44 años 0"].concat(E.f.filter(r=>v[r.k]===1).map(r=>pos[r.k]));
+    return `Puntaje de McIsaac ${n}/5 (${det.join(", ")}).`; }
+  const g=E.grav(n)[0], nom=r=> /^[A-Z]{2}/.test(r.n)? r.n : r.n.charAt(0).toLowerCase()+r.n.slice(1);
+  const det=escFilas(id).map(r=>`${nom(r)}: ${escOptTxt(id,r,v[r.k])} (${r.o[v[r.k]][1]})`);
+  return `${E.n} ${n}/${E.max}, ${g} (${det.join(", ")}).`; }
+function escPlan(){ const n=escTotal("desh"); if(!n) return ""; const w=num("peso"), e=edad(), m=e? e.months : null;
+  const f=x=>fmtN(Math.round(x/10)*10,0);
+  if(n==="A") return "Plan A: más líquido que lo habitual y seguir alimentándolo. Después de cada deposición líquida, sales de rehidratación oral: "+(m===null? "< 2 años 50-100 ml; ≥ 2 años 100-200 ml" : m<24? "50-100 ml" : m<168? "100-200 ml" : "a demanda (mínimo 2 litros por día) más un vaso por deposición")+". Control en 24 horas y pautas de alarma.";
+  if(n==="B") return "Plan B: sales de rehidratación oral "+(w? f(w*50)+" a "+f(w*100)+" ml (50-100 ml/kg)" : "50-100 ml/kg")+" en 4 horas, ofreciendo 20 ml/kg cada 20 minutos"+(w? " (≈ "+f(w*20)+" ml)" : "")+". Si vomita, esperar 10 minutos y seguir más lento; sonda nasogástrica si vomita más de 4 veces en 1 hora o rechaza. Reevaluar a las 4 horas.";
+  return "Plan C: emergencia; derivación urgente al hospital. Shock: solución fisiológica "+(w? f(w*20)+" ml (20 ml/kg)" : "20 ml/kg")+" en menos de 20 minutos (repetir si persiste). Luego solución polielectrolítica "+(w? f(w*25)+" ml/h (25 ml/kg/h)" : "25 ml/kg/h")+". Si puede beber, sales de rehidratación oral 20 ml/kg/h durante el traslado."; }
+const ESC_RE={westley:/Score de Westley:[^.\n]*\./i, glas:/Glasgow 15\/15\./};
+function efConEsc(ef){ const L=[]; Object.keys(ESC).forEach(id=>{ const l=escLinea(id); if(!l) return; const re=ESC_RE[id]; if(re && re.test(ef)) ef=ef.replace(re,l); else L.push(l); }); return L.length? (ef? ef+"\n" : "")+L.join("\n") : ef; }
+function escSet(id,h){ const el=$(id); if(el.innerHTML!==h && el._h!==h){ el.innerHTML=h; el._h=h; } }
+function escSugerida(){ return iCur? Object.keys(ESC).find(id=>ESC[id].cuadros.includes(iCur.id)) : null; }
+function renderEscalas(){
+  const card=$("iEscCard"); if(!card) return;
+  const sug=escSugerida(), usadas=Object.keys(ESC).filter(id=>escS[id] && Object.keys(escS[id]).length);
+  if(!escSel || (!usadas.includes(escSel) && sug && escSel!==sug && !card.dataset.manual)) escSel = sug || usadas[0] || "westley";
+  if(card.dataset.cuadro!==(iCur&&iCur.id)){ card.dataset.cuadro=iCur&&iCur.id||""; card.dataset.manual=""; escSel = sug || usadas[0] || escSel; card.open = !!sug || usadas.length>0; }
+  escSet("escTabs", Object.keys(ESC).map(id=>`<button type="button" data-esc="${id}" class="${id===escSel?"on":""}${escCompleta(id)&&escS[id]?" done":""}">${ESC[id].corto}${id===sug?' <span class="sugg">sugerida</span>':""}</button>`).join(""));
+  const E=ESC[escSel], v=escS[escSel]||{};
+  $("escNota").textContent = E.nota;
+  escSet("escGrid", escFilas(escSel).map(r=>{
+    const lab = r.edad? (()=>{ const e=edad(); return !e? "FR (< 6 / ≥ 6 años)" : e.months<72? "FR (< 6 años)" : "FR (≥ 6 años)"; })() : r.n;
+    return `<div class="tl">${lab}</div><div class="to">`+r.o.map((o,i)=>`<button type="button" data-ek="${r.k}" data-v="${i}" class="${v[r.k]===i?"on":""}">${escSel==="desh"? `<b>${"ABC"[o[1]]}</b>` : `<b>${o[1]}</b>`} ${escOptTxt(escSel,r,i)}</button>`).join("")+`</div>`; }).join("")
+    + (escSel==="mcisaac"? `<div class="tl">Edad</div><div class="to"><span class="hint" style="padding-top:5px">${(()=>{ const x=E.extra(); const e=edad(); return !e? "Cargá la fecha de nacimiento" : x===null? "Menor de 3 años: el puntaje no está validado a esta edad" : (x>0?"+":"")+x+" punto"+(Math.abs(x)===1?"":"s")+" (3-14 años: +1; 15-44: 0; ≥ 45: −1)"; })()}</span></div>` : ""));
+  const n=escTotal(escSel), tot=escFilas(escSel).length, cnt=escFilas(escSel).filter(r=>v[r.k]!==undefined).length, res=$("escRes");
+  let cls="", html;
+  if(n===null) html = `Completá las ${tot} filas (${cnt}/${tot}). Cuando esté completa, se agrega al examen físico del texto.`;
+  else if(escSel==="desh"){ cls = n==="A"?" leve" : n==="B"?" mod" : " grave"; html = `<b>${escLinea("desh")}</b>`+(n!=="A" && /normohidratad/i.test($("iEF").value)? ` <span class="hint">El examen físico dice «normohidratado/a»: corregilo.</span>` : "")+`<div class="escplan">${escPlan()}</div><div class="row" style="gap:6px;margin-top:6px"><button type="button" class="btn sec sm" id="escPlanCopy">Copiar plan</button><button type="button" class="btn sec sm" id="escPlanPos">Agregar el plan a la conducta</button></div>`; }
+  else { if(E.grav){ const gg=E.grav(n); cls=" "+gg[1]; } html = `<b>${escLinea(escSel)}</b>`+(escSel==="mcisaac"? ` <span class="hint">${E.grav(n)[0]} (McIsaac 1998).</span>` : "")+(escSel==="glas" && n<=8? ` <span class="hint">MSD: ≤ 8 sugiere posible necesidad de intubación.</span>` : "")+(escSel==="pulm" && num("sat")===null? ` <span class="hint">Cargá la SatO₂ en el encabezado para la gravedad combinada.</span>` : ""); }
+  res.className="talres"+cls; escSet("escRes", html);
+  const lis=Object.keys(ESC).filter(id=>escTotal(id)!==null).map(id=>ESC[id].corto+" "+(id==="desh"? escTotal(id) : escTotal(id)));
+  $("sumEscal").textContent = lis.length? lis.join(" · ") : (sug? "sugerida: "+ESC[sug].corto : "Westley, Pulmonary Score, McIsaac, hidratación, Glasgow");
+}
+
 function loadInter(id){
   iCur = (String(id).startsWith("u:") && plCuadro(id)) || INTER.find(x=>x.id===id) || INTER[0];
   iSintState = iCur.s.map(s=>[s[0],s[1]]);
   iEstState = iCur.est.map(s=>[s[0],s[1]]);
   iCondState = iCur.c.map(s=>[s[0],s[1]]);
-  talS = {};
+  talS = {}; escS = {};
   $("iDx").value = iCur.dx;
   $("iControl").value = iCur.ctrl || "48 hs";
   /* v1.4.27: cuadros sin reposo (rep:"") — al salir de uno de ellos se vuelve a 48 hs */
@@ -2933,7 +3107,7 @@ function genInter(){
     L.push(sec("Medio epidemiológico", $("iMV").value));
   }
   const sv=svTxt(); if(sv) L.push(sec("SV", sv));
-  L.push(sec("Examen físico", efConTal($("iEF").value.trim())));
+  L.push(sec("Examen físico", efConEsc(efConTal($("iEF").value.trim()))));
   L.push(sec("Datos positivos", $("iPos").value.trim()));
   const est = iEstState.filter(s=>s[1]).map(s=>G(s[0])); if($("iEstOtro").value) est.push($("iEstOtro").value);
   if(est.length) L.push(sec("Estudios", est.join(". ")));
@@ -3006,7 +3180,7 @@ function genParte(tipo){
   const e=edad(), t=S.tab, L=[];
   if(tipo==="ef"){
     if(t==="control") L.push(sec("Examen físico",$("cEF").value.trim()), sec("Datos positivos",$("cPos").value.trim()));
-    else if(t==="inter") L.push(sec("SV",svTxt()), sec("Examen físico",efConTal($("iEF").value.trim())), sec("Datos positivos",$("iPos").value.trim()));
+    else if(t==="inter") L.push(sec("SV",svTxt()), sec("Examen físico",efConEsc(efConTal($("iEF").value.trim()))), sec("Datos positivos",$("iPos").value.trim()));
     else if(t==="apto") L.push(sec("SV",svTxt()), sec("Examen físico",$("aEF").value.trim()), sec("Datos positivos",$("aPos").value.trim()));
   } else if(tipo==="plan"){
     if(t==="control"){ L.push(sec("Impresión diagnóstica", $("cDx").value.trim())); const p=planControl(e?e.months:cB.min); if(p.length) L.push(encL("Plan")+p.join("\n")); L.push(sec("Pendientes",$("cPend").value.trim()), sec("Próximo control",$("cProx").value)); if($("cObs").value) L.push(sec("Observaciones",$("cObs").value)); }
@@ -3189,6 +3363,11 @@ const FUENTES = [
   ["SAP, Estreñimiento funcional en pediatría, diagnóstico y tratamiento (Arch Argent Pediatr 119(1):S39-S47)","2021","Banderas rojas de la constipación","v1.5.19 (28/11/2026)"],
   ["SAP, Cuestas G y Rodríguez H, Algoritmo para el manejo de la obstrucción laríngea en pediatría (Arch Argent Pediatr 120(3):209-216) y Ramírez F y col., Guía de infección urinaria, actualización 2022 (120(5):S69-S87)","2022","Banderas rojas y derivación de laringitis e ITU","v1.5.15 (26/11/2026)"],
   ["Bilkis M y col., Hidratación endovenosa en la práctica clínica (Arch Argent Pediatr 105(5):436-443), que cita a Holliday y Segar","2007","Líquidos de mantenimiento (calculadora)","v1.5.14 (24/11/2026)"],
+  ["Ministerio de Salud de la Nación (con SAP, SADI, SAIP y OPS), Plan de abordaje integral de la enfermedad diarreica aguda, Guía para el equipo de salud n.º 8, 2.ª ed.","2015","Escalas clínicas: evaluación de la hidratación A/B/C y planes A, B y C con volúmenes por peso","v1.7.0 (07/12/2026)"],
+  ["Westley CR, Cotton EK, Brooks JG. Am J Dis Child 1978;132:484-7; cortes de gravedad de SEUP, Protocolos de Urgencias Pediátricas 4.ª ed., «Laringitis»","2024","Escalas clínicas: escala de Westley","v1.7.0 (07/12/2026)"],
+  ["Smith SR, Baty JD, Hodge D. Validation of the pulmonary score. Acad Emerg Med 2002;9:99-104; tabla y gravedad con SatO2 de SEUP, Protocolos 4.ª ed., «Crisis asmática»","2024","Escalas clínicas: Pulmonary Score","v1.7.0 (07/12/2026)"],
+  ["McIsaac WJ y col. A clinical score to reduce unnecessary antibiotic use in patients with sore throat. CMAJ 1998;158:75-83 (calculadora del Manual MSD)","1998","Escalas clínicas: puntaje de McIsaac","v1.7.0 (07/12/2026)"],
+  ["Manual MSD para profesionales, «Escala del coma de Glasgow modificada para lactantes y niños» (adaptada de Davis RJ y col., 1985)","2025","Escalas clínicas: Glasgow modificado","v1.7.0 (07/12/2026)"],
   ["Plantillas propias de evoluciones e historia clínica del Dr. Pereira","2026","Cuadros de intercurrencia originales y sus dosis (pendientes de revisión médica)","v1.0.0 (06/11/2026)"]
 ];
 function renderFuentes(){ const ul=$("fuentesList"); if(ul) ul.innerHTML = FUENTES.map(f=>"<li><b>"+mfEsc(f[0])+"</b><span>Referencia: "+mfEsc(f[1])+" · Se usa en: "+mfEsc(f[2])+" · Cargada en la app: "+mfEsc(f[3])+"</span></li>").join(""); }
@@ -3232,7 +3411,7 @@ function update(){
     el.innerHTML = tp? `<b>${tp.corto.replace(/</g,"&lt;")}</b> · ${tp.clase}<small>AAP 2017 · ${edad().y} años, talla P${tp.col}${tp.sinTalla?" (sin talla: se asume P50)":""} · P90 ${tp.p90} · P95 ${tp.p95} · P95+12 ${tp.p95m12}</small>` : why? why : ""; } }
   if(S.tab==="perc") renderCharts();
   updateSums(e, pr);
-  if(iCur){ renderInterDoses(); renderTal(); if($("iFam")) $("iFam").value=famInter(false); }
+  if(iCur){ renderInterDoses(); renderTal(); renderEscalas(); if($("iFam")) $("iFam").value=famInter(false); }
   let txt = S.tab==="control"? genControl() : S.tab==="inter"? genInter() : S.tab==="apto"? genApto() : S.tab==="vac"? (genReceta()||"No hay vacunas seleccionadas para recetar.") : S.tab==="perc"? genPerc() : S.tab==="docs"? genDoc(S.doc) : "";
   if($("sMay").value==="mayus") txt = txt.toUpperCase();
   $("out").value = txt;
@@ -3584,7 +3763,7 @@ function undoGuardar(){
   const supl={}; document.querySelectorAll("#cSupl input").forEach(i=>supl[i.dataset.s]=i.checked);
   UNDO={ t:Date.now(), vals, supl, sexo:S.sexo, iModo:S.iModo, cB:cB&&cB.id, iSel:$("iSel").value,
     cHitosState:cl(cHitosState), cRecState:cl(cRecState), cEstState:cl(cEstState),
-    iSintState:cl(iSintState), iEstState:cl(iEstState), iCondState:cl(iCondState), talS:cl(talS), efDirty:cl(efDirty),
+    iSintState:cl(iSintState), iEstState:cl(iEstState), iCondState:cl(iCondState), talS:cl(talS), escS:cl(escS), efDirty:cl(efDirty),
     vacSel:[...vacSel], vacKey, uso:[...usoContados], cDxDirty, pesqS:cl(pesqS), sdS:cl(sdS), fieS:cl(fieS), evoS:cl(evoS), vacRec:[...vacRec], rpItems:cl(rpItems), peSel:[...peSel] };
 }
 function undoAplicarVals(vals){ Object.keys(vals).forEach(id=>{ const el=$(id); if(!el) return; if("c" in vals[id]) el.checked=vals[id].c; else el.value=vals[id].v; }); }
@@ -3595,7 +3774,7 @@ function undoRestaurar(){
   if(u.cB) cB = CTRL.find(b=>b.id===u.cB) || cB;
   cHitosState=u.cHitosState; cRecState=u.cRecState; cEstState=u.cEstState;
   iCur = (String(u.iSel).startsWith("u:") && plCuadro(u.iSel)) || INTER.find(x=>x.id===u.iSel) || iCur;
-  iSintState=u.iSintState; iEstState=u.iEstState; iCondState=u.iCondState; talS=u.talS;
+  iSintState=u.iSintState; iEstState=u.iEstState; iCondState=u.iCondState; talS=u.talS; escS=u.escS||{};
   Object.assign(efDirty, u.efDirty);
   S.iModo=u.iModo; document.querySelectorAll("#iModo button").forEach(x=>x.classList.toggle("on", x.dataset.m===S.iModo)); $("iCtrlBox").classList.toggle("hidden", S.iModo==="ini");
   vacSel=new Set(u.vacSel); vacKey=u.vacKey; cDxDirty=u.cDxDirty; pesqS=u.pesqS||{}; sdS=u.sdS||{}; fieS=u.fieS||{}; evoS=u.evoS||{ev:0}; vacRec=new Set(u.vacRec||[]); rpItems=u.rpItems&&u.rpItems.length? u.rpItems : [{}]; renderRp(); peSel=new Set(u.peSel||[]); renderPe(); usoContados.clear(); u.uso.forEach(x=>usoContados.add(x));
@@ -3916,7 +4095,13 @@ async function autodiag(){
     ["w","h","pc","imc"].forEach(k=>["v","m"].forEach(sx=>{ const t=LMS[k][sx]; ok(Array.isArray(t)&&t.length>10, "LMS "+k+" "+sx+" sin datos"); [0,Math.floor(t.length/2),t.length-1].forEach(i=>{ const l=t[i].slice(1); nCalc++; ok(Math.abs(zOf(l[1],l))<1e-9, `z de la mediana ≠ 0 (${k} ${sx} fila ${i})`); ok(Math.abs(zOf(xOf(1.881,l),l)-1.881)<1e-6, `ida y vuelta P97 (${k} ${sx} fila ${i})`); }); }));
     ["l","h"].forEach(tp=>["v","m"].forEach(sx=>{ const t=LMS_PT[tp][sx], l=ptLMS(sx,t[5][0],tp); nCalc++; ok(l && Math.abs(l[1]-t[5][2])<1e-9, "peso/talla "+tp+" "+sx); ok(ptLMS(sx,t[0][0]-1,tp)===null, "peso/talla fuera de tabla "+tp+" "+sx); }));
     nCalc+=6; ok(Math.abs(zAdj(xOf(3,[1,10,0.1])+ (xOf(3,[1,10,0.1])-xOf(2,[1,10,0.1])),[1,10,0.1])-4)<1e-9, "z ajustado OMS (> 3)");
-    ok(Math.abs(Math.sqrt(170*70/3600)-1.818)<0.001, "Mosteller"); $("hsPeso").value="25"; ok(hsCalc().dia===1600 && Math.abs(hsCalc().h-66.67)<0.01, "Holliday-Segar 25 kg = 1600 ml/día"); $("hsPeso").value="8"; ok(hsCalc().dia===800, "Holliday-Segar 8 kg"); $("hsPeso").value=""; calcHS(); ok(Math.abs(Phi(0)-0.5)<1e-6 && Math.abs(Phi(1.881)-0.97)<0.001, "Phi");
+    ok(Math.abs(Math.sqrt(170*70/3600)-1.818)<0.001, "Mosteller"); $("hsPeso").value="25"; ok(hsCalc().dia===1600 && Math.abs(hsCalc().h-66.67)<0.01, "Holliday-Segar 25 kg = 1600 ml/día"); $("hsPeso").value="8"; ok(hsCalc().dia===800, "Holliday-Segar 8 kg");
+    { const bk=escS; escS={westley:{est:2,ret:2,ent:1,cia:0,con:0}, pulm:{fr:1,sib:2,ecm:1}, glas:{o:0,v:0,m:0}, desh:{sed:1,ori:0,asp:0,ojo:1,boc:1,res:0,pli:0,fon:0,pul:0,rel:0}};
+      ok(escTotal("westley")===5 && ESC.westley.grav(5)[0]==="moderada", "Westley 5 = moderada");
+      ok(escTotal("pulm")===4, "Pulmonary Score 4"); ok(escTotal("glas")===15 && /^Glasgow 15\/15 \(O4 V5 M6\)/.test(escLinea("glas")), "Glasgow 15");
+      ok(escTotal("desh")==="B", "hidratación MSAL: 3 signos B = plan B");
+      escS.desh={sed:2,ori:2,asp:0,ojo:1,boc:0,res:0,pli:0,fon:0,pul:0,rel:0}; ok(escTotal("desh")==="C", "hidratación MSAL: 2 signos C = plan C");
+      escS={}; ok(efConEsc("x")==="x", "sin escalas el examen físico no cambia"); escS=bk; } $("hsPeso").value=""; calcHS(); ok(Math.abs(Phi(0)-0.5)<1e-6 && Math.abs(Phi(1.881)-0.97)<0.001, "Phi");
     ok(BP_T.v.length===17 && BP_T.m.length===17 && BP_T.v.every(r=>r.length===6 && r.every(c=>c.length===7)), "tabla de presión arterial incompleta");
     ok(BP_T.v.every(r=>r[0].every((x,i)=>x<r[1][i] && r[1][i]<r[2][i])) && BP_T.m.every(r=>r[3].every((x,i)=>x<r[4][i] && r[4][i]<r[5][i])), "presión arterial: P50 < P90 < P95");
     ok(dm(sumar(new Date(2026,11,28),10))==="07/01", "suma de fechas"); const rr=parseMedLinea("12/3 7,2kg 66cm", new Date(2026,10,11)); ok(rr && rr.w===7.2 && rr.h===66, "lector de mediciones");
@@ -3970,6 +4155,30 @@ function bkAplicar(reemplazar){ const o=BK; if(!o) return; let nf=0, np=0;
   saveSettings(); mfSave(); plSave(); $("fmtBar").value=$("sEnc").value; $("sInicioChk").checked=$("sInicio").value!=="no"; aplicarTema(); aplicarCompacto(); aplicarZoom(); usoResumen(); update();
   BK=null; $("bkBox").classList.add("hidden"); toast((reemplazar? "Respaldo restaurado: " : "Respaldo agregado: ")+nf+" frases y "+np+" plantillas"); }
 $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(true);
+</script>
+<script>/* v1.7.0: interacciones de las escalas, ficha plegable y acceso a calculadoras. */
+(function(){
+  var card=document.getElementById("iEscCard");
+  if(card) card.addEventListener("click", function(ev){
+    var t=ev.target.closest("button[data-esc]"); if(t){ escSel=t.dataset.esc; card.dataset.manual="1"; renderEscalas(); return; }
+    var b=ev.target.closest("button[data-ek]"); if(b){ var o=escS[escSel]||(escS[escSel]={}), k=b.dataset.ek, v=+b.dataset.v; if(o[k]===v) delete o[k]; else o[k]=v; if(!Object.keys(o).length) delete escS[escSel]; update(); return; }
+    if(ev.target.id==="escBorrar"){ delete escS[escSel]; update(); return; }
+    if(ev.target.id==="escPlanCopy"){ copy(escPlan(),"Plan copiado"); return; }
+    if(ev.target.id==="escPlanPos"){ var c=$("iCondOtro"), p=escPlan(); if(c.value.indexOf(p)<0) c.value=(c.value.trim()? c.value.trim()+" " : "")+p; update(); toast("Plan agregado a la conducta"); return; }
+  });
+  var h=document.getElementById("calcHdr"); if(h) h.onclick=function(){ document.getElementById("calcBtn").click(); };
+  var f=document.getElementById("ficha"), fb=document.getElementById("fichaBtn"), fr=document.getElementById("fichaRes"), ps=document.getElementById("pstick");
+  function espejo(){ var t=ps? ps.innerHTML.trim() : ""; fr.innerHTML = t || "<b>Paciente sin datos</b> <span class='ps-x'>· tocá para completar</span>"; }
+  function poner(pl){ f.classList.toggle("fold",pl); fb.setAttribute("aria-expanded",String(!pl)); fb.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-'+(pl?"desplegar":"plegar")+'"/></svg><span>'+(pl?"Editar":"Plegar")+'</span>'; try{ localStorage.setItem("cp_fichaPleg", pl?"1":""); }catch(e){} espejo(); }
+  if(f && fb && fr){
+    fb.onclick=function(){ poner(!f.classList.contains("fold")); };
+    fr.onclick=function(){ poner(false); var x=document.getElementById("fn"); if(x) x.focus(); };
+    if(ps) new MutationObserver(espejo).observe(ps,{childList:true,subtree:true,characterData:true});
+    var pl=false; try{ pl=localStorage.getItem("cp_fichaPleg")==="1"; }catch(e){}
+    poner(pl && !!(document.getElementById("fn")||{}).value);
+    var nv=document.getElementById("nuevo"); if(nv) nv.addEventListener("click", function(){ setTimeout(function(){ if(!(document.getElementById("fn")||{}).value) poner(false); }, 0); });
+  }
+})();
 </script>
 <script>/* v1.6.0: color de la pestaña activa, pestañas deslizables en celular y «Abrir todo / Plegar todo». Solo interfaz. */
 (function(){
