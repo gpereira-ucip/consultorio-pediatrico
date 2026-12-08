@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.7.2 (2026-12-08)
+  VERSION: 1.7.3 (2026-12-08)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.7.3 — Pautas de alarma específicas (ítem 39, parcial) en CVAS, rinofaringitis, OMA, neumonía, ITU, constipación, crisis asmática y síncope: salen en la conducta (editables) con las señales de las fuentes ya cargadas en las banderas rojas (SAP, MSAL). Ya no dicen solo «Se dan pautas de alarma».
   1.7.2 — Neurodesarrollo ampliado (pedido de Gonzalo): lenguaje esperable según la edad exacta (CDC 2022), señales de alerta acumuladas (MSAL) y «Si no cumple pautas» con la conducta de la SAP (2017) y botones que suman evaluación auditiva, fonoaudiología, PRUNAPE o interconsulta a los estudios del control; se resalta y se abre cuando se destilda lenguaje o psicosocial. Hojas para la familia en Control (alimentación, sueño seguro y prevención de lesiones según la edad) para copiar a WhatsApp o imprimir. Vacunas: tarjeta de contraindicaciones, precauciones y falsas contraindicaciones (MSAL).
   1.7.1 — Signos vitales: FC y FR se marcan en color si están fuera del rango normal para la edad (PALS 2020), con botón «＋ agregar» para sumar «taquicardia / taquipnea para la edad» a datos positivos (no se agrega solo). Fiebre en menores de 3 meses: aviso con acceso directo a los criterios de bajo riesgo de la SAP (2017). Vacunas: recordatorios de antigripal según la época del año, vacunas de la madre en el embarazo y de los convivientes en los primeros 6 meses, y vacuna contra el dengue según edad (nueva casilla «departamento priorizado para dengue»).
   1.7.0 — Escalas clínicas en Intercurrencia (tarjeta nueva, se abre sola según el cuadro): Westley (laringitis), Pulmonary Score con SatO2 (crisis asmática), McIsaac (faringitis), evaluación de la hidratación A/B/C del MSAL con el plan A, B o C calculado por peso (diarrea), y Glasgow modificado (TEC). Cuando una escala está completa, sale en el examen físico (reemplaza «Score de Westley: 0-2» y «Glasgow 15/15» de la plantilla); si no se usa, el texto no cambia. Ficha del paciente plegable (recuerda la elección). Botón de calculadoras en el encabezado. Encabezado que entra en una fila de 900 a 1440 px. Vacunas y signos vitales más legibles en el celular.
@@ -1177,7 +1178,7 @@ html[data-tema="oscuro"] #neuroPlus .np-que.on{border-color:#5a4426}
 
 <script>
 "use strict";
-const VERSION = "1.7.2";
+const VERSION = "1.7.3";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -1980,12 +1981,12 @@ const INTER = [
   s:[["rinorrea",1],["tos",1],["congestión nasal",1],["registros febriles",-1],["dificultad respiratoria",-1],["otalgia",0],["vómitos",0]],
   ef:[BG,HID,RESP_VAS,CV,"Fauces levemente eritematosas.",OTO0,ABD,DC,RESTO],
   est:[["Hisopado para virus respiratorios",0]],
-  c:[[PA_,1],["Lavados nasales con solución fisiológica y aspiración de secreciones",1],["Vaporterapia (vapor de ducha)",1],["Posición semisentada para dormir",1],["Abundante hidratación",1],["ibu",1],["para",0],[MHD,1]], ctrl:"si persiste la fiebre más de 48-72 hs"},
+  c:[[PA_+" (respiración rápida o con esfuerzo, quejido, rechazo del alimento, somnolencia excesiva, dolor de oído, fiebre que reaparece, síntomas por más de 7-10 días)",1],["Lavados nasales con solución fisiológica y aspiración de secreciones",1],["Vaporterapia (vapor de ducha)",1],["Posición semisentada para dormir",1],["Abundante hidratación",1],["ibu",1],["para",0],[MHD,1]], ctrl:"si persiste la fiebre más de 48-72 hs"},
  {id:"rinofa",n:"Rinofaringitis",dx:"Rinofaringitis aguda",
   s:[["rinorrea",1],["tos",1],["registros febriles",1],["odinofagia",0],["dificultad respiratoria",-1],["vómitos",-1]],
   ef:[BG,HID,RESP_VAS,CV,"Fauces eritematosas, sin exudado.",OTO0,ABD,DC,RESTO],
   est:[["Hisopado para virus respiratorios",0]],
-  c:[[PA_,1],["Lavados nasales con solución fisiológica y aspiración de secreciones",1],["Vaporterapia",1],["Abundante hidratación",1],["ibu",1],["para",0],["Medios físicos",0],[MHD,1]]},
+  c:[[PA_+" (respiración rápida o con esfuerzo, quejido, rechazo del alimento, somnolencia excesiva, dolor de oído, fiebre que reaparece, síntomas por más de 7-10 días)",1],["Lavados nasales con solución fisiológica y aspiración de secreciones",1],["Vaporterapia",1],["Abundante hidratación",1],["ibu",1],["para",0],["Medios físicos",0],[MHD,1]]},
  {id:"faring",n:"Faringitis / odinofagia (test negativo)",dx:"Faringitis aguda",
   s:[["odinofagia",1],["registros febriles",1],["tos",0],["rinorrea",0],["vómitos",-1],["dolor abdominal",0]],
   ef:[BG,HID,RESP_OK,CV,"Fauces eritematosas con exudado en amígdalas. Adenopatías submaxilares bilaterales levemente dolorosas.",OTO0,ABD,DC,RESTO],
@@ -2010,7 +2011,7 @@ const INTER = [
   s:[["otalgia",1],["registros febriles",1],["rinorrea",1],["irritabilidad",0],["otorrea",-1],["vómitos",0]],
   ef:[BG,HID,RESP_VAS,CV,FAU0,"Otoscopia: membrana timpánica derecha eritematosa, abombada y opaca, con pérdida del triángulo luminoso. Oído izquierdo sin particularidades.",ABD,DC,RESTO],
   est:[],
-  c:[["amoxOMA",1],["amoxClav",0],["ibu",1],["para",0],["Lavados nasales con solución fisiológica",1],[PA_,1],[MHD,1]], ctrl:"en 48-72 hs"},
+  c:[["amoxOMA",1],["amoxClav",0],["ibu",1],["para",0],["Lavados nasales con solución fisiológica",1],[PA_+" (falta de mejoría a las 72 hs, fiebre ≥ 39 °C, dolor de oído intenso, decaimiento, parálisis facial)",1],[MHD,1]], ctrl:"en 48-72 hs"},
  {id:"ote",n:"Otitis externa",dx:"Otitis externa",
   s:[["otalgia",1],["natación / pileta",1],["registros febriles",-1],["otorrea",0],["hipoacusia",0]],
   ef:[BG,RESP_OK,"Otoscopia: conducto auditivo externo derecho eritematoso y edematoso, con dolor a la presión del trago y a la tracción del pabellón auricular. Membrana timpánica visible sin alteraciones.",FAU0,RESTO],
@@ -2035,7 +2036,7 @@ const INTER = [
   s:[["registros febriles",1],["tos",1],["dificultad respiratoria",0],["dolor torácico",0],["vómitos",0]],
   ef:[BG,HID,"Taquipnea leve sin tiraje. Hipoventilación y rales crepitantes en base derecha.",CV,"Fauces levemente eritematosas.",ABD,DC,RESTO],
   est:[["Radiografía de tórax: infiltrado/consolidación en base derecha",1],["Hemograma y PCR",0]],
-  c:[["amoxNAC",1],["ibu",1],["Abundante hidratación",1],[PA_,1]], ctrl:"en 48 hs"},
+  c:[["amoxNAC",1],["ibu",1],["Abundante hidratación",1],[PA_+" (dificultad respiratoria, quejido, rechazo del alimento, somnolencia, cianosis, falta de mejoría a las 48-72 hs)",1]], ctrl:"en 48 hs"},
  {id:"gea",n:"Gastroenteritis / diarrea aguda",dx:"Gastroenteritis aguda",
   s:[["deposiciones desligadas",1],["vómitos",1],["registros febriles",0],["dolor abdominal",0],["sangre en materia fecal",-1],["moco",-1]],
   ef:[BG,"Normohidratad{o}, mucosas húmedas, normoperfundid{o}, relleno capilar menor a 2 segundos, pulsos periféricos presentes y simétricos.",RESP_OK,CV,FAU0,"Abdomen blando, depresible, indoloro, RHA aumentados, sin signos de irritación peritoneal.","Diuresis conservada.",RESTO],
@@ -2050,12 +2051,12 @@ const INTER = [
   s:[["deposiciones duras y espaciadas",1],["dolor al defecar",0],["sangre en materia fecal",-1],["vómitos",-1],["dolor abdominal",0]],
   ef:[BG,RESP_OK,"Abdomen blando, depresible, indoloro, no se palpa fecaloma. Región perianal sin fisuras.",RESTO],
   est:[],
-  c:[["Hidratación con agua",1],["Dieta rica en fibra: frutas y verduras con cáscara, legumbres, cereales integrales",1],["Hábito evacuatorio: sentarse en el inodoro 5-10 minutos después de las comidas, con apoyo de pies",1],["peg",0],["Vaselina líquida (mayores de 1 año)",0],[PA_,1]], ctrl:"en 2-3 semanas"},
+  c:[["Hidratación con agua",1],["Dieta rica en fibra: frutas y verduras con cáscara, legumbres, cereales integrales",1],["Hábito evacuatorio: sentarse en el inodoro 5-10 minutos después de las comidas, con apoyo de pies",1],["peg",0],["Vaselina líquida (mayores de 1 año)",0],[PA_+" (vómitos, distensión abdominal recurrente, falta de respuesta al tratamiento)",1]], ctrl:"en 2-3 semanas"},
  {id:"itu",n:"ITU / cistitis",dx:"Infección urinaria",
   s:[["registros febriles",1],["disuria",1],["polaquiuria",1],["dolor abdominal",0],["vómitos",0],["orina fétida",0]],
   ef:[BG,HID,RESP_OK,CV,FAU0,"Abdomen blando, depresible, indoloro. Puñopercusión negativa bilateral. Genitales sin lesiones.",RESTO],
   est:[["Orina completa: leucocitos __ por campo, nitritos __",1],["Urocultivo (antes de iniciar antibiótico)",1],["Ecografía renal y vesical",0]],
-  c:[["cefa100",1],["cefa50",0],["Abundante hidratación, micciones frecuentes, higiene perineal adelante-atrás",1],["ibu",1],["Control con resultado de urocultivo",1],[PA_,1]], ctrl:"en 48-72 hs"},
+  c:[["cefa100",1],["cefa50",0],["Abundante hidratación, micciones frecuentes, higiene perineal adelante-atrás",1],["ibu",1],["Control con resultado de urocultivo",1],[PA_+" (falta de mejoría a las 48 hs de antibiótico, compromiso del estado general, intolerancia a la vía oral)",1]], ctrl:"en 48-72 hs"},
  {id:"conj",n:"Conjuntivitis",dx:"Conjuntivitis aguda",
   s:[["secreción ocular",1],["ojo rojo",1],["rinorrea",0],["dolor ocular",-1],["disminución de la visión",-1]],
   ef:[BG,"Hiperemia conjuntival bilateral con secreción mucopurulenta, sin edema ni eritema palpebral, movimientos oculares conservados.",RESP_VAS,FAU0,OTO0,RESTO],
@@ -2219,7 +2220,7 @@ const INTER = [
   s:[["tos",1],["dificultad respiratoria",1],["silbidos",1],["desencadenante (infección viral, alérgenos, ejercicio)",0],["registros febriles",-1],["usa tratamiento controlador",0]],
   ef:[BG,"Tiraje subcostal leve, regular entrada de aire bilateral, sibilancias espiratorias. Habla con frases completas.",CV,ABD,RESTO],
   est:[],
-  c:[["salbSerie",1],["Reevaluación clínica post serie: buena respuesta",1],["salbDom",1],["mepred",1],["Se revisa la técnica inhalatoria con aerocámara y la adherencia al tratamiento controlador",1],["Plan de acción escrito para la crisis",1],[PA_,1]], ctrl:"en 24-48 hs"},
+  c:[["salbSerie",1],["Reevaluación clínica post serie: buena respuesta",1],["salbDom",1],["mepred",1],["Se revisa la técnica inhalatoria con aerocámara y la adherencia al tratamiento controlador",1],["Plan de acción escrito para la crisis",1],[PA_+" (dificultad respiratoria, mala respuesta al salbutamol, necesidad de salbutamol con más frecuencia que cada 4 hs)",1]], ctrl:"en 24-48 hs"},
  {id:"escarl",n:"Escarlatina",dx:"Escarlatina",
   s:[["registros febriles",1],["odinofagia",1],["exantema",1],["vómitos",0],["dolor abdominal",0],["tos",-1]],
   ef:[BG,HID,RESP_OK,CV,"Fauces congestivas con exudado amigdalino, petequias en paladar, lengua aframbuesada. Exantema micropapular áspero, a predominio de pliegues (signo de Pastia), con palidez peribucal. Adenopatías cervicales anteriores dolorosas.",OTO0,ABD,RESTO],
@@ -2247,7 +2248,7 @@ const INTER = [
   s:[["pérdida transitoria de la conciencia",1],["pródromos (mareo, visión borrosa, palidez, sudoración)",1],["desencadenante (mucho tiempo de pie, calor, dolor, lugares concurridos)",1],["durante el ejercicio",-1],["estando acostad{o}",-1],["palpitaciones",-1],["antecedentes familiares de muerte súbita",-1],["movimientos convulsivos",-1]],
   ef:[BG,HID,"TA y FC acostad{o}, sentad{o} y de pie, sin hipotensión ortostática.",RESP_OK,"R1 R2 normofonéticos, sin soplos. Pulsos periféricos presentes y simétricos.",ABD,"Examen neurológico sin foco.",RESTO],
   est:[["ECG con tira de ritmo en DII",1]],
-  c:[["Se explica a la familia el mecanismo benigno del cuadro",1],["Evitar los desencadenantes (mucho tiempo de pie, lugares concurridos o calurosos)",1],["Buena ingesta de líquidos y sal",1],["Ante los pródromos: acostarse con las piernas elevadas",1],["Interconsulta con cardiología (síncope con el ejercicio o acostado, palpitaciones, antecedentes familiares de muerte súbita o ECG anormal)",0],[PA_,1]], rep:"", ctrl:"con el resultado del ECG"},
+  c:[["Se explica a la familia el mecanismo benigno del cuadro",1],["Evitar los desencadenantes (mucho tiempo de pie, lugares concurridos o calurosos)",1],["Buena ingesta de líquidos y sal",1],["Ante los pródromos: acostarse con las piernas elevadas",1],["Interconsulta con cardiología (síncope con el ejercicio o acostado, palpitaciones, antecedentes familiares de muerte súbita o ECG anormal)",0],[PA_+" (síncope durante el ejercicio o acostado, palpitaciones)",1]], rep:"", ctrl:"con el resultado del ECG"},
  {id:"da",n:"Dermatitis atópica (brote)",dx:"Dermatitis atópica",
   s:[["prurito",1],["lesiones eccematosas",1],["trastornos del sueño por prurito",0],["registros febriles",-1],["lesiones con secreción o costras",-1]],
   ef:[BG,"Piel xerótica. Placas eritematosas, descamativas y excoriadas en pliegues de flexión de codos y huecos poplíteos, sin signos de sobreinfección.",RESP_OK,RESTO],
