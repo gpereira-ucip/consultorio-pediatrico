@@ -348,3 +348,5 @@ Al aprobar, la primera sería la 1.
 
 ## Publicación (14/11/2026)
 - La dirección https://gpereira-ucip.github.io/consultorio-pediatrico/ se publica desde la rama gh-pages. El workflow `.github/workflows/publicar.yml` copia main a gh-pages solo en cada push: no lo borres ni toques gh-pages a mano.
+
+- (v1.8.0, 10/12/2026) Auditoría bibliográfica: array BIBLIO (antes de renderFuentes) con t/g/c/u/uso/v/o; FUENTES queda como registro histórico oculto. Solo se cargaron enlaces verificados; las referencias sin enlace dicen «Sin enlace en línea verificado». Títulos entre corchetes = tema, no título exacto. Neurodesarrollo: array DES (CDC, páginas en español consultadas el 10/12/2026, redacción propia). Lactancia: tríptico MSAL/Hospital Posadas (argentina.gob.ar/sites/default/files/2022/07/triptico_lactancia.pdf). Observaciones abiertas: Manual Breve SAP sin edición verificable; cronograma MSAL 2025; libro verde 4.ª ed. 2021; guías alimentarias 2006.

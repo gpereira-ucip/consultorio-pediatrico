@@ -127,3 +127,11 @@ Todo contenido clínico nuevo va con fuente oficial (SAP, MSAL, Garrahan, OMS) y
 
 ## Pedidos directos de Gonzalo
 - (08/12/2026) Neurodesarrollo insuficiente (probó con 25 meses): faltaban palabras esperables por edad y qué pedir si no cumple. Hecho en v1.7.2. Próximos pasos posibles: lenguaje receptivo, motor y social por edad exacta con el mismo formato, y M-CHAT si se resuelven las condiciones de uso (ítem 22).
+
+
+## Pedido de Gonzalo del 10/12/2026 (v1.8.0): «presentable ante una mesa de trabajo»
+- [x] Bibliografía auditada (68 referencias, Vancouver, enlaces verificados el 10/12/2026, observaciones). Duplicado SAP fiebre sin foco unificado.
+- [x] «Acerca de»: autor, método, límites, privacidad.
+- [x] Neurodesarrollo de 2 meses a 5 años en 4 áreas (CDC 2022).
+- [x] Hoja de lactancia (MSAL/Hospital Posadas).
+- [ ] Pendiente de Gonzalo: confirmar Manual Breve SAP (edición), cotejar cronograma MSAL 2025, libro verde SAP 4.ª ed. 2021, INTERGROWTH vs Fenton, PALS vs Garrahan.

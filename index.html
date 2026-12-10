@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.7.5 (2026-12-10)
+  VERSION: 1.8.0 (2026-12-10)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.8.0 — Bibliografía auditada el 10/12/2026: 68 referencias en estilo Vancouver, con enlace verificado, uso en la app, versión de carga y observaciones (ediciones más nuevas, documentos antiguos o de menor evidencia); buscador, filtros y copia. Página «Acerca de» con autor, método, límites y privacidad. Neurodesarrollo completo de 2 meses a 5 años en las cuatro áreas (CDC 2022), con selector de edad. Hoja de lactancia para la familia (MSAL y Hospital Posadas). Enlace a la bibliografía en el pie. No cambia el texto generado.
   1.7.5 — Ítem 37 (parcial): banderas rojas y derivación del molusco contagioso en pantalla (SAP, Comité de Dermatología 2019). No cambia el texto generado.
   1.7.4 — Ítem 37 (parcial): banderas rojas y derivación del TEC leve en pantalla (SAP 2026, evaluación de la conmoción cerebral en niños y adolescentes). No cambia el texto generado.
   1.7.3 — Pautas de alarma específicas (ítem 39, parcial) en CVAS, rinofaringitis, OMA, neumonía, ITU, constipación, crisis asmática y síncope: salen en la conducta (editables) con las señales de las fuentes ya cargadas en las banderas rojas (SAP, MSAL). Ya no dicen solo «Se dan pautas de alarma».
@@ -352,6 +353,53 @@ html[data-tema="oscuro"] #svBox .sv3m{border-color:#6b3a31}
 #neuroPlus .np-acc button[disabled]{opacity:.6;cursor:default}
 html[data-tema="oscuro"] #neuroPlus .np-blk{background:var(--field)}
 html[data-tema="oscuro"] #neuroPlus .np-que.on{border-color:#5a4426}
+
+/* v1.8.0: identidad institucional sobria, «Acerca de», bibliografía y neurodesarrollo por áreas */
+body{font-feature-settings:"tnum" 1,"cv11" 1}
+h1,h2,h3{letter-spacing:-.011em}
+.sechead h2{font-weight:700}
+#acercaCard{padding:0;overflow:hidden}
+.ac-head{display:flex;gap:16px;align-items:center;padding:22px 24px 18px;background:linear-gradient(180deg,var(--acc2),transparent);border-bottom:1px solid var(--line)}
+.ac-mark{flex:none;width:52px;height:52px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center}
+.ac-mark .i{width:28px;height:28px}
+.ac-tit{margin:0;font-size:22px;font-weight:700;color:var(--acc-d)}
+.ac-sub{margin:3px 0 0;color:var(--muted);font-size:14px;max-width:60ch}
+.ac-meta{margin:0;padding:14px 24px;display:grid;gap:6px;border-bottom:1px solid var(--line)}
+.ac-meta div{display:grid;grid-template-columns:110px 1fr;gap:10px}
+.ac-meta dt{color:var(--muted);font-size:12.5px;font-weight:600;padding-top:1px}
+.ac-meta dd{margin:0}
+.ac-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;padding:16px 24px 20px}
+.ac-cols h3{font-size:14px;margin:8px 0 4px;color:var(--acc-d)}
+.ac-cols p{margin:0;color:var(--ink);font-size:13.5px;line-height:1.55;max-width:62ch}
+@media(max-width:700px){.ac-cols{grid-template-columns:1fr}.ac-meta div{grid-template-columns:1fr;gap:0}.ac-head{padding:18px 16px}.ac-meta,.ac-cols{padding-left:16px;padding-right:16px}}
+.bib-sum{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.bib-t{font-weight:700;font-size:17px}
+.bib-intro{margin:10px 0 12px;max-width:80ch}
+.bib-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.bib-tools input[type=search]{flex:1 1 220px;min-width:0}
+.bib-g{font-size:13px;font-weight:700;color:var(--acc-d);margin:18px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--acc2)}
+ol.bib{margin:0;padding-left:2.4em;display:grid;gap:2px}
+ol.bib li{padding:8px 8px 9px 4px;border-bottom:1px solid var(--line)}
+ol.bib li::marker{color:var(--muted);font-weight:600;font-size:12.5px}
+ol.bib li.obs{background:linear-gradient(90deg,var(--warnbg),transparent 70%);border-radius:6px}
+.bib-c{margin:0;font-size:13.5px;line-height:1.5}
+.bib-m{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12px;color:var(--muted)}
+.bib-m a{color:var(--acc);font-weight:600}
+.bib-nl{font-style:italic}
+.bib-o{margin:5px 0 0;font-size:12.5px;color:var(--warn)}
+#neuroPlus .np-desh{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+#neuroPlus .np-otra{color:var(--warn);font-size:12.5px}
+#neuroPlus .np-edades{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 10px}
+#neuroPlus .np-edades button{font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--fline);background:var(--panel);color:var(--ink);cursor:pointer}
+#neuroPlus .np-edades button.pac{border-color:var(--acc);color:var(--acc);font-weight:600}
+#neuroPlus .np-edades button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#neuroPlus .np-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+#neuroPlus .np-area{font-size:12px;font-weight:700;color:var(--acc-d);margin-top:4px}
+@media(max-width:600px){#neuroPlus .np-grid{grid-template-columns:1fr}}
+.foot .colofon{display:block;margin-top:6px;color:var(--muted)}
+html[data-tema="oscuro"] .ac-head{background:linear-gradient(180deg,rgba(80,120,220,.14),transparent)}
+html[data-tema="oscuro"] .ac-tit,html[data-tema="oscuro"] .ac-cols h3,html[data-tema="oscuro"] .bib-g,html[data-tema="oscuro"] #neuroPlus .np-area{color:var(--acc)}
+@media print{#acercaCard,#fuentesCard{display:none!important}}
 </style>
 </head>
 <body>
@@ -604,11 +652,11 @@ html[data-tema="oscuro"] #neuroPlus .np-que.on{border-color:#5a4426}
   </details>
 
   <details class="card" id="hojaCard">
-    <summary><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>Hojas para la familia<span class="sum">alimentación, sueño seguro y prevención según la edad</span></summary>
+    <summary><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>Hojas para la familia<span class="sum">alimentación, lactancia, sueño seguro y prevención según la edad</span></summary>
     <div class="inner">
-      <div class="esctabs" id="hojaTabs" role="group" aria-label="Elegir hoja"><button type="button" data-h="alim" class="on">Alimentación</button><button type="button" data-h="sueno">Sueño seguro</button><button type="button" data-h="prev">Prevención de lesiones</button><button type="button" data-h="todo">Todo junto</button></div>
+      <div class="esctabs" id="hojaTabs" role="group" aria-label="Elegir hoja"><button type="button" data-h="alim" class="on">Alimentación</button><button type="button" data-h="lact">Lactancia</button><button type="button" data-h="sueno">Sueño seguro</button><button type="button" data-h="prev">Prevención de lesiones</button><button type="button" data-h="todo">Todo junto</button></div>
       <textarea id="hojaTxt" class="sm" readonly style="width:100%;min-height:230px" aria-label="Hoja para la familia"></textarea>
-      <div class="btns" style="margin-top:8px"><button type="button" class="btn sm" id="hojaCopy">Copiar para WhatsApp</button><button type="button" class="btn sec sm" id="hojaPrint">Imprimir</button><span class="hint">Texto para la familia según la edad; no va a la historia clínica. Fuentes: MSAL (Guías Alimentarias para la Población Infantil, prevención de accidentes) y SAP (sueño seguro 2025, prevención de lesiones).</span></div>
+      <div class="btns" style="margin-top:8px"><button type="button" class="btn sm" id="hojaCopy">Copiar para WhatsApp</button><button type="button" class="btn sec sm" id="hojaPrint">Imprimir</button><span class="hint">Texto para la familia según la edad; no va a la historia clínica. Fuentes: MSAL (Guías Alimentarias para la Población Infantil, tríptico de lactancia con el Hospital Posadas, prevención de accidentes) y SAP (sueño seguro 2025, prevención de lesiones).</span></div>
     </div>
   </details>
 </div>
@@ -992,14 +1040,37 @@ html[data-tema="oscuro"] #neuroPlus .np-que.on{border-color:#5a4426}
     </div>
     <p class="hint">Se guardan en este navegador. No se guarda ningún dato de pacientes.</p>
     <p class="hint">★ Cuadros más usados: cada vez que copiás una intercurrencia para la HC se suma 1 a ese cuadro (una vez por paciente); los 6 más usados aparecen primero en el selector. <span id="usoTxt"></span> <button type="button" class="linkbtn" id="usoReset">Reiniciar contador</button></p>
-    <div class="okbox">Las dosis de medicamentos son orientativas (mg/kg con tope máximo) y deben verificarse antes de indicar. Fuentes: plantillas propias, Manual Breve SAP, guía MSAL 2018, Calendario Nacional 2026 y patrones OMS.</div>
+    <div class="okbox">Las dosis de medicamentos son orientativas (mg/kg con tope máximo) y deben verificarse antes de indicar. Todas las fuentes, con su enlace y fecha de verificación, están en «Bibliografía y método», al final de esta pestaña.</div>
     <p class="hint">Versión <span id="ver"></span> · <button type="button" class="linkbtn" id="novBtn2">ver novedades</button> · Realizado por Dr. Gonzalo Gabriel Pereira.</p>
+  </section>
+  <section class="card" id="acercaCard">
+    <div class="ac-head">
+      <div class="ac-mark" aria-hidden="true"><svg class="i"><use href="#i-esteto"/></svg></div>
+      <div><h2 class="ac-tit">Consultorio Pediátrico</h2><p class="ac-sub">Herramienta de apoyo para escribir la historia clínica del consultorio pediátrico ambulatorio</p></div>
+    </div>
+    <dl class="ac-meta">
+      <div><dt>Autor</dt><dd>Dr. Gonzalo Gabriel Pereira, médico pediatra y especialista en terapia intensiva pediátrica</dd></div>
+      <div><dt>Versión</dt><dd><span id="acVer"></span> · Buenos Aires, Argentina</dd></div>
+      <div><dt>Bibliografía</dt><dd><span id="acBib"></span></dd></div>
+    </dl>
+    <div class="ac-cols">
+      <div><h3>Para qué sirve</h3><p>Arma el texto de la evolución del control de salud, de las consultas por intercurrencia, del apto físico y de las recetas, con percentilos OMS, calendario de vacunación vigente, puntajes clínicos y recordatorios por edad. El texto se copia a la historia clínica de cada consultorio.</p></div>
+      <div><h3>Cómo se arma el contenido</h3><p>Cada dato clínico se toma de una fuente identificada, con prioridad para las guías y consensos de la Sociedad Argentina de Pediatría y del Ministerio de Salud de la Nación, y luego referencias internacionales (OMS, AAP, CDC). Cada fuente queda registrada con la versión de la app en que se cargó. Las plantillas de redacción y las dosis de uso habitual son del autor. Un autodiagnóstico recorre todas las plantillas y cálculos en cada versión.</p></div>
+      <div><h3>Límites</h3><p>No reemplaza el juicio clínico ni la lectura de la guía original. Las dosis son orientativas (mg/kg con tope) y deben verificarse antes de indicar. La app funciona sin conexión y no detecta por sí sola si una guía fue reemplazada: la bibliografía indica la fecha de la última auditoría y las referencias que tienen una edición más nueva.</p></div>
+      <div><h3>Privacidad</h3><p>No envía ni guarda datos de pacientes. Solo quedan en este navegador los ajustes, las frases y las plantillas propias.</p></div>
+    </div>
   </section>
   <section class="card" id="fuentesCard">
     <details id="fuentesDet">
-      <summary style="font-weight:700;font-size:17px;cursor:pointer">Fuentes y actualización</summary>
-      <p class="hint" style="margin:8px 0">Referencias en las que se basa el contenido, con el año o edición de cada una y cuándo se cargó en la app. La app funciona sin conexión y no verifica si una guía fue reemplazada: antes de usar un dato clínico, cotejalo con la versión vigente. Las dosis y el contenido nuevo están marcados para revisión médica en PROYECTO.md.</p>
-      <ul class="fuentes" id="fuentesList"></ul>
+      <summary class="bib-sum"><span class="bib-t">Bibliografía y método</span><span class="sum" id="bibSum"></span></summary>
+      <p class="hint bib-intro">Referencias en las que se basa el contenido, en estilo Vancouver, con el enlace verificado, dónde se usa cada una y desde qué versión. Cada referencia se buscó en su fuente original el <b id="bibFecha"></b>. Las marcadas con observación tienen una edición más nueva, son documentos antiguos o de menor nivel de evidencia: revisalas antes de apoyarte en ellas.</p>
+      <div class="bib-tools">
+        <input type="search" id="bibQ" placeholder="Buscar por tema, autor o año" aria-label="Buscar en la bibliografía">
+        <div class="esctabs" id="bibF" role="group" aria-label="Filtrar referencias"><button type="button" data-bf="" class="on">Todas</button><button type="button" data-bf="obs">Con observación</button><button type="button" data-bf="sap">SAP</button><button type="button" data-bf="msal">Ministerio de Salud</button><button type="button" data-bf="int">Internacionales</button></div>
+        <button type="button" class="btn sec sm" id="bibCopy">Copiar bibliografía</button>
+      </div>
+      <div id="bibList"></div>
+      <ul class="fuentes hidden" id="fuentesList"></ul>
     </details>
   </section>
   <section class="card">
@@ -1035,7 +1106,7 @@ html[data-tema="oscuro"] #neuroPlus .np-que.on{border-color:#5a4426}
     </div>
   </section>
 </div>
-<div class="foot">Herramienta de apoyo para la escritura de la HC. No reemplaza el juicio clínico. Funciona sin conexión. · <button type="button" class="linkbtn" id="atajosBtn"><svg class="i" aria-hidden="true"><use href="#i-teclado"/></svg> Atajos de teclado (?)</button> · <button type="button" class="linkbtn" id="calcBtn"><svg class="i" aria-hidden="true"><use href="#i-calc"/></svg> Calculadoras (Alt+0)</button> · <button type="button" class="linkbtn" id="novBtn"><svg class="i" aria-hidden="true"><use href="#i-brillo"/></svg> Novedades<span id="novDot" class="novdot hidden" title="Hay novedades desde la última vez"></span></button></div>
+<div class="foot">Herramienta de apoyo para la escritura de la HC. No reemplaza el juicio clínico. Funciona sin conexión. · <button type="button" class="linkbtn" id="atajosBtn"><svg class="i" aria-hidden="true"><use href="#i-teclado"/></svg> Atajos de teclado (?)</button> · <button type="button" class="linkbtn" id="calcBtn"><svg class="i" aria-hidden="true"><use href="#i-calc"/></svg> Calculadoras (Alt+0)</button> · <button type="button" class="linkbtn" id="novBtn"><svg class="i" aria-hidden="true"><use href="#i-brillo"/></svg> Novedades<span id="novDot" class="novdot hidden" title="Hay novedades desde la última vez"></span></button> · <button type="button" class="linkbtn" id="bibBtn"><svg class="i" aria-hidden="true"><use href="#i-libro"/></svg> Bibliografía y método</button><span class="colofon">Dr. Gonzalo Gabriel Pereira · Pediatría y terapia intensiva pediátrica · Bibliografía auditada el 10/12/2026</span></div>
 </main>
 
 <!-- ================= NOVEDADES (v1.4.62) ================= -->
@@ -1180,7 +1251,7 @@ html[data-tema="oscuro"] #neuroPlus .np-que.on{border-color:#5a4426}
 
 <script>
 "use strict";
-const VERSION = "1.7.5";
+const VERSION = "1.8.0";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -3435,8 +3506,103 @@ const FUENTES = [
   ["MSAL, Recomendaciones Nacionales de Vacunación 2012 y Normas Nacionales de Vacunación 2008 (Res. 498/2008)","2012","Vacunas: contraindicaciones, precauciones y falsas contraindicaciones","v1.7.2 (08/12/2026)"],
   ["Plantillas propias de evoluciones e historia clínica del Dr. Pereira","2026","Cuadros de intercurrencia originales y sus dosis (pendientes de revisión médica)","v1.0.0 (06/11/2026)"]
 ];
-function renderFuentes(){ const ul=$("fuentesList"); if(ul) ul.innerHTML = FUENTES.map(f=>"<li><b>"+mfEsc(f[0])+"</b><span>Referencia: "+mfEsc(f[1])+" · Se usa en: "+mfEsc(f[2])+" · Cargada en la app: "+mfEsc(f[3])+"</span></li>").join(""); }
+/* v1.8.0: bibliografía auditada el 10/12/2026. Cada referencia se buscó en su fuente original (sitio del organismo, revista o PubMed).
+   t: tipo (msal | sap | int | otra) · c: cita (estilo Vancouver; entre corchetes, el tema cuando no se transcribió el título exacto) · u: enlace verificado · uso: dónde la usa la app · v: versión en que se cargó · o: observación de la auditoría (vacío si no hay). */
+const BIBLIO_AUDIT = "10/12/2026";
+const BIBLIO = [
+ {t:"msal", c:"Ministerio de Salud de la Nación. Calendario Nacional de Vacunación 2026. Buenos Aires: MSAL; 2025 (actualizado por la Resolución 339/2026).", u:"https://www.argentina.gob.ar/sites/default/files/2025-12-23_calendario_nacional_vacunacion.pdf", uso:"Vacunas: qué corresponde, próximas dosis, receta", v:"1.0.0", o:"La segunda dosis de triple viral a los 15-18 meses (nacidos desde julio de 2024) ya está aplicada en la app."},
+ {t:"msal", c:"Ministerio de Salud de la Nación, Dirección Nacional de Maternidad, Infancia y Adolescencia. Recomendaciones para el control en salud de niñas y niños hasta los 6 años. Edición 2018. Buenos Aires: MSAL; 2018.", u:"", uso:"Frecuencia de controles y pesquisas por edad", v:"1.0.0", o:"Existe el «Cronograma de controles en salud para niños desde el nacimiento hasta la pubertad», edición 2025 (MSAL): revisar si cambia la frecuencia de controles."},
+ {t:"sap", c:"Sociedad Argentina de Pediatría. Manual breve para la supervisión de la salud de niños, niñas y adolescentes. Buenos Aires: SAP.", u:"", uso:"Controles por edad: hitos, señales de alerta, examen y estudios", v:"1.0.0", o:"No se encontró una versión en línea para verificar edición y año; cotejar con el ejemplar impreso."},
+ {t:"int", c:"WHO Multicentre Growth Reference Study Group. WHO Child Growth Standards based on length/height, weight and age. Acta Paediatr Suppl. 2006;450:76-85. doi:10.1111/j.1651-2227.2006.tb02378.x", u:"https://doi.org/10.1111/j.1651-2227.2006.tb02378.x", uso:"Percentilos y puntaje z de 0 a 5 años; curvas", v:"1.0.0", o:""},
+ {t:"int", c:"de Onis M, Onyango AW, Borghi E, Siyam A, Nishida C, Siekmann J. Development of a WHO growth reference for school-aged children and adolescents. Bull World Health Organ. 2007;85(9):660-7.", u:"https://doi.org/10.2471/BLT.07.043497", uso:"Percentilos y puntaje z de 5 a 19 años; curvas", v:"1.0.0", o:""},
+ {t:"int", c:"World Health Organization. WHO child growth standards: length/height-for-age, weight-for-age, weight-for-length, weight-for-height and body mass index-for-age. Methods and development. Geneva: WHO; 2006. ISBN 924154693X.", u:"https://www.who.int/publications/i/item/924154693X", uso:"Peso para la talla; valores implausibles y definiciones de IMC", v:"1.4.9", o:""},
+ {t:"msal", c:"Ministerio de Salud de la Nación. Abordaje integral de las infecciones respiratorias agudas. Guía para el equipo de salud N.º 6. 2.ª ed. Buenos Aires: MSAL; 2011.", u:"https://www.cba.gov.ar/wp-content/uploads/2019/05/Abordaje-Integral-de-las-Infeccion-Respiratorias-Agudas-No.6.pdf", uso:"Puntaje de Tal; derivación en bronquiolitis y SBO", v:"1.4.0", o:""},
+ {t:"sap", c:"Sociedad Argentina de Pediatría, APAPREM. Libreta de salud para la familia: seguimiento del recién nacido de alto riesgo. Buenos Aires: SAP; 2010.", u:"https://www.sap.org.ar/docs/lsalud2010.pdf", uso:"Edad corregida de prematuros", v:"1.4.8", o:""},
+ {t:"sap", c:"Pérdida de peso y lactancia materna. Una asociación riesgosa [carta al editor]. Arch Argent Pediatr. 2025;123(6):e202510804.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2025/v123n6a21.pdf", uso:"Pérdida de peso del recién nacido y lactancia", v:"1.5", o:"Es una carta al editor, no una guía: nivel de evidencia menor."},
+ {t:"int", c:"Flynn JT, Kaelber DC, Baker-Smith CM, et al. Clinical practice guideline for screening and management of high blood pressure in children and adolescents. Pediatrics. 2017;140(3):e20171904. doi:10.1542/peds.2017-1904", u:"https://doi.org/10.1542/peds.2017-1904", uso:"Tensión arterial por edad y talla", v:"1.4", o:""},
+ {t:"msal", c:"Ministerio de Salud de la Nación. Cuidados para cada etapa de la vida (salud bucodental). argentina.gob.ar.", u:"https://www.argentina.gob.ar/node/249754", uso:"Salud bucal por edad", v:"1.4.20", o:""},
+ {t:"sap", c:"Sociedad Argentina de Pediatría. Manual de prevención de lesiones. 3.ª ed. Buenos Aires: SAP; 2012.", u:"https://www.sap.org.ar/docs/profesionales/manual_accidentes_2012.pdf", uso:"Prevención de lesiones por edad; hojas para la familia", v:"1.4", o:""},
+ {t:"int", c:"Goldenring JM, Rosen DS. Getting into adolescent heads: an essential update. Contemp Pediatr. 2004;21(1):64-90.", u:"", uso:"Entrevista HEEADSSS en adolescentes", v:"1.4", o:""},
+ {t:"otra", c:"Komorniczak M. Tanner scale (ilustraciones). Wikimedia Commons; 2009. Licencia CC BY-SA 3.0.", u:"", uso:"Láminas de los estadios de Tanner", v:"1.5.9", o:""},
+ {t:"sap", c:"Sociedad Argentina de Pediatría, Comité Nacional de Crecimiento y Desarrollo. Guía para la evaluación del crecimiento físico. 3.ª ed. Buenos Aires: SAP; 2013.", u:"https://www.sap.org.ar/docs/publicaciones/libro_verde_sap_2013.pdf", uso:"Técnicas de medición; perímetro cefálico; proporciones", v:"1.4", o:"Hay una 4.ª edición (2021): conviene cotejar si cambió algún dato usado."},
+ {t:"sap", c:"Agüero G, Berner E. Estadios de Tanner y orquidometría de Prader en varones adolescentes. Estudio descriptivo transversal. Arch Argent Pediatr. 2023;121(2):e202202717.", u:"https://sap.org.ar/docs/publicaciones/archivosarg/2023/v121n2a05.pdf", uso:"Volumen testicular en el estadio G2", v:"1.4.23", o:""},
+ {t:"sap", c:"Sociedad Argentina de Pediatría, Comité Nacional de Hematología, Oncología y Medicina Transfusional; Comité Nacional de Nutrición. Deficiencia de hierro y anemia ferropénica. Guía para su prevención, diagnóstico y tratamiento. Arch Argent Pediatr. 2017;115 Supl 4:s68-s82.", u:"https://www.sap.org.ar/docs/pdf/consensos_deficiencia-de-hierro-y-anemia-ferropenica-guia-para-su-prevencion-diagnostico-y-tratamiento--71.pdf", uso:"Profilaxis con hierro y pesquisa de anemia", v:"1.4", o:""},
+ {t:"msal", c:"Grupo ROP Argentina, Ministerio de Salud de la Nación. Guía de práctica clínica para la prevención, diagnóstico y tratamiento de la retinopatía del prematuro (Resolución 1996/2015). Buenos Aires: MSAL; 2015.", u:"https://www.argentina.gob.ar/node/112185", uso:"Pesquisa de retinopatía del prematuro", v:"1.4", o:"La app la citaba como «MSAL 2018»; la guía de práctica clínica del MSAL es de 2015 (Resolución 1996/2015)."},
+ {t:"sap", c:"Kaminker P, Armando R. Síndrome de Down. Primera parte: enfoque clínico-genético. Arch Argent Pediatr. 2008;106(3):249-59. Segunda parte: estudios genéticos y función del pediatra. Arch Argent Pediatr. 2008;106(4):334-40.", u:"https://sap.org.ar/docs/archivos/2008/arch08_4/v106n4a09.pdf", uso:"Seguimiento del niño con síndrome de Down", v:"1.4", o:""},
+ {t:"sap", c:"Sociedad Argentina de Pediatría, Comité Nacional de Dermatología. Consenso Nacional de Dermatitis Atópica 2013. Arch Argent Pediatr. 2014;112(3):293-4 (versión completa e195). doi:10.5546/aap.2014.e195", u:"https://www.sap.org.ar/docs/pdf/consenso-nacional-de-dermatitis-at-oacutepica-2013.pdf", uso:"Dermatitis atópica", v:"1.5", o:""},
+ {t:"sap", c:"Sibbald A. Rinosinusitis pediátrica. Arch Argent Pediatr. 2005;103(3):224-31.", u:"https://sap.org.ar/docs/archivos/2005/arch05_3/A3.224-231.pdf", uso:"Rinosinusitis", v:"1.5", o:"Referencia de 2005: es la disponible en la SAP, pero tiene más de 20 años."},
+ {t:"msal", c:"Secretaría de Programas de Salud. Normas nacionales de prevención y control de la pediculosis. Resolución 117/1997. Boletín Oficial 20/10/1997.", u:"https://e-legis-ar.msal.gov.ar/htdocs/legisalud/migration/pdf/6657.pdf", uso:"Pediculosis", v:"1.5", o:"Norma de 1997, vigente pero antigua."},
+ {t:"sap", c:"Sociedad Argentina de Pediatría. Alerta sobre el aumento de casos de coqueluche (tos convulsa) en la población pediátrica. Buenos Aires: SAP; octubre de 2025.", u:"https://www.sap.org.ar/storage/app/uploads/public/68f/a2d/c81/68fa2dc8113af602880171.pdf", uso:"Coqueluche", v:"1.5", o:""},
+ {t:"msal", c:"Ministerio de Salud de la Nación. Vacuna antirrábica de uso humano. Lineamientos técnicos. Buenos Aires: MSAL; 2011.", u:"https://iah.msal.gov.ar/doc/Documento167.pdf", uso:"Mordeduras y profilaxis antirrábica", v:"1.5", o:"Complementar con la Guía para la prevención, vigilancia y control de la rabia en Argentina (Resolución 1144/2018)."},
+ {t:"int", c:"Mosteller RD. Simplified calculation of body-surface area. N Engl J Med. 1987;317(17):1098.", u:"https://pubmed.ncbi.nlm.nih.gov/3657876/", uso:"Superficie corporal (calculadora)", v:"1.5.14", o:""},
+ {t:"msal", c:"Ministerio de Salud de la Nación. El dengue se puede prevenir y tratar. Guía de bolsillo para el equipo de salud. Buenos Aires: MSAL; 2024.", u:"https://www.argentina.gob.ar/sites/default/files/2024/09/triptico_dengue-web.pdf", uso:"Dengue", v:"1.5", o:"Desde noviembre de 2024 hay además una Guía de práctica clínica sobre diagnóstico y tratamiento del dengue (MSAL, adaptación OPS)."},
+ {t:"sap", c:"Bruno M, Ellis A. Consenso para el uso adecuado de antibióticos en el niño menor de 36 meses con fiebre sin foco de infección evidente. Arch Argent Pediatr. 2017;115 Supl 2:S27-S37.", u:"", uso:"Síndrome febril sin foco; aviso de fiebre en menores de 3 meses", v:"1.5.17", o:""},
+ {t:"msal", c:"Ministerio de Salud de la Nación. Vacunas: varicela. argentina.gob.ar/salud/vacunas/varicela (consultado el 27/11/2026).", u:"https://www.argentina.gob.ar/salud/vacunas/varicela", uso:"Banderas rojas de la varicela", v:"1.5.18", o:""},
+ {t:"sap", c:"Sociedad Argentina de Pediatría, Comité Nacional de Gastroenterología. Estreñimiento funcional en pediatría, diagnóstico y tratamiento. Arch Argent Pediatr. 2021;119(1):S39-S47. doi:10.5546/aap.2021.S39", u:"https://doi.org/10.5546/aap.2021.S39", uso:"Constipación", v:"1.5", o:""},
+ {t:"sap", c:"Sociedad Argentina de Pediatría, Comité de Dermatología. Moluscos contagiosos y verrugas vulgares (información para la comunidad). Buenos Aires: SAP; 2019.", u:"https://www.sap.org.ar/storage/app/media/pdf/files_moluscos-contagiosos-y-verrugas-vulgares_1567193928.pdf", uso:"Molusco contagioso", v:"1.7.5", o:""},
+ {t:"sap", c:"Testa N, Pochetti J, Russo MJ. Evaluación de la conmoción cerebral asociada a actividades deportivas en niños, niñas y adolescentes. Arch Argent Pediatr. 2026;e202510833.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2026/v124n5a20.pdf", uso:"TEC leve y conmoción", v:"1.7.4", o:""},
+ {t:"sap", c:"Cuestas G, Rodríguez H. Algoritmo para el manejo de la obstrucción laríngea en pediatría. Arch Argent Pediatr. 2022;120(3):209-16. doi:10.5546/aap.2022.209", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2022/v120n3a18.pdf", uso:"Laringitis y estridor", v:"1.5", o:""},
+ {t:"sap", c:"Ramírez F, et al. Guía para el diagnóstico, estudio y tratamiento de la infección urinaria: actualización 2022. Arch Argent Pediatr. 2022;120(5):S69-S87.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2022/v120n5a25s.pdf", uso:"Infección urinaria", v:"1.5", o:""},
+ {t:"sap", c:"Bilkis M, et al. Hidratación endovenosa en la práctica clínica. Arch Argent Pediatr. 2007;105(5):436-43 (cita a Holliday MA, Segar WE. Pediatrics. 1957;19:823-32).", u:"", uso:"Líquidos de mantenimiento (calculadora)", v:"1.5.14", o:""},
+ {t:"msal", c:"Ministerio de Salud de la Nación (con SAP, SADI, SAIP y OPS). Plan de abordaje integral de la enfermedad diarreica aguda. Guía para el equipo de salud N.º 8. 2.ª ed. Buenos Aires: MSAL; 2015.", u:"", uso:"Evaluación de la hidratación A/B/C y planes A, B y C", v:"1.7.0", o:""},
+ {t:"int", c:"Westley CR, Cotton EK, Brooks JG. Nebulized racemic epinephrine by IPPB for the treatment of croup. Am J Dis Child. 1978;132(5):484-7. Cortes de gravedad: Sociedad Española de Urgencias de Pediatría. Protocolos diagnósticos y terapéuticos. 4.ª ed. 2024: Laringitis.", u:"", uso:"Escala de Westley", v:"1.7.0", o:""},
+ {t:"int", c:"Smith SR, Baty JD, Hodge D. Validation of the pulmonary score: an asthma severity score for children. Acad Emerg Med. 2002;9(2):99-104. Tabla y gravedad con SatO2: SEUP. Protocolos 4.ª ed. 2024: Crisis asmática.", u:"", uso:"Pulmonary Score", v:"1.7.0", o:""},
+ {t:"int", c:"McIsaac WJ, White D, Tannenbaum D, Low DE. A clinical score to reduce unnecessary antibiotic use in patients with sore throat. CMAJ. 1998;158(1):75-83.", u:"https://pubmed.ncbi.nlm.nih.gov/9475915/", uso:"Puntaje de McIsaac", v:"1.7.0", o:""},
+ {t:"int", c:"Manual MSD para profesionales. Escala del coma de Glasgow modificada para lactantes y niños (adaptada de Davis RJ, et al., 1985).", u:"", uso:"Glasgow modificado", v:"1.7.0", o:""},
+ {t:"int", c:"American Heart Association. Pediatric Advanced Life Support (PALS) 2020: valores normales de frecuencia cardíaca y respiratoria por edad (reproducidos en San Francisco EMS Agency, protocolo 14.1, 2025).", u:"", uso:"Signos vitales fuera de rango para la edad", v:"1.7.1", o:"Se usa PALS porque Gonzalo no eligió referencia; reemplazable por la del Garrahan."},
+ {t:"msal", c:"Ministerio de Salud de la Nación. Vacuna antigripal (argentina.gob.ar/salud/vacunas/antigripal) y Lineamientos técnicos. Vacunación antigripal 2026 (4 de marzo de 2026).", u:"https://www.argentina.gob.ar/salud/vacunas/antigripal", uso:"Antigripal, vacunas en el embarazo y convivientes", v:"1.7.1", o:""},
+ {t:"msal", c:"Ministerio de Salud de la Nación. Distribución de la vacuna contra el dengue (21/01/2026) y Lineamientos técnicos de vacunación: vacuna tetravalente contra el dengue (10 de marzo de 2026).", u:"https://www.argentina.gob.ar/node/490259", uso:"Recordatorio de vacuna contra el dengue", v:"1.7.1", o:""},
+ {t:"int", c:"Zubler JM, Wiggins LD, Macias MM, et al. Evidence-informed milestones for developmental surveillance tools. Pediatrics. 2022;149(3):e2021052138. Versión en español: CDC, «Aprenda los signos. Reaccione pronto.».", u:"", uso:"Neurodesarrollo: pautas esperables por edad", v:"1.7.2", o:""},
+ {t:"sap", c:"Sociedad Argentina de Pediatría, Comité de Crecimiento y Desarrollo. Guía para la evaluación del desarrollo en el niño menor de seis años. Arch Argent Pediatr. 2017;115 Supl 3:s53-s62.", u:"", uso:"Neurodesarrollo: qué hacer si no cumple pautas; PRUNAPE", v:"1.7.2", o:""},
+ {t:"msal", c:"Ministerio de Salud de la Nación. Trastorno del espectro autista: señales de alerta («Para concientizar e incluir»). argentina.gob.ar.", u:"https://www.argentina.gob.ar/node/141185", uso:"Neurodesarrollo: señales de alerta", v:"1.7.2", o:""},
+ {t:"msal", c:"Ministerio de Salud de la Nación. Guías alimentarias para la población infantil (Resolución 12/2006).", u:"", uso:"Hoja de alimentación para la familia", v:"1.7.2", o:"Es de 2006: conviene cotejar las edades de introducción de alimentos con las recomendaciones más recientes del MSAL y la SAP."},
+ {t:"sap", c:"Sociedad Argentina de Pediatría. Campaña de sueño seguro. Buenos Aires: SAP; septiembre de 2025.", u:"", uso:"Hoja de sueño seguro", v:"1.7.2", o:""},
+ {t:"msal", c:"Ministerio de Salud de la Nación. Recomendaciones Nacionales de Vacunación Argentina 2012 (Resolución 2162/2012) y V Actualización de Normas Nacionales de Vacunación (Resolución 498/2008).", u:"", uso:"Contraindicaciones, precauciones y falsas contraindicaciones", v:"1.7.2", o:""},
+ {t:"otra", c:"Pereira GG. Plantillas de evoluciones e historia clínica del consultorio pediátrico. Buenos Aires; 2026 (material propio).", u:"", uso:"Cuadros de intercurrencia y redacción de las evoluciones", v:"1.0.0", o:"Material propio del autor: las dosis están marcadas para revisión médica."},
+ /* Fuentes de cuadros de intercurrencia (banderas rojas, derivación y dosis), cada una leída al cargarla (detalle en PROYECTO.md). */
+ {t:"sap", g:1, c:"Sociedad Argentina de Pediatría, Comité Nacional de Neumonología y otros. Recomendaciones para el manejo de las infecciones respiratorias agudas bajas en menores de 2 años. Actualización 2021. Arch Argent Pediatr. 2021;119(4):S171-S197.", u:"https://www.sap.org.ar/storage/app/media/pdf/consensos_consenso-irab-2021-121.pdf", uso:"Neumonía, CVAS y rinofaringitis: banderas rojas e internación", v:"1.5.12", o:"Aplica a menores de 2 años; la app lo aclara en pantalla."},
+ {t:"msal", g:1, c:"Ministerio de Salud de la Nación. Algoritmo de manejo ambulatorio de faringitis, sinusitis y otitis. Buenos Aires: MSAL; 2023.", u:"https://www.argentina.gob.ar/sites/default/files/bancos/2023-12/algoritmo-faringitis-sinusitis-otitis.pdf", uso:"OMA, faringitis y sinusitis: complicaciones y derivación", v:"1.5.12", o:"Orientado al primer nivel; no se tomaron sus dosis."},
+ {t:"sap", g:1, c:"Marcó del Pont J, De Cunto CL. Faringitis estreptocócica. Arch Argent Pediatr. 2001;99(2):179.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2001/179.pdf", uso:"Escarlatina", v:"1.4.30", o:"Referencia de 2001."},
+ {t:"sap", g:1, c:"Guglielmo MC, et al. [Caso clínico de mononucleosis infecciosa]. Arch Argent Pediatr. 2011;109(4):e88-e90.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2011/v109n4a20.pdf", uso:"Mononucleosis", v:"1.4.30", o:"Es un caso clínico: nivel de evidencia bajo."},
+ {t:"sap", g:1, c:"Pace AE, Scaglione J. [Síncope en pediatría]. Arch Argent Pediatr. 2004;102(5):461-7.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2004/A6.461-467.pdf", uso:"Síncope", v:"1.4.31", o:""},
+ {t:"otra", g:1, c:"Hospital de Pediatría «Prof. Dr. Juan P. Garrahan». Primeros auxilios (material docente). Buenos Aires.", u:"https://www.garrahan.edu.ar/pluginfile.php/1233/mod_page/content/19/Primeros_auxilios.pdf", uso:"Síncope: posición", v:"1.4.31", o:""},
+ {t:"sap", g:1, c:"Álvarez Caro F, et al. Adenopatías en pediatría. Arch Argent Pediatr. 2007;105(4):342-50.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2007/v105n4a12.pdf", uso:"Adenitis", v:"1.4", o:""},
+ {t:"sap", g:1, c:"Sociedad Argentina de Pediatría. Consenso de epistaxis en pediatría. Arch Argent Pediatr. 2021;119(1):S48-S53.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2021/v119n1a41s.pdf", uso:"Epistaxis", v:"1.4", o:""},
+ {t:"sap", g:1, c:"Sociedad Argentina de Pediatría. [Recomendaciones sobre picaduras de insectos]. Arch Argent Pediatr. 2017;115(5) Supl.", u:"https://sap.org.ar/docs/publicaciones/archivosarg/2017/v115n5a31s.pdf", uso:"Picaduras", v:"1.4", o:""},
+ {t:"sap", g:1, c:"Toca MC, et al. [Cólicos y regurgitación del lactante]. Arch Argent Pediatr. 2015;113(6):568-75.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2015/v113n6a14.pdf", uso:"Cólicos y reflujo", v:"1.4", o:""},
+ {t:"sap", g:1, c:"Rubinstein A, et al. [Sinequias vulvares]. Arch Argent Pediatr. 2018;116(1):65-8.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2018/v116n1a20.pdf", uso:"Sinequias", v:"1.4", o:""},
+ {t:"sap", g:1, c:"Vides De La Hoz P, et al. [Reporte de caso de tiña capitis]. Arch Argent Pediatr. 2022;120(4):e192. García-Agudo L, et al. Arch Argent Pediatr. 2018;116(2):e296.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2022/v120n4a18.pdf", uso:"Tiña capitis", v:"1.4.29", o:"Son reportes de caso: conviene una guía de dermatología."},
+ {t:"sap", g:1, c:"Sociedad Argentina de Pediatría, Comité Nacional de Infectología. Infecciones de piel y partes blandas en pediatría: consenso. Parte 1: Arch Argent Pediatr. 2014;112(1):e96-e102. Parte 2: 2014;112(2):183-91.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2014/v112n1a22.pdf", uso:"Impétigo y celulitis", v:"1.5.21", o:""},
+ {t:"sap", g:1, c:"Sociedad Argentina de Pediatría, Comité de Dermatología Pediátrica. Escabiosis. Buenos Aires: SAP (cita Arch Argent Pediatr. 2001;99(1):69-73).", u:"https://www.sap.org.ar/storage/app/media/pdf/escabiosis.pdf", uso:"Escabiosis", v:"1.5.23", o:"Documento breve de 2001; la plantilla repite a los 7 días y la SAP indica la 5.ª y 10.ª noche."},
+ {t:"sap", g:1, c:"Sociedad Argentina de Pediatría, Comité Nacional de Alergia. Recomendaciones para el diagnóstico y tratamiento de la urticaria en pediatría. Arch Argent Pediatr. 2021;119(2):S54-S66.", u:"", uso:"Urticaria", v:"1.5.24", o:""},
+ {t:"sap", g:1, c:"Stefano P. Dermatitis del pañal. Sociedad Argentina de Pediatría, Comité de Dermatología.", u:"https://www.sap.org.ar/storage/app/media/pdf/dermatitisPanal.pdf", uso:"Dermatitis del pañal", v:"1.6.1", o:"Sin fecha; bibliografía hasta 2004."},
+ {t:"sap", g:1, c:"Larralde M, Angles V. Actualizaciones sobre molusco contagioso. Buenos Aires: SAP.", u:"https://www.sap.org.ar/storage/app/media/pdf/molusco.pdf", uso:"Molusco contagioso", v:"1.7.5", o:""},
+ {t:"msal", g:1, c:"Ministerio de Salud de la Nación. Intoxicaciones: Centro Nacional de Intoxicaciones (Hospital Posadas). argentina.gob.ar.", u:"https://www.argentina.gob.ar/node/203034", uso:"Ingesta de tóxicos", v:"1.4", o:""},
+ {t:"int", g:1, c:"World Health Organization. Obesity and overweight [fact sheet] y BMI-for-age (5-19 years).", u:"https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/bmi-for-age", uso:"Alertas de IMC", v:"1.4.14", o:""}
+];
+function renderFuentes(){
+  const box=$("bibList"); if(!box) return;
+  const q=(($("bibQ")||{}).value||"").trim().toLowerCase(), f=renderFuentes.f||"";
+  const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const nq=norm(q);
+  const ok=b=> (!f || (f==="obs"? !!b.o : f==="int"? (b.t==="int"||b.t==="otra") : b.t===f)) && (!nq || norm(b.c+" "+b.uso).includes(nq));
+  const grupos=[["Contenido general, controles, percentilos y vacunas",BIBLIO.filter(b=>!b.g)],["Cuadros de intercurrencia",BIBLIO.filter(b=>b.g)]];
+  let n=0, h="";
+  grupos.forEach(([tit,arr])=>{ const items=arr.map(b=>({b,i:BIBLIO.indexOf(b)+1})).filter(x=>ok(x.b)); if(!items.length) return; n+=items.length;
+    h+=`<h3 class="bib-g">${tit}</h3><ol class="bib">`+items.map(({b,i})=>`<li value="${i}" class="${b.o?"obs":""}"><p class="bib-c">${mfEsc(b.c)}</p><p class="bib-m"><span>Se usa en: ${mfEsc(b.uso)}</span><span>Desde v${mfEsc(b.v)}</span>${b.u? `<a href="${mfEsc(b.u)}" target="_blank" rel="noopener">Abrir fuente</a>` : `<span class="bib-nl">Sin enlace en línea verificado</span>`}</p>${b.o? `<p class="bib-o"><b>Observación:</b> ${mfEsc(b.o)}</p>` : ""}</li>`).join("")+`</ol>`; });
+  box.innerHTML = h || `<p class="hint">Ninguna referencia coincide con la búsqueda.</p>`;
+  const nObs=BIBLIO.filter(b=>b.o).length;
+  const sm=$("bibSum"); if(sm) sm.textContent=`${BIBLIO.length} referencias · ${nObs} con observación · auditada el ${BIBLIO_AUDIT}`;
+  const fe=$("bibFecha"); if(fe) fe.textContent=BIBLIO_AUDIT;
+  const ab=$("acBib"); if(ab) ab.textContent=`${BIBLIO.length} referencias verificadas el ${BIBLIO_AUDIT} (ver «Bibliografía y método», más abajo)`;
+  const av=$("acVer"); if(av && typeof VERSION!=="undefined") av.textContent=VERSION;
+  const ul=$("fuentesList"); if(ul) ul.innerHTML = FUENTES.map(f=>"<li><b>"+mfEsc(f[0])+"</b><span>"+mfEsc(f[1])+"</span></li>").join("");
+}
+function bibliografiaTexto(){ return "Bibliografía (Consultorio Pediátrico, auditada el "+BIBLIO_AUDIT+")\n\n"+BIBLIO.map((b,i)=>(i+1)+". "+b.c+(b.u? " Disponible en: "+b.u : "")).join("\n"); }
 renderFuentes();
+(function(){ const bb=$("bibBtn"); if(bb) bb.onclick=()=>{ if(typeof irTab==="function") irTab("ajustes"); const d=$("fuentesDet"); if(d) d.open=true; setTimeout(()=>{ const c=$("acercaCard"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); },60); }; const q=$("bibQ"); if(q) q.addEventListener("input",renderFuentes);
+  const fb=$("bibF"); if(fb) fb.addEventListener("click",ev=>{ const b=ev.target.closest("button[data-bf]"); if(!b) return; renderFuentes.f=b.dataset.bf; fb.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); renderFuentes(); });
+  const cp=$("bibCopy"); if(cp) cp.onclick=()=>copy(bibliografiaTexto(),"Bibliografía copiada"); })();
 function psActualizar(){
   const b=$("pstick"), card=document.querySelector("main > section.card"); if(!b||!card) return;
   const hay = S.sexo || $("fn").value || $("peso").value || $("talla").value;
@@ -4228,14 +4394,23 @@ $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(tr
    - Señales de alerta: MSAL, «Para concientizar e incluir» (argentina.gob.ar/node/141185): sin balbuceo ni gestos a los 12 meses, ninguna palabra a los 16, sin frases de 2 palabras con intención comunicativa a los 24; regresión.
    - Qué hacer: SAP, Comité de Crecimiento y Desarrollo, Guía para la evaluación del desarrollo, Arch Argent Pediatr 2017;115 Supl 3:s53-s62 (preocupación de los padres, examen, PRUNAPE a los 18 y 36 meses y ante alarma, equipo interdisciplinario, intervención antes del diagnóstico); AAP (healthychildren.org, retraso del lenguaje: prueba de audición y fonoaudiología); CDC/AAP: pesquisa específica de autismo a los 18 y 24 meses. */
 (function(){
-  const LEN=[
-    {m:12, t:["dice «adiós» con la mano","llama a los padres «mamá» o «papá» (u otro nombre especial)","entiende el «no»"]},
-    {m:15, t:["trata de decir 1 o 2 palabras además de mamá o papá","mira un objeto conocido cuando se lo nombran","señala para pedir algo o pedir ayuda"]},
-    {m:18, t:["intenta decir 3 palabras o más además de mamá o papá","sigue órdenes de 1 paso sin gestos («dámelo»)"]},
-    {m:24, t:["dice al menos 2 palabras juntas («más leche»)","señala cosas en un libro cuando se le pregunta","señala al menos 2 partes del cuerpo","usa más gestos (tira besos, dice que sí con la cabeza)"]},
-    {m:30, t:["dice alrededor de 50 palabras","junta 2 o más palabras, una de ellas una acción («perrito corre»)"]},
-    {m:36, t:["conversa con al menos 2 intercambios","pregunta «qué», «dónde», «por qué»","dice su nombre","se le entiende la mayor parte del tiempo"]},
-    {m:48, t:["arma oraciones de 4 o más palabras","cuenta algo que le pasó en el día","responde preguntas sencillas («¿para qué es el abrigo?»)"]} ];
+  /* v1.8.0: indicadores de las cuatro áreas por edad, de 2 meses a 5 años (CDC, «Aprenda los signos. Reaccione pronto.», páginas en español consultadas el 10/12/2026; redactados con palabras propias). Son pautas que alcanza al menos el 75 % de los niños a esa edad (Zubler y col., Pediatrics 2022). */
+  const DES=[
+    {m:2, se:["se calma cuando le hablan o lo alzan","mira la cara de quien lo cuida","se alegra cuando alguien se acerca","sonríe cuando le hablan o le sonríen"], le:["hace sonidos además del llanto","reacciona a ruidos fuertes"], co:["sigue con la mirada a una persona que se mueve","mira un juguete durante varios segundos"], mo:["boca abajo, levanta la cabeza","mueve brazos y piernas","abre las manos por momentos"]},
+    {m:4, se:["sonríe por iniciativa propia para llamar la atención","se ríe un poco (risita) cuando intentan hacerlo reír","busca la atención mirando, moviéndose o con sonidos"], le:["hace sonidos como «agú» o «aaah»","responde con sonidos cuando le hablan","gira la cabeza hacia la voz"], co:["con hambre, abre la boca al ver el pecho o el biberón","mira sus manos con interés"], mo:["sostiene la cabeza firme sin apoyo en brazos","sostiene un juguete que le ponen en la mano","manotea juguetes","se lleva las manos a la boca","boca abajo, se apoya en codos y antebrazos"]},
+    {m:6, se:["reconoce a las personas conocidas","le gusta mirarse en el espejo","se ríe"], le:["se turna para hacer sonidos (dialoga)","hace «trompetitas» con la boca","hace grititos de alegría"], co:["se lleva cosas a la boca para explorarlas","estira el brazo para agarrar lo que quiere","cierra la boca para indicar que no quiere más"], mo:["rola de boca abajo a boca arriba","boca abajo, se apoya en los brazos extendidos","sentado, se apoya en las manos"]},
+    {m:9, se:["es tímido o se asusta con extraños","muestra varias expresiones (alegría, tristeza, enojo, sorpresa)","mira cuando lo llaman por su nombre","reacciona cuando el adulto se va","sonríe o se ríe al jugar a «¿dónde está?, ¡acá está!»"], le:["encadena sílabas («mamamama», «babababa»)","levanta los brazos para que lo alcen"], co:["busca un objeto que se le cayó de la vista","golpea un objeto contra otro"], mo:["se sienta solo","se mantiene sentado sin apoyo","se acerca la comida con los dedos","pasa objetos de una mano a la otra"]},
+    {m:12, se:["juega a juegos como «las palmitas»"], le:["saluda con la mano","llama a los padres «mamá», «papá» u otro nombre especial","entiende el «no» (se detiene un momento)"], co:["mete cosas en un recipiente","busca lo que vio esconder"], mo:["se para sosteniéndose","camina agarrado de los muebles","toma de un vaso que le sostienen","toma cosas pequeñas con pinza (pulgar e índice)"]},
+    {m:15, se:["imita a otros niños al jugar","muestra objetos que le gustan","aplaude cuando está contento","abraza un muñeco o peluche","demuestra cariño (abrazos, besos)"], le:["trata de decir 1 o 2 palabras además de mamá o papá","mira un objeto conocido cuando se lo nombran","sigue indicaciones con gesto y palabra","señala para pedir algo o pedir ayuda"], co:["usa objetos de la forma correcta (teléfono, vaso, libro)","apila al menos 2 objetos"], mo:["da algunos pasos solo","come con los dedos algunos alimentos"]},
+    {m:18, se:["se aleja pero mira que el adulto siga cerca","señala para mostrar algo que le interesa","extiende las manos para que se las laven","mira las páginas de un libro con el adulto","colabora al vestirse (pasa el brazo, levanta el pie)"], le:["trata de decir 3 o más palabras además de mamá o papá","sigue órdenes de 1 paso sin gestos («dámelo»)"], co:["imita tareas de la casa (barrer)","juega de forma simple con juguetes (empuja un autito)"], mo:["camina solo","hace garabatos","toma de un vaso sin tapa (puede volcar)","come solo con los dedos","intenta usar la cuchara","se sube y baja de un sillón o silla sin ayuda"]},
+    {m:24, se:["se da cuenta cuando otro está lastimado o triste","mira la cara del adulto ante algo nuevo"], le:["señala cosas en un libro cuando se le pregunta","dice al menos 2 palabras juntas («más leche»)","señala al menos 2 partes del cuerpo","usa más gestos (tira besos, dice que sí con la cabeza)"], co:["sostiene algo con una mano y usa la otra","intenta usar botones o perillas de juguetes","juega con más de un juguete a la vez"], mo:["patea una pelota","corre","sube algunos escalones caminando, con o sin ayuda","come con cuchara"]},
+    {m:30, se:["juega al lado de otros niños y a veces con ellos","muestra lo que sabe hacer («¡mirá!»)","sigue rutinas simples cuando se le pide (guardar juguetes)"], le:["dice alrededor de 50 palabras","junta 2 o más palabras, una de ellas una acción («perro corre»)","nombra cosas de un libro cuando se le señalan","usa palabras como «yo», «mí» o «nosotros»"], co:["juego simbólico (da de comer a un muñeco con un bloque)","resuelve problemas simples (se sube a un banquito)","sigue órdenes de 2 pasos","reconoce al menos un color"], mo:["gira con la mano tapas o perillas","se saca alguna ropa sola (pantalón suelto)","salta con los dos pies","pasa las hojas de un libro de a una"]},
+    {m:36, se:["se calma en 10 minutos después de que el adulto se va","se acerca a otros niños para jugar"], le:["conversa con al menos 2 intercambios","pregunta «qué», «quién», «dónde» o «por qué»","dice qué pasa en un dibujo («corre», «come»)","dice su nombre","se le entiende la mayor parte del tiempo"], co:["dibuja un círculo si se le muestra cómo","evita tocar lo caliente cuando se le advierte"], mo:["ensarta cuentas grandes o fideos","se pone ropa simple (campera)","usa el tenedor"]},
+    {m:48, se:["juega a ser otro (maestra, superhéroe)","pide jugar con otros niños","consuela a otros","evita el peligro (no salta desde alto)","le gusta ayudar","adapta su conducta al lugar"], le:["arma oraciones de 4 o más palabras","dice partes de canciones, cuentos o rimas","cuenta algo que le pasó en el día","responde preguntas sencillas («¿para qué es el abrigo?»)"], co:["nombra algunos colores","dice qué sigue en un cuento conocido","dibuja una persona con 3 o más partes del cuerpo"], mo:["ataja una pelota grande la mayoría de las veces","se sirve comida o agua con supervisión","desabrocha algunos botones","toma el lápiz con los dedos (no con el puño)"]},
+    {m:60, se:["sigue reglas y respeta turnos en juegos","canta, baila o actúa para los demás","hace tareas simples de la casa (poner la mesa)"], le:["cuenta una historia con al menos 2 sucesos","responde preguntas simples sobre un cuento","conversa con más de 3 intercambios","usa o reconoce rimas simples"], co:["cuenta hasta 10","nombra algunos números del 1 al 5 cuando se le señalan","usa palabras de tiempo («ayer», «mañana»)","presta atención 5 a 10 minutos","escribe algunas letras de su nombre","nombra algunas letras cuando se le señalan"], mo:["abrocha algunos botones","salta en un pie"]} ];
+  const AREAS=[["se","Social y emocional"],["le","Lenguaje y comunicación"],["co","Cognitivo"],["mo","Motor"]];
+  let nSel=null; /* edad elegida para ver otra banda (solo en pantalla) */
+  const LEN=DES.filter(d=>d.m>=12).map(d=>({m:d.m,t:d.le}));
   const ALERTA=[
     {m:12, t:"no balbucea a los 12 meses"},
     {m:12, t:"no usa gestos (señalar, mostrar, saludar con la mano) a los 12 meses"},
@@ -4249,13 +4424,18 @@ $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(tr
   function render(){
     const box=$("neuroPlus"); if(!box) return;
     const e=(typeof edadC==="function" && edadC()) || edad(); const m = e? (e.days!==undefined? e.days/30.4375 : e.months) : null;
-    if(m===null || m<11.5 || m>=72 || (cB && cB.ado)){ box.innerHTML=""; box._h=""; box.classList.add("hidden"); return; }
-    const L=LEN.filter(x=>m>=x.m-0.5).pop();
+    if(m===null || m<1.5 || m>=72 || (cB && cB.ado)){ box.innerHTML=""; box._h=""; box.classList.add("hidden"); return; }
+    const Dact=DES.filter(x=>m>=x.m-0.5).pop()||DES[0]; const D=(nSel!==null && DES.find(x=>x.m===nSel))||Dact;
+    const sig=DES[DES.indexOf(Dact)+1];
     const al=ALERTA.filter(x=>m>=x.m-0.5);
     const falla = cHitosState && (cHitosState.len===false || cHitosState.ps===false);
     const ya=new Set((cEstState||[]).map(x=>x[0]));
-    let h=`<div class="np-blk"><b>Lenguaje esperable${L? " desde los "+(L.m>=36? (L.m/12)+" años" : L.m+" meses") : ""}</b> <span class="hint">(lo logra la mayoría; CDC 2022)</span><ul>${L.t.map(x=>"<li>"+x+"</li>").join("")}</ul></div>`;
-    h+=`<div class="np-blk"><b>Señales de alerta</b> <span class="hint">(MSAL; SAP 2017)</span><ul>${al.map(x=>"<li>"+x.t+"</li>").join("")}<li>pérdida de pautas ya adquiridas (dejar de hablar, perder interés social o el contacto visual), a cualquier edad</li><li>sin atención conjunta (no mira hacia donde se le señala ni muestra cosas)</li></ul></div>`;
+    const etq=x=>x>=24&&x%12===0? (x/12)+" años" : x+" meses";
+    let h=`<div class="np-blk np-des"><div class="np-desh"><b>Desarrollo esperable a los ${etq(D.m)}</b>${D===Dact?"":" <span class=\"np-otra\">(no es la edad del paciente)</span>"} <span class="hint">lo logra al menos el 75 % de los niños a esa edad (CDC 2022)</span></div>`+
+      `<div class="np-edades" role="group" aria-label="Ver otra edad">${DES.map(x=>`<button type="button" data-nage="${x.m}" class="${x===D?"on":""}${x===Dact?" pac":""}" aria-pressed="${x===D}">${x.m>=24&&x.m%12===0? (x.m/12)+" a" : x.m+" m"}</button>`).join("")}</div>`+
+      `<div class="np-grid">${AREAS.map(([k,n])=>`<div><div class="np-area">${n}</div><ul>${D[k].map(x=>"<li>"+x+"</li>").join("")}</ul></div>`).join("")}</div>`+
+      `<div class="hint">Si falta alguna pauta de esta edad, es motivo para evaluar el desarrollo: no esperar al próximo control.${sig&&D===Dact? " Próxima banda: "+etq(sig.m)+".":""}</div></div>`;
+    h+=`<div class="np-blk"><b>Señales de alerta</b> <span class="hint">(MSAL; SAP 2017)</span><ul>${al.map(x=>"<li>"+x.t+"</li>").join("")}<li>pérdida de pautas ya adquiridas (dejar de hablar, perder interés social o el contacto visual), a cualquier edad</li>${m>=11.5? "<li>sin atención conjunta (no mira hacia donde se le señala ni muestra cosas)</li>" : "<li>no sostiene la cabeza a los 4 meses, no sonríe ni sigue con la mirada, asimetrías o rigidez/hipotonía marcada (examen neurológico)</li>"}</ul></div>`;
     h+=`<div class="np-blk np-que${falla? " on":""}"><b>Si no cumple pautas</b><ul>
       <li>Escuchá la preocupación de la familia: cuando los padres la refieren, hay alrededor de 80 % de probabilidad de un problema real.</li>
       <li>Usá la edad corregida si fue prematuro. Examen neurológico completo, perímetro cefálico, dismorfias, manchas o estigmas neurocutáneos, visión y audición.</li>
@@ -4269,6 +4449,8 @@ $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(tr
     const card=box.closest("details"); if(falla && card && !card.open) card.open=true;
   }
   window.renderNeuro=render;
+  document.addEventListener("click", ev=>{ const b=ev.target.closest("button[data-nage]"); if(!b) return; const v=+b.dataset.nage; nSel=(nSel===v? null : v); const box=$("neuroPlus"); if(box) box._h=""; render(); });
+  window.neuroDES=DES;
   document.addEventListener("click", ev=>{ const b=ev.target.closest("button[data-np]"); if(!b) return; const a=ACC.find(x=>x.k===b.dataset.np); if(!a) return;
     if(!cEstState.some(x=>x[0]===a.t)) cEstState.push([a.t,1]); if(typeof renderControl==="function") renderControl(); update(); toast("Agregado a estudios"); });
   render();
@@ -4282,7 +4464,16 @@ $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(tr
 (function(){
   const FUENTE={alim:"Ministerio de Salud de la Nación, Guías Alimentarias para la Población Infantil.",
     sueno:"Sociedad Argentina de Pediatría, Campaña de sueño seguro (2025).",
-    prev:"Sociedad Argentina de Pediatría, Manual de prevención de lesiones; Ministerio de Salud de la Nación."};
+    prev:"Sociedad Argentina de Pediatría, Manual de prevención de lesiones; Ministerio de Salud de la Nación.",
+    lact:"Ministerio de Salud de la Nación y Hospital Posadas, «Proteger la lactancia, una responsabilidad compartida» (tríptico, argentina.gob.ar, 2022)."};
+  /* v1.8.0: hoja de lactancia. Fuente verificada el 10/12/2026: MSAL y Hospital Posadas, tríptico de lactancia (argentina.gob.ar/sites/default/files/2022/07/triptico_lactancia.pdf): a demanda, buena prendida, extracción manual y con sacaleche, conservación (ambiente 4 h, heladera 48-72 h, congelador de la heladera 6 meses, freezer independiente 12 meses), línea 0800 222 1002 opción 7. */
+  function lact(m){
+    const L=[B([m<6? "Hasta los 6 meses, solo leche materna: no hace falta agua, té ni otras leches." : "Desde los 6 meses, la leche materna sigue junto con las comidas, hasta los 2 años o más.","A demanda, de día y de noche, cuando muestre señales de hambre (se lleva las manos a la boca, busca el pecho, se chupa los labios), sin horarios fijos."])];
+    if(m<12) L.push("\nUna buena prendida:\n"+B(["Boca bien abierta, con los labios hacia afuera y buena parte de la areola adentro.","Se ve más areola arriba del labio superior que debajo del inferior.","El mentón y la nariz tocan el pecho; las mejillas se ven redondas.","Se lo ve o se lo escucha tragar.","Amamantar no tiene que doler: si duele, consultá."]));
+    L.push("\nSi necesitás sacarte leche (a mano):\n"+B(["Lavate bien las manos y ponete cómoda.","Masajeá el pecho desde la base hacia el pezón, al empezar y durante la extracción.","Inclinate hacia adelante y armá una «C» con la mano: pulgar arriba y dedo índice debajo de la areola.","Presioná hacia atrás (hacia el pecho), apretá y soltá, rotando los dedos para vaciar todas las zonas.","Juntá la leche en un recipiente limpio. Cuanto más seguido te sacás, más leche producís.","Si usás sacaleche: piezas limpias y esterilizadas, el embudo centrado en el pezón y de uso personal."]));
+    L.push("\nCómo conservarla (en frascos limpios aptos para alimentos):\n"+B(["A temperatura ambiente: hasta 4 horas.","En la heladera: 48 a 72 horas.","En el congelador de la heladera: hasta 6 meses.","En un freezer independiente: hasta 12 meses."]));
+    L.push("\nAsesoramiento en lactancia del Ministerio de Salud de la Nación: 0800 222 1002, opción 7.");
+    return L.join("\n"); }
   const B=a=>a.map(x=>"• "+x).join("\n");
   function alim(m){
     const L=[];
@@ -4308,13 +4499,13 @@ $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(tr
     const L=[B(pv.concat(ext.filter(x=>!pv.some(p=>p.toLowerCase().slice(0,18)===x.toLowerCase().slice(0,18)))))];
     L.push("\nIntoxicaciones: Centro Nacional de Intoxicaciones, 0800-333-0160 (gratis, todo el país). Tené a mano el envase del producto.");
     return L.join("\n"); }
-  const TIT={alim:"Alimentación", sueno:"Sueño seguro", prev:"Prevención de lesiones"};
+  const TIT={alim:"Alimentación", lact:"Lactancia", sueno:"Sueño seguro", prev:"Prevención de lesiones"};
   let sel="alim";
   function edadTxt(){ const t=($("edadTxt")||{}).textContent||""; return /\d/.test(t)? t.trim() : ""; }
   function hoja(k){ const e=edad(), m=e? e.months : null; if(m===null) return "";
     const nom=(($("nombre")||{}).value||"").trim().split(/\s+/)[0];
-    const ks = k==="todo"? ["alim","sueno","prev"].filter(x=>!(x==="sueno" && m>=24)) : [k];
-    const cuerpo = ks.map(x=>(ks.length>1? TIT[x].toUpperCase()+"\n" : "")+({alim,sueno,prev})[x](m)).join("\n\n");
+    const ks = k==="todo"? ["alim","lact","sueno","prev"].filter(x=>!(x==="sueno" && m>=24) && !(x==="lact" && m>=24)) : [k];
+    const cuerpo = ks.map(x=>(ks.length>1? TIT[x].toUpperCase()+"\n" : "")+({alim,lact,sueno,prev})[x](m)).join("\n\n");
     const fuentes = ks.map(x=>FUENTE[x]).filter((v,i,a)=>a.indexOf(v)===i).join(" ");
     return `Recomendaciones${ks.length===1? " de "+TIT[k].toLowerCase() : ""} para ${nom? nom : "tu hijo/a"}${edadTxt()? " ("+edadTxt()+")" : ""}\n\n${cuerpo}\n\nAnte cualquier duda, consultá con tu pediatra.\nFuente: ${fuentes}`; }
   window.hojaFamilia=hoja;
