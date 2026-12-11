@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.8.1 (2026-12-11)
+  VERSION: 1.9.0 (2026-12-11) — antes 1.8.1 (2026-12-11)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.9.0 — Pedido de Gonzalo (11/12/2026): rediseño visual completo (banda institucional azul marino con pestañas subrayadas, ficha del paciente con borde superior, secciones del control numeradas en el orden de la evolución, campos y botones sobrios, barra de copiar marino, sin glifos ♂/♀). Neurodesarrollo siempre abierto, con aviso de que las 4 áreas vienen tildadas y las señales de alerta desplegadas. «Síndrome de Down» pasa a «Condiciones preexistentes»: síndrome de Down actualizado a la AAP 2022 (más SAP 2008), mielomeningocele (Spina Bifida Association 2018/2023 y Blount 2020), deleción 22q11.2 (Genet Med 2023), Williams (AAP 2020), NF1 (AAP 2019) y prematurez; estudios por edad, signos de alarma y botones para sumar a Estudios. 6 referencias nuevas en la bibliografía.
   1.8.1 — Ítem 37 (parcial): banderas rojas y derivación de la parálisis facial periférica en pantalla (Gómez y col., Arch Argent Pediatr 2026;124(3):e202510887; estudio observacional, no guía). No cambia el texto generado.
   1.8.0 — Bibliografía auditada el 10/12/2026: 68 referencias en estilo Vancouver, con enlace verificado, uso en la app, versión de carga y observaciones (ediciones más nuevas, documentos antiguos o de menor evidencia); buscador, filtros y copia. Página «Acerca de» con autor, método, límites y privacidad. Neurodesarrollo completo de 2 meses a 5 años en las cuatro áreas (CDC 2022), con selector de edad. Hoja de lactancia para la familia (MSAL y Hospital Posadas). Enlace a la bibliografía en el pie. No cambia el texto generado.
   1.7.5 — Ítem 37 (parcial): banderas rojas y derivación del molusco contagioso en pantalla (SAP, Comité de Dermatología 2019). No cambia el texto generado.
@@ -401,6 +402,139 @@ ol.bib li.obs{background:linear-gradient(90deg,var(--warnbg),transparent 70%);bo
 html[data-tema="oscuro"] .ac-head{background:linear-gradient(180deg,rgba(80,120,220,.14),transparent)}
 html[data-tema="oscuro"] .ac-tit,html[data-tema="oscuro"] .ac-cols h3,html[data-tema="oscuro"] .bib-g,html[data-tema="oscuro"] #neuroPlus .np-area{color:var(--acc)}
 @media print{#acercaCard,#fuentesCard{display:none!important}}
+
+/* ===== v1.9.0: rediseño institucional (pedido de Gonzalo, 11/12/2026) =====
+   Identidad: banda azul marino con la marca y las pestañas; hoja blanca; secciones del control numeradas
+   como un formulario de historia clínica; campos y botones más sobrios. Azul, fondo blanco, solo Inter, sin emojis. */
+:root{--navy:#0d2a52;--navy2:#123566;--ink:#13233a;--muted:#5a6a7e;--line:#dde4ee;--fline:#c9d3df;--acc:#1d4ed8;--acc-d:#14327a;--acc2:#edf2fc;--field:#f7f9fc;--hair:#dde4ee;--shadow:none}
+html,body{background:#fff}
+body{font-size:14.5px;line-height:1.5}
+
+/* Encabezado: banda institucional */
+body header{background:var(--navy)!important;backdrop-filter:none!important;border-bottom:0!important;box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 18px rgba(13,42,82,.18)}
+body header .topbar{padding:0!important;min-height:58px;align-items:stretch}
+body header .brand{color:#fff!important;font:700 17px/1 var(--font)!important;letter-spacing:-.01em;align-self:center;gap:10px}
+body header .brand .logo-b{width:32px!important;height:32px!important;border-radius:8px!important;box-shadow:0 0 0 1px rgba(255,255,255,.25)!important}
+body nav.tabs{background:transparent!important;border-radius:0!important;padding:0!important;gap:2px!important;align-self:stretch;align-items:stretch;box-shadow:none!important;border:0!important}
+body nav.tabs button[data-t]{position:relative;border-radius:0!important;background:transparent!important;color:rgba(255,255,255,.72)!important;box-shadow:none!important;padding:0 14px!important;font:600 13.5px var(--font)!important;height:auto;min-height:58px}
+body nav.tabs button[data-t]:hover{color:#fff!important;background:rgba(255,255,255,.06)!important}
+body nav.tabs button[data-t].on{color:#fff!important;background:rgba(255,255,255,.10)!important}
+body nav.tabs button[data-t].on::after{content:""!important;position:absolute!important;left:12px!important;right:12px!important;bottom:0!important;width:auto!important;height:3px!important;margin:0!important;border-radius:3px 3px 0 0!important;background:#fff!important;opacity:1!important}
+body nav.tabs button.t-inter{color:#ffc9bf!important}
+body nav.tabs button.t-inter.on{color:#fff!important}
+body header .btn.ghost,body header .btn.sm{align-self:center;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;box-shadow:none!important}
+body header .btn.ghost:hover{background:rgba(255,255,255,.16)!important}
+body header #nuevo{background:#fff!important;color:var(--navy)!important;border-color:#fff!important;font-weight:700}
+body .pstick{background:#fff!important;border-bottom:1px solid var(--line)!important;color:var(--ink)!important}
+
+/* Hoja y secciones */
+main.wrap{padding-top:18px}
+.card{border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important;background:#fff}
+details.card>summary{padding:14px 18px!important;font:600 15.5px var(--font)!important;color:var(--ink)!important;border-radius:12px}
+details.card[open]>summary{background:linear-gradient(180deg,#f5f8fd,#fff);border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+details.card[open]{border-color:#c9d6ea!important}
+details.card>summary::after{border-color:var(--acc)!important}
+details.card.fija>summary{cursor:default}
+details.card.fija>summary::after{display:none}
+.ic{width:30px!important;height:30px!important;border-radius:8px!important;background:var(--acc2)!important;color:var(--acc)!important;border:1px solid #d6e1f6}
+details.card>summary .sum{font-weight:500!important}
+
+/* Numeración de las secciones del control: orden de la evolución */
+#t-control{counter-reset:hc}
+#t-control>details.card:not(.hidden)>summary .ic{counter-increment:hc;position:relative;background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+#t-control>details.card:not(.hidden)>summary .ic svg{display:none}
+#t-control>details.card:not(.hidden)>summary .ic::before{content:counter(hc);font:700 13.5px/1 var(--font)}
+
+/* Títulos de pestaña */
+.sechead h2{font:700 24px/1.15 var(--font)!important;color:var(--navy)!important;letter-spacing:-.02em}
+.sechead .sub{color:var(--muted)!important}
+.sechead>.ic,.sechead .ic:first-child{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+
+/* Ficha del paciente */
+#ficha{border:1px solid #c9d6ea!important;border-top:4px solid var(--navy)!important;border-radius:12px!important;background:#fff!important;padding-top:20px!important}
+#ficha::before{display:none!important}
+.sexo{gap:0!important;border:1px solid var(--fline);border-radius:9px;overflow:hidden;align-self:end;height:40px}
+.sexo button{border:0!important;border-radius:0!important;height:100%;padding:0 18px!important;background:#fff!important;color:var(--muted)!important;font:600 14px var(--font)!important;animation:none!important}
+.sexo button+button{border-left:1px solid var(--fline)!important}
+.sexo button.on.v{background:var(--boybg)!important;color:var(--boy)!important;box-shadow:inset 0 -3px 0 var(--boy)}
+.sexo button.on.m{background:var(--girlbg)!important;color:var(--girl)!important;box-shadow:inset 0 -3px 0 var(--girl)}
+.sexo.need{border-color:var(--coral);box-shadow:0 0 0 3px var(--coralbg)}
+.edad{background:var(--navy)!important;color:#fff!important;border-radius:9px!important;height:40px;padding:0 16px!important;display:inline-flex!important;align-items:center;font:700 15px/1 var(--font)!important}
+.grp{background:var(--field)!important;border:1px solid var(--line)!important;border-radius:10px!important}
+.grp .gt{font:700 13px var(--font)!important;color:var(--navy)!important}
+.grp:nth-child(2) .gt{color:var(--navy)!important}
+
+/* Campos */
+label.f{font:600 12px var(--font)!important;color:#4b5b6e!important;letter-spacing:0!important}
+input,select,textarea{border:1px solid var(--fline)!important;border-radius:8px!important;background:#fff;font-size:14.5px}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select{min-height:40px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;box-shadow:0 0 0 3px rgba(29,78,216,.16)!important;outline:none}
+input::placeholder,textarea::placeholder{color:#9aa7b6}
+
+/* Botones y chips */
+.btn{border-radius:8px!important;font-weight:600!important}
+.btn.sec{background:#fff!important;border:1px solid var(--fline)!important;color:var(--acc-d)!important}
+.btn.sec:hover{border-color:var(--acc)!important;color:var(--acc)!important}
+.qchips button,.chip{border:1px solid #d3dceb!important;background:#f5f8fc!important;border-radius:6px!important;color:var(--ink)!important}
+.qchips button:hover,.chip:hover{border-color:var(--acc)!important;background:var(--acc2)!important}
+.qchips button.on,.chip.on{background:var(--acc2)!important;border-color:var(--acc)!important;color:var(--acc-d)!important}
+.qchips .qt{text-transform:none!important;letter-spacing:0!important;font:600 12px var(--font)!important;color:var(--navy)!important}
+.hitos div{background:#fff!important;border:1px solid var(--line)!important;border-radius:10px!important}
+.hitos b{text-transform:none!important;letter-spacing:0!important;color:var(--navy)!important;font-size:13px!important}
+.seg{border-radius:8px!important}
+
+/* Neurodesarrollo siempre abierto y con aviso */
+.neuro-aviso{background:#fff7ed;border:1px solid #f3d3ad;border-left:4px solid #c2620f;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:13.5px;color:#6b3a0e}
+.neuro-aviso b{color:#7c3a06}
+#neuroPlus .np-blk{border-radius:10px!important}
+
+/* Barra de copiar */
+.actionbar{background:#fff!important;border-top:1px solid var(--line)!important;box-shadow:0 -8px 24px rgba(13,42,82,.10)!important}
+.bigcopy{background:var(--navy)!important;border-radius:10px!important;box-shadow:none!important}
+.bigcopy:hover{background:var(--navy2)!important}
+.bigcopy.ok{background:var(--ok)!important}
+
+/* Pie */
+.foot{border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+
+/* Oscuro */
+html[data-tema="oscuro"]{--navy:#0a1626;--navy2:#13243c}
+html[data-tema="oscuro"] .card,html[data-tema="oscuro"] #ficha{background:var(--panel)!important;border-color:#263446!important}
+html[data-tema="oscuro"] details.card[open]>summary{background:#152131}
+html[data-tema="oscuro"] input,html[data-tema="oscuro"] select,html[data-tema="oscuro"] textarea,html[data-tema="oscuro"] .sexo button,html[data-tema="oscuro"] .btn.sec,html[data-tema="oscuro"] .hitos div{background:var(--field)!important;border-color:#2c3b4e!important}
+html[data-tema="oscuro"] .qchips button,html[data-tema="oscuro"] .chip{background:#18263a!important;border-color:#2c3b4e!important;color:var(--ink)!important}
+html[data-tema="oscuro"] .grp .gt,html[data-tema="oscuro"] .hitos b,html[data-tema="oscuro"] .sechead h2,html[data-tema="oscuro"] .qchips .qt{color:#cfe0ff!important}
+html[data-tema="oscuro"] .actionbar{background:#0f1a28!important}
+html[data-tema="oscuro"] .neuro-aviso{background:#2a1d10;border-color:#5a3a1a;color:#f3d3ad}
+html[data-tema="oscuro"] .neuro-aviso b{color:#ffd9b0}
+
+/* Celular */
+@media(max-width:600px){
+ body header .topbar{min-height:0;flex-wrap:wrap;padding:8px 12px 0!important}
+ body header .brand{font-size:15px!important}
+ body nav.tabs{order:9;width:calc(100% + 24px);max-width:none;overflow-x:auto;flex-wrap:nowrap!important;margin:4px -12px 0!important;padding:0 4px!important;scrollbar-width:none}
+ #ficha .sexo{margin-right:84px}
+ body nav.tabs button[data-t]{min-height:44px;padding:0 11px!important;white-space:nowrap}
+ .sechead h2{font-size:20px!important}
+}
+@media print{body header{box-shadow:none}}
+
+/* v1.9.0: condiciones preexistentes */
+.cond-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cond-chips button{font:600 13px var(--font);padding:8px 12px;border-radius:8px;border:1px solid var(--fline);background:#fff;color:var(--ink);cursor:pointer}
+.cond-chips button:hover{border-color:var(--acc);color:var(--acc)}
+.cond-chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cond-t{font:700 15px var(--font);color:var(--navy);margin:14px 0 6px}
+.cond-p{border-top:1px solid var(--line);padding-top:4px;margin-top:8px}
+.cond-l{list-style:none;margin:0;padding:0}
+.cond-l li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.cond-l li .btn{flex:none}
+.cond-al{background:#fff4f2;border:1px solid #f3c9c1;border-left:4px solid var(--coral);border-radius:8px;padding:8px 12px;margin:10px 0 6px;font-size:13.5px}
+.cond-al ul{margin:4px 0 0;padding-left:18px}
+html[data-tema="oscuro"] .cond-chips button{background:var(--field);border-color:#2c3b4e}
+html[data-tema="oscuro"] .cond-chips button.on{background:#2a4a85;color:#fff}
+html[data-tema="oscuro"] .cond-t{color:#cfe0ff}
+html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
 </style>
 </head>
 <body>
@@ -436,8 +570,8 @@ html[data-tema="oscuro"] .ac-tit,html[data-tema="oscuro"] .ac-cols h3,html[data-
   <button type="button" id="fichaRes" aria-label="Datos del paciente: desplegar para editar"></button>
   <div class="patient">
     <div class="sexo need" id="sexoBox">
-      <button data-s="v" class="v">♂ Varón</button>
-      <button data-s="m" class="m">♀ Mujer</button>
+      <button data-s="v" class="v">Varón</button>
+      <button data-s="m" class="m">Mujer</button>
     </div>
     <div class="prow">
       <label class="f">Fecha de nacimiento<input type="date" id="fn"></label>
@@ -559,13 +693,13 @@ html[data-tema="oscuro"] .ac-tit,html[data-tema="oscuro"] .ac-cols h3,html[data-
     </div>
   </details>
 
-  <details class="card">
+  <details class="card fija" id="neuroCard" open>
     <summary><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg></span>Neurodesarrollo<span class="sum" id="sumNeuro"></span></summary>
     <div class="inner">
-      <div class="hint" style="margin-bottom:6px">Destildá lo que NO logra.</div>
+      <div class="neuro-aviso" id="neuroAviso"><b>Revisá cada área con la familia.</b> Las cuatro vienen tildadas como logradas: destildá la que el niño no cumple. Abajo están las pautas esperables para su edad y qué hacer si falta alguna.</div>
       <div id="cHitos" class="hitos"></div>
       <label class="chk" style="margin-top:6px"><input type="checkbox" id="cHitosDetalle"> escribir los hitos en la evolución (si no, “acorde a edad”)</label>
-      <details style="margin-top:6px"><summary>Señales de alerta para esta edad</summary><ul id="cAlertas" class="hint"></ul></details>
+      <details style="margin-top:6px" open><summary>Señales de alerta para esta edad</summary><ul id="cAlertas" class="hint"></ul></details>
       <div id="neuroPlus" class="hidden"></div>
     </div>
   </details>
@@ -603,9 +737,12 @@ html[data-tema="oscuro"] .ac-tit,html[data-tema="oscuro"] .ac-cols h3,html[data-
   </details>
 
   <details class="card" id="sdCard">
-    <summary><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg></span>Síndrome de Down<span class="sum" id="sumSD"></span></summary>
+    <summary><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg></span>Condiciones preexistentes<span class="sum" id="sumCond"></span><span class="sum hidden" id="sumSD"></span></summary>
     <div class="inner">
-      <label class="chk"><input type="checkbox" id="cSD"> Paciente con síndrome de Down (trisomía 21): seguimiento específico</label>
+      <div class="hint" style="margin-bottom:8px">Elegí la condición del paciente para ver el seguimiento específico que corresponde a su edad: estudios, controles y signos de alarma, con su fuente.</div>
+      <div class="cond-chips" id="condChips" role="group" aria-label="Condiciones preexistentes"></div>
+      <label class="chk hidden"><input type="checkbox" id="cSD"> Paciente con síndrome de Down (trisomía 21): seguimiento específico</label>
+      <div id="condBox"></div>
       <div id="sdBox"></div>
     </div>
   </details>
@@ -1252,7 +1389,7 @@ html[data-tema="oscuro"] .ac-tit,html[data-tema="oscuro"] .ac-cols h3,html[data-
 
 <script>
 "use strict";
-const VERSION = "1.8.1";
+const VERSION = "1.9.0";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -2985,17 +3122,22 @@ document.addEventListener("click", ev=>{ if(ev.target.id!=="premFeAdd") return; 
    función del pediatra», Arch Argent Pediatr 2008;106(4):334-340, tabla 6 «Guía anticipatoria de seguimiento para el SD»
    (sap.org.ar/docs/archivos/2008/arch08_4/v106n4a09.pdf). Pendiente de revisión médica. */
 const SD_EST = [
-  {id:"cario", n:"Estudio cromosómico (cariotipo) y asesoramiento genético", s:"confirmar en el 1.er mes", t:"cariotipo y asesoramiento genético", min:0, max:999},
-  {id:"eco", n:"Ecocardiograma", s:"neonatal, a todos; también en mayores nunca evaluados", t:"ecocardiograma", min:0, max:999},
-  {id:"ppn", n:"Pesquisa neonatal (TSH y T4)", s:"al nacer", t:"pesquisa neonatal (TSH y T4)", min:0, max:12},
-  {id:"tir", n:"TSH, T4 y anticuerpos antitiroideos", s:"al menos cada 2 años; anual si la TSH estuvo elevada", t:"TSH, T4 y anticuerpos antitiroideos", min:12, max:999},
-  {id:"oea", n:"Audición: otoemisiones acústicas", s:"neonatal; evaluación auditiva continua desde el nacimiento", t:"otoemisiones acústicas", min:0, max:12},
-  {id:"aud", n:"Evaluación auditiva", s:"cada 2 años", t:"evaluación auditiva", min:12, max:999},
-  {id:"oft1", n:"Control oftalmológico", s:"al nacer y cada 6 meses en el 1.er año", t:"control oftalmológico", min:0, max:12},
-  {id:"oft", n:"Control oftalmológico pediátrico", s:"anual", t:"control oftalmológico", min:12, max:999},
-  {id:"celi", n:"Celiaquía: anticuerpos antitransglutaminasa IgA (con IgA sérica)", s:"desde los 3 años (con gluten ≥ 1 año), a los 3 y 4 años; luego cada 2-3 años o ante síntomas", t:"anticuerpos antitransglutaminasa IgA", min:36, max:999},
-  {id:"rxc", n:"Rx de columna cervical de perfil (neutra, flexión y extensión)", s:"entre los 3 y 5 años; puede repetirse a los 10 años", t:"Rx de columna cervical (inestabilidad atlantoaxoidea)", min:36, max:72},
-  {id:"rxc10", n:"Rx de columna cervical de perfil (neutra, flexión y extensión)", s:"a los 10 años; sin beneficio demostrado de repetirla luego si no hay síntomas", t:"Rx de columna cervical (inestabilidad atlantoaxoidea)", min:108, max:132}
+  /* v1.9.0: calendario actualizado con AAP 2022 (Bull MJ y col., Pediatrics 2022;149(5):e2022057010), verificado el 11/12/2026; se conserva la SAP 2008 donde la AAP no contradice. */
+  {id:"cario", n:"Estudio cromosómico (cariotipo) y asesoramiento genético", s:"confirmar el diagnóstico; asesoramiento a la familia", t:"cariotipo y asesoramiento genético", min:0, max:999},
+  {id:"eco", n:"Ecocardiograma informado por cardiólogo infantil", s:"neonatal, a todos, aunque haya ecocardiograma fetal; en mayores nunca evaluados también", t:"ecocardiograma", min:0, max:999},
+  {id:"hcneo", n:"Hemograma con fórmula", s:"antes de los 3 días de vida (mielopoyesis anormal transitoria, policitemia)", t:"hemograma neonatal", min:0, max:2},
+  {id:"ppn", n:"Pesquisa neonatal con TSH", s:"al nacer; pedir TSH si la pesquisa solo midió T4", t:"pesquisa neonatal (TSH)", min:0, max:6},
+  {id:"tir", n:"TSH (y T4 libre)", s:"a los 6 y 12 meses y luego anual; cada 6 meses si hay anticuerpos antitiroideos", t:"TSH", min:6, max:999},
+  {id:"hc", n:"Hemograma anual", s:"desde el año de vida, una vez por año", t:"hemograma", min:12, max:999},
+  {id:"fe", n:"Ferritina con PCR (o hierro sérico con TIBC)", s:"desde el año de vida, una vez por año", t:"ferritina y PCR", min:12, max:999},
+  {id:"oea", n:"Audición: otoemisiones o PEAT", s:"neonatal; repetir a los 6 meses aunque haya pasado la pesquisa", t:"otoemisiones / PEAT", min:0, max:12},
+  {id:"aud", n:"Audiometría y timpanometría", s:"cada 6 meses hasta documentar audición normal (en general después de los 4 años); luego anual", t:"audiometría y timpanometría", min:12, max:999},
+  {id:"oft1", n:"Oftalmólogo pediátrico", s:"reflejo rojo al nacer (cataratas); consulta con oftalmología infantil antes de los 6 meses", t:"control oftalmológico", min:0, max:12},
+  {id:"oft", n:"Control oftalmológico", s:"anual entre 1 y 5 años; luego cada 2 años", t:"control oftalmológico", min:12, max:999},
+  {id:"psg", n:"Polisomnografía", s:"a todos entre los 3 y 4 años (apnea obstructiva del sueño)", t:"polisomnografía", min:36, max:60},
+  {id:"celi", n:"Celiaquía: antitransglutaminasa IgA con IgA total", s:"AAP 2022: preguntar síntomas en cada control y estudiar solo si hay síntomas; la SAP 2008 sugería tamizaje a los 3 y 4 años", t:"anticuerpos antitransglutaminasa IgA", min:12, max:999},
+  {id:"aa", n:"Inestabilidad atlantoaxoidea: interrogatorio y examen neurológico", s:"en cada control: posición neutra del cuello en procedimientos; Rx de columna cervical solo si hay síntomas (AAP 2022; la SAP 2008 sugería Rx entre 3 y 5 años)", t:"evaluación de inestabilidad atlantoaxoidea", min:0, max:999},
+  {id:"valv", n:"Examen cardiológico por valvulopatía adquirida", s:"anual en adolescentes; ecocardiograma si hay cansancio, disnea o soplo nuevo", t:"control cardiológico (valvulopatía adquirida)", min:144, max:999}
 ];
 let sdS={};
 const SD_V={ok:"normal / hecho",pend:"pendiente",alt:"alterado (a seguir)"};
@@ -3004,16 +3146,18 @@ function sdOn(){ const c=$("cSD"); return !!(c && c.checked && cB); }
 function sdVisibles(){ const e=edad(), m=e? e.months : (cB? cB.min:0); return SD_EST.filter(p=>m>=p.min && m<p.max); }
 function renderSD(){
   const B=$("sdBox"); if(!B) return; const on=sdOn();
-  if(!on){ B.innerHTML=`<div class="hint" style="margin-top:6px">Tildalo para ver los estudios que corresponden a la edad (SAP 2008) y sumarlos al texto.</div>`; $("sumSD").textContent=""; return; }
+  if(!on){ B.innerHTML=""; $("sumSD").textContent=""; return; }
   const v=sdVisibles(), n=v.filter(p=>sdS[p.id]).length;
   $("sumSD").textContent = `${n}/${v.length} marcados`+(v.some(p=>sdS[p.id]==="pend")?" · hay pendientes":"");
-  B.innerHTML = `<div class="pesq" style="margin-top:8px">`+v.map(p=>`<div class="pr"><span>${p.n} <small>· ${p.s}</small></span><div class="seg">`+Object.keys(SD_V).map(k=>`<button type="button" data-sd="${p.id}" data-v="${k}" class="${sdS[p.id]===k?"on":""}">${SD_V[k]}</button>`).join("")+`</div></div>`).join("")+`</div>
+  B.innerHTML = `<h3 class="cond-t">Síndrome de Down: seguimiento para la edad</h3><div class="hint">Marcá el estado de cada estudio: lo marcado sale en el texto de la evolución.</div><div class="pesq" style="margin-top:8px">`+v.map(p=>`<div class="pr"><span>${p.n} <small>· ${p.s}</small></span><div class="seg">`+Object.keys(SD_V).map(k=>`<button type="button" data-sd="${p.id}" data-v="${k}" class="${sdS[p.id]===k?"on":""}">${SD_V[k]}</button>`).join("")+`</div></div>`).join("")+`</div>
     <ul class="hint" style="margin:8px 0 6px;padding-left:18px;color:var(--ink)">
-    <li><b>Controles pediátricos periódicos</b> y estimulación temprana; pautas madurativas y crecimiento con referencias propias del SD (no hay curvas de SD cargadas en la app).</li>
+    <li><b>Signos de mielopatía</b> (derivar con urgencia): dolor o rigidez de cuello, cabeza inclinada, cambios en la marcha o en el uso de manos y brazos, debilidad, cambios en el control de esfínteres.</li>
+    <li><b>Alimentación:</b> evaluar deglución (videodeglución) si hay hipotonía marcada, tomas lentas, atragantamiento o desaturación al comer.</li>
+    <li><b>Controles pediátricos periódicos</b> y estimulación temprana; crecimiento en curvas específicas de síndrome de Down (no están cargadas en la app).</li>
     <li><b>Vacunas:</b> Calendario Nacional más antigripal, varicela y neumococo.</li>
     <li><b>Alimentación</b> equilibrada con actividad física; higiene bucal.</li>
     <li>Si tiene cardiopatía: información a la familia sobre profilaxis de endocarditis.</li></ul>
-    <div class="hint">SAP, Arch Argent Pediatr 2008;106(3):249-59 y 106(4):334-40 (Kaminker y Armando). Verificar.</div>`;
+    <div class="hint">Fuentes: Bull MJ y col., AAP, Pediatrics 2022;149(5):e2022057010; SAP, Kaminker y Armando, Arch Argent Pediatr 2008;106(3):249-59 y 106(4):334-40.</div>`;
 }
 function sdTexto(){ if(!sdOn()) return ""; return sdVisibles().filter(p=>sdS[p.id]).map(p=>`${p.t}: ${SD_VT[sdS[p.id]]}`).join("; "); }
 document.addEventListener("click", ev=>{ const b=ev.target.closest("button[data-sd]"); if(!b) return;
@@ -3511,7 +3655,7 @@ const FUENTES = [
 ];
 /* v1.8.0: bibliografía auditada el 10/12/2026. Cada referencia se buscó en su fuente original (sitio del organismo, revista o PubMed).
    t: tipo (msal | sap | int | otra) · c: cita (estilo Vancouver; entre corchetes, el tema cuando no se transcribió el título exacto) · u: enlace verificado · uso: dónde la usa la app · v: versión en que se cargó · o: observación de la auditoría (vacío si no hay). */
-const BIBLIO_AUDIT = "10/12/2026";
+const BIBLIO_AUDIT = "11/12/2026";
 const BIBLIO = [
  {t:"msal", c:"Ministerio de Salud de la Nación. Calendario Nacional de Vacunación 2026. Buenos Aires: MSAL; 2025 (actualizado por la Resolución 339/2026).", u:"https://www.argentina.gob.ar/sites/default/files/2025-12-23_calendario_nacional_vacunacion.pdf", uso:"Vacunas: qué corresponde, próximas dosis, receta", v:"1.0.0", o:"La segunda dosis de triple viral a los 15-18 meses (nacidos desde julio de 2024) ya está aplicada en la app."},
  {t:"msal", c:"Ministerio de Salud de la Nación, Dirección Nacional de Maternidad, Infancia y Adolescencia. Recomendaciones para el control en salud de niñas y niños hasta los 6 años. Edición 2018. Buenos Aires: MSAL; 2018.", u:"", uso:"Frecuencia de controles y pesquisas por edad", v:"1.0.0", o:"Existe el «Cronograma de controles en salud para niños desde el nacimiento hasta la pubertad», edición 2025 (MSAL): revisar si cambia la frecuencia de controles."},
@@ -3531,7 +3675,7 @@ const BIBLIO = [
  {t:"sap", c:"Agüero G, Berner E. Estadios de Tanner y orquidometría de Prader en varones adolescentes. Estudio descriptivo transversal. Arch Argent Pediatr. 2023;121(2):e202202717.", u:"https://sap.org.ar/docs/publicaciones/archivosarg/2023/v121n2a05.pdf", uso:"Volumen testicular en el estadio G2", v:"1.4.23", o:""},
  {t:"sap", c:"Sociedad Argentina de Pediatría, Comité Nacional de Hematología, Oncología y Medicina Transfusional; Comité Nacional de Nutrición. Deficiencia de hierro y anemia ferropénica. Guía para su prevención, diagnóstico y tratamiento. Arch Argent Pediatr. 2017;115 Supl 4:s68-s82.", u:"https://www.sap.org.ar/docs/pdf/consensos_deficiencia-de-hierro-y-anemia-ferropenica-guia-para-su-prevencion-diagnostico-y-tratamiento--71.pdf", uso:"Profilaxis con hierro y pesquisa de anemia", v:"1.4", o:""},
  {t:"msal", c:"Grupo ROP Argentina, Ministerio de Salud de la Nación. Guía de práctica clínica para la prevención, diagnóstico y tratamiento de la retinopatía del prematuro (Resolución 1996/2015). Buenos Aires: MSAL; 2015.", u:"https://www.argentina.gob.ar/node/112185", uso:"Pesquisa de retinopatía del prematuro", v:"1.4", o:"La app la citaba como «MSAL 2018»; la guía de práctica clínica del MSAL es de 2015 (Resolución 1996/2015)."},
- {t:"sap", c:"Kaminker P, Armando R. Síndrome de Down. Primera parte: enfoque clínico-genético. Arch Argent Pediatr. 2008;106(3):249-59. Segunda parte: estudios genéticos y función del pediatra. Arch Argent Pediatr. 2008;106(4):334-40.", u:"https://sap.org.ar/docs/archivos/2008/arch08_4/v106n4a09.pdf", uso:"Seguimiento del niño con síndrome de Down", v:"1.4", o:""},
+ {t:"sap", c:"Kaminker P, Armando R. Síndrome de Down. Primera parte: enfoque clínico-genético. Arch Argent Pediatr. 2008;106(3):249-59. Segunda parte: estudios genéticos y función del pediatra. Arch Argent Pediatr. 2008;106(4):334-40.", u:"https://sap.org.ar/docs/archivos/2008/arch08_4/v106n4a09.pdf", uso:"Condiciones preexistentes: síndrome de Down", v:"1.4", o:""},
  {t:"sap", c:"Sociedad Argentina de Pediatría, Comité Nacional de Dermatología. Consenso Nacional de Dermatitis Atópica 2013. Arch Argent Pediatr. 2014;112(3):293-4 (versión completa e195). doi:10.5546/aap.2014.e195", u:"https://www.sap.org.ar/docs/pdf/consenso-nacional-de-dermatitis-at-oacutepica-2013.pdf", uso:"Dermatitis atópica", v:"1.5", o:""},
  {t:"sap", c:"Sibbald A. Rinosinusitis pediátrica. Arch Argent Pediatr. 2005;103(3):224-31.", u:"https://sap.org.ar/docs/archivos/2005/arch05_3/A3.224-231.pdf", uso:"Rinosinusitis", v:"1.5", o:"Referencia de 2005: es la disponible en la SAP, pero tiene más de 20 años."},
  {t:"msal", c:"Secretaría de Programas de Salud. Normas nacionales de prevención y control de la pediculosis. Resolución 117/1997. Boletín Oficial 20/10/1997.", u:"https://e-legis-ar.msal.gov.ar/htdocs/legisalud/migration/pdf/6657.pdf", uso:"Pediculosis", v:"1.5", o:"Norma de 1997, vigente pero antigua."},
@@ -3563,6 +3707,12 @@ const BIBLIO = [
  {t:"sap", c:"Sociedad Argentina de Pediatría. Campaña de sueño seguro. Buenos Aires: SAP; septiembre de 2025.", u:"", uso:"Hoja de sueño seguro", v:"1.7.2", o:""},
  {t:"msal", c:"Ministerio de Salud de la Nación. Recomendaciones Nacionales de Vacunación Argentina 2012 (Resolución 2162/2012) y V Actualización de Normas Nacionales de Vacunación (Resolución 498/2008).", u:"", uso:"Contraindicaciones, precauciones y falsas contraindicaciones", v:"1.7.2", o:""},
  {t:"otra", c:"Pereira GG. Plantillas de evoluciones e historia clínica del consultorio pediátrico. Buenos Aires; 2026 (material propio).", u:"", uso:"Cuadros de intercurrencia y redacción de las evoluciones", v:"1.0.0", o:"Material propio del autor: las dosis están marcadas para revisión médica."},
+ {t:"int", c:"Bull MJ, Trotter T, Santoro SL, et al. Health supervision for children and adolescents with Down syndrome. Pediatrics. 2022;149(5):e2022057010.", u:"https://publications.aap.org/pediatrics/article/149/5/e2022057010/186778/Health-Supervision-for-Children-and-Adolescents", uso:"Condiciones preexistentes: síndrome de Down (estudios por edad)", v:"1.9.0", o:"Difiere de la SAP 2008 en celiaquía y Rx cervical (la AAP no las indica de rutina en asintomáticos): la app muestra ambas."},
+ {t:"int", c:"Spina Bifida Association. Guidelines for the Care of People with Spina Bifida. 4th ed. 2018 (urología actualizada en mayo de 2023).", u:"https://www.spinabifidaassociation.org/?p=29438", uso:"Condiciones preexistentes: mielomeningocele (urología, controles)", v:"1.9.0", o:""},
+ {t:"int", c:"Blount JP, Bowman R, Dias MS, et al. Neurosurgery guidelines for the care of people with spina bifida. J Pediatr Rehabil Med. 2020;13(4):467-77. doi:10.3233/PRM-200782", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC7838965/", uso:"Condiciones preexistentes: mielomeningocele (válvula, Chiari II, médula anclada)", v:"1.9.0", o:""},
+ {t:"int", c:"Óskarsdóttir S, Boot E, Crowley TB, et al. Updated clinical practice recommendations for managing children with 22q11.2 deletion syndrome. Genet Med. 2023;25(3):100338. doi:10.1016/j.gim.2022.11.006", u:"https://doi.org/10.1016/j.gim.2022.11.006", uso:"Condiciones preexistentes: deleción 22q11.2", v:"1.9.0", o:""},
+ {t:"int", c:"Morris CA, Braddock SR; AAP Council on Genetics. Health care supervision for children with Williams syndrome. Pediatrics. 2020;145(2):e20193761. doi:10.1542/peds.2019-3761", u:"https://doi.org/10.1542/peds.2019-3761", uso:"Condiciones preexistentes: síndrome de Williams", v:"1.9.0", o:""},
+ {t:"int", c:"Miller DT, Freedenberg D, Schorry E, et al. Health supervision for children with neurofibromatosis type 1. Pediatrics. 2019;143(5):e20190660. doi:10.1542/peds.2019-0660", u:"https://doi.org/10.1542/peds.2019-0660", uso:"Condiciones preexistentes: neurofibromatosis tipo 1", v:"1.9.0", o:""},
  /* Fuentes de cuadros de intercurrencia (banderas rojas, derivación y dosis), cada una leída al cargarla (detalle en PROYECTO.md). */
  {t:"sap", g:1, c:"Sociedad Argentina de Pediatría, Comité Nacional de Neumonología y otros. Recomendaciones para el manejo de las infecciones respiratorias agudas bajas en menores de 2 años. Actualización 2021. Arch Argent Pediatr. 2021;119(4):S171-S197.", u:"https://www.sap.org.ar/storage/app/media/pdf/consensos_consenso-irab-2021-121.pdf", uso:"Neumonía, CVAS y rinofaringitis: banderas rojas e internación", v:"1.5.12", o:"Aplica a menores de 2 años; la app lo aclara en pantalla."},
  {t:"msal", g:1, c:"Ministerio de Salud de la Nación. Algoritmo de manejo ambulatorio de faringitis, sinusitis y otitis. Buenos Aires: MSAL; 2023.", u:"https://www.argentina.gob.ar/sites/default/files/bancos/2023-12/algoritmo-faringitis-sinusitis-otitis.pdf", uso:"OMA, faringitis y sinusitis: complicaciones y derivación", v:"1.5.12", o:"Orientado al primer nivel; no se tomaron sus dosis."},
@@ -3635,7 +3785,7 @@ function update(){
   renderVac(); if(window.renderVacExtra) renderVacExtra();
   const eRN=edad(); $("pnL").classList.toggle("hidden", !!(eRN && eRN.days>60) && !$("pn").value && !esPrem());
   renderPrem(); renderPesq(); renderSD(); renderEsc();
-  validar(); renderCrec(); if(window.renderSV) renderSV(); if(window.renderHoja) renderHoja(); if(window.renderNeuro) renderNeuro(); psActualizar();
+  validar(); renderCrec(); if(window.renderCond) renderCond(); if(window.renderSV) renderSV(); if(window.renderHoja) renderHoja(); if(window.renderNeuro) renderNeuro(); psActualizar();
   if(cB && !cDxDirty) $("cDx").value = dxControlAuto();
   $("cDxReset").classList.toggle("hidden", !cDxDirty); $("cDxHint").textContent = cDxDirty? "Editada a mano (ya no se actualiza sola)." : "Se arma sola con percentilos, pautas madurativas y vacunas; escribí encima para cambiarla.";
   if($("sumDx")) $("sumDx").textContent = $("cDx").value;
@@ -3688,7 +3838,7 @@ function updateSums(e, pr){
   if(cB){
     $("sumVac").textContent = $("cVacResumen").textContent.replace(/\(receta.*\)\.?/,"").trim();
     const no = Object.keys(cHitosState).filter(k=>!cHitosState[k]).length;
-    $("sumNeuro").textContent = cB.ado? "evaluación del adolescente" : no? `${no} área(s) no logradas` : "acorde a edad ✓";
+    $("sumNeuro").textContent = cB.ado? "evaluación del adolescente" : no? `${no} área(s) NO logradas` : "4 áreas tildadas como logradas: verificá con la familia";
     const ne=cnt("#cEst"); $("sumEst").textContent = ne? ne+" seleccionado(s)" : "ninguno";
     $("sumPlan").textContent = cnt("#cRec")+" indicaciones"+(e && e.months<12? " + suplementos":"");
   }
@@ -4036,7 +4186,7 @@ $("nuevo").onclick = ()=>{
   ["fn","eg","pn","cEpds","cBuco","cPrev","cTanner","nombre","dni","peso","talla","pc","temp","fcard","fr","sat","ta","pesoAnt","fechaAnt","tMadre","tPadre","cAlimDet","cSueno","cExtra1","cExtra2","cPant","cEstOtro","cRecOtro","cObs","iEAextra","iMed","iTto","iUltFiebre","iEstOtro","iCondOtro","iAP","aTanner","aECG","aAct",
    "cPos","iPos","aPos","cPend","iPend","aPend","cDx","pnMadreEdad","pnGPCA","pnEG","pnPeso","pnTalla","pnPC","pnApgar","pnAlta","pnGF","pnEco","pnCordon","pnSanat","pnConv","pnOtros","eEsc","eDet","eObs","iFMax","iFDias"].forEach(id=>$(id).value=""); fieS={}; evoS={ev:0}; vacRec=new Set(); rpItems=[{}]; peSel=new Set(); renderPe(); $("rpDx").value=""; renderRp(); ["crDx","crCuid","crObs","crDesde","crHasta","ceDet","ceObs","ceActOtro","cnPiel","cnUnas","cnPies","cnPelo","cnDet","cnObs","icMot","icRes","icEst","icDx","icSol","icEspOtra","peOtros","peDx","peObs"].forEach(id=>$(id).value=""); $("ceRes").value="apto"; $("cnRes").value="apto"; $("crDias").value="2"; $("crTipo").value="reposo"; $("eIncl").checked=false;
   $("cInter").value="niega"; $("primeraVez").checked=false; S.sexo=""; document.querySelectorAll("#sexoBox button").forEach(b=>b.classList.remove("on"));
-  $("fc").value = isoHoy(); vacKey=""; usoContados.clear(); HL.key=""; cDxDirty=false; pesqS={}; sdS={}; if($("cSD")) $("cSD").checked=false; HEE.forEach(d=>{ if($(d.id)) $(d.id).value=""; }); loadControl("rn"); $("ctrlBracket").value="rn"; loadInter(iCur.id); refreshEFs(); update();
+  $("fc").value = isoHoy(); vacKey=""; usoContados.clear(); HL.key=""; cDxDirty=false; pesqS={}; sdS={}; if($("cSD")) $("cSD").checked=false; if(window.condReset) condReset(); HEE.forEach(d=>{ if($(d.id)) $(d.id).value=""; }); loadControl("rn"); $("ctrlBracket").value="rn"; loadInter(iCur.id); refreshEFs(); update();
   undoMostrar();
 };
 
@@ -4638,6 +4788,108 @@ $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(tr
     pintar();
   });
 })();
+</script>
+<script>
+/* v1.9.0: condiciones preexistentes (pedido de Gonzalo, 11/12/2026). Seguimiento por edad, solo en pantalla; los botones «+ estudios» suman el pedido a Estudios del control.
+   Fuentes verificadas el 11/12/2026:
+   - Mielomeningocele: Spina Bifida Association, Guidelines for the Care of People with Spina Bifida (4.ª ed., 2018; urología actualizada 2023) y Blount JP y col., Neurosurgery guidelines, J Pediatr Rehabil Med 2020;13(4):467-77.
+   - 22q11.2: Óskarsdóttir S y col., Genet Med 2023;25(3):100338.
+   - Williams: Morris CA, Braddock SR, AAP, Pediatrics 2020;145(2):e20193761.
+   - NF1: Miller DT y col., AAP, Pediatrics 2019;143(5):e20190660. */
+(function(){
+  const COND=[
+    {k:"sd", n:"Síndrome de Down"},
+    {k:"mmc", n:"Mielomeningocele (espina bífida abierta)", f:"Spina Bifida Association, guías 2018 (urología 2023); Blount y col., J Pediatr Rehabil Med 2020",
+      it:[
+        {min:0,max:12, t:"Ecografía renal y vesical antes de los 3 meses y a los 6 meses", e:"ecografía renal y vesical"},
+        {min:0,max:3, t:"Urodinamia y creatinina basales antes de los 3 meses", e:"estudio urodinámico y creatinina"},
+        {min:12,max:24, t:"Ecografía renal y vesical cada 6 meses hasta los 2 años", e:"ecografía renal y vesical"},
+        {min:24,max:999, t:"Ecografía renal y vesical anual si está estable", e:"ecografía renal y vesical"},
+        {min:12,max:36, t:"Urodinamia anual hasta los 3 años", e:"estudio urodinámico"},
+        {min:60,max:999, t:"Creatinina: química a los 5 años y luego anual (con poca masa muscular, considerar otra medida del filtrado)", e:"creatinina y química sanguínea"},
+        {min:0,max:999, t:"Infección urinaria: fiebre ≥ 38 °C con sedimento y urocultivo positivos; la muestra, por cateterismo (repetir por sonda cualquier bolsa positiva)"},
+        {min:0,max:999, t:"Cateterismo intermitente limpio cuando lo indiquen la urodinamia, cambios del tracto superior o infecciones recurrentes"},
+        {min:0,max:999, t:"Seguimiento en clínica de espina bífida: cada 3 a 4 meses en el primer año; cada 6 meses hasta los 3 años; cada 6 a 12 meses hasta los 6; luego anual"},
+        {min:0,max:999, t:"Precauciones con el látex desde el nacimiento (materiales sin látex)"},
+        {min:72,max:999, t:"Presión arterial con valor basal propio, ferropenia, lípidos y peso; actividad con carga de peso 1 hora por día; revisión diaria de la piel; programa intestinal"}],
+      al:[
+        {min:0,max:12, t:"Disfunción valvular: crecimiento acelerado del perímetro cefálico, fontanela abombada, suturas separadas, irritabilidad, rechazo del alimento o vómitos, «ojos en sol poniente», pérdida de LCR por la herida"},
+        {min:12,max:999, t:"Disfunción valvular: cefalea, vómitos, somnolencia; en forma crónica, cefalea o dolor de cuello recurrente, pérdida de pautas, deterioro escolar, neurológico, ortopédico o urológico"},
+        {min:0,max:36, t:"Chiari II sintomático: estridor, apneas, llanto débil o afónico, opistótonos, mal manejo de secreciones, trastorno deglutorio"},
+        {min:12,max:999, t:"Médula anclada: dolor lumbar, pérdida de fuerza o sensibilidad en piernas, empeoramiento del control vesical o intestinal, escoliosis o deformidad progresiva"}]},
+    {k:"22q", n:"Síndrome de deleción 22q11.2", f:"Óskarsdóttir y col., Genet Med 2023",
+      it:[
+        {min:0,max:999, t:"Calcio (o calcio iónico), PTH, magnesio y 25-OH vitamina D al menos una vez por año y ante estrés: cirugía, enfermedad aguda, pubertad o baja ingesta", e:"calcio, PTH, magnesio y 25-OH vitamina D"},
+        {min:0,max:999, t:"TSH y T4 libre cada 1 a 2 años", e:"TSH y T4 libre"},
+        {min:0,max:999, t:"Hemograma anual (plaquetas)", e:"hemograma"},
+        {min:0,max:999, t:"Al diagnóstico: ecocardiograma y ECG, ecografía renal y vesical, audiometría, examen oftalmológico y evaluación del paladar y del habla por equipo craneofacial", e:"ecocardiograma, ECG y ecografía renal"},
+        {min:0,max:24, t:"Inmunidad: subpoblaciones de linfocitos T y B al inicio; inmunoglobulinas desde los 6 meses; respuesta a vacunas", e:"subpoblaciones linfocitarias e inmunoglobulinas"},
+        {min:0,max:999, t:"Vacunas a virus vivos solo si CD4 ≥ 400 y CD4 naive ≥ 100/mm³; BCG solo después de evaluar los linfocitos T"},
+        {min:6,max:18, t:"Evaluación del habla y del lenguaje entre los 6 y 18 meses, y luego periódica", e:"evaluación fonoaudiológica"},
+        {min:42,max:60, t:"Columna cervical: una vez, alrededor de los 4 años, Rx con flexión y extensión", e:"Rx de columna cervical con flexión y extensión"},
+        {min:72,max:999, t:"Escoliosis: examen desde los 6 años (escoliómetro), Rx si corresponde"},
+        {min:24,max:999, t:"Odontología desde los 2 años; evaluación neuropsicológica y psiquiátrica periódica (alrededor de cada 3 años)"}],
+      al:[{min:0,max:999, t:"Hipocalcemia: convulsiones, temblores o tetania, sobre todo con fiebre, cirugía o en la pubertad"}]},
+    {k:"williams", n:"Síndrome de Williams", f:"Morris y Braddock, AAP, Pediatrics 2020",
+      it:[
+        {min:0,max:999, t:"Presión arterial en ambos brazos en cada control (al diagnóstico, en 3 miembros); derivar si supera el percentilo 90"},
+        {min:0,max:12, t:"Cardiología infantil cada 3 meses en el primer año, con ecocardiograma y ECG", e:"ecocardiograma y ECG"},
+        {min:12,max:72, t:"Ecocardiograma y ECG anuales", e:"ecocardiograma y ECG"},
+        {min:72,max:999, t:"Ecocardiograma cada 2 años y ECG anual", e:"ecocardiograma y ECG"},
+        {min:0,max:24, t:"Calcemia cada 4 a 6 meses hasta los 2 años", e:"calcemia"},
+        {min:24,max:999, t:"Calcemia cada 2 años; calciuria (relación calcio/creatinina) si hay hipercalcemia", e:"calcemia"},
+        {min:0,max:36, t:"Función tiroidea anual en los primeros 3 años", e:"TSH y T4 libre"},
+        {min:36,max:999, t:"Función tiroidea cada 2 años", e:"TSH y T4 libre"},
+        {min:6,max:999, t:"Audiometría entre los 6 y 12 meses y luego anual", e:"audiometría"},
+        {min:0,max:999, t:"Al diagnóstico: ecografía renal y vesical y examen oftalmológico; orina completa anual", e:"ecografía renal y vesical, orina completa"},
+        {min:0,max:999, t:"Curvas de crecimiento específicas de Williams; tratar la constipación; odontología desde el año"},
+        {min:0,max:999, t:"Riesgo cardíaco con sedación y anestesia: coordinar con anestesiología pediátrica en un centro con experiencia"}],
+      al:[{min:0,max:999, t:"Hipercalcemia: irritabilidad, vómitos, constipación, poliuria"}]},
+    {k:"nf1", n:"Neurofibromatosis tipo 1", f:"Miller y col., AAP, Pediatrics 2019",
+      it:[
+        {min:0,max:999, t:"Oftalmología al menos una vez por año (glioma de la vía óptica, más frecuente antes de los 6 años)", e:"control oftalmológico"},
+        {min:12,max:999, t:"Presión arterial al menos una vez por año"},
+        {min:0,max:999, t:"Crecimiento, perímetro cefálico y examen de columna (escoliosis) y neurológico anuales"},
+        {min:0,max:999, t:"Resonancia de cerebro solo ante signos o síntomas (no de rutina)"},
+        {min:0,max:999, t:"Neuropsicología ante el primer signo de dificultad escolar o social"}],
+      al:[
+        {min:0,max:999, t:"Pérdida de visión, pubertad precoz o crecimiento acelerado: resonancia de cerebro y endocrinología"},
+        {min:0,max:999, t:"Neurofibroma plexiforme con dolor, crecimiento rápido o consistencia más dura: derivar"},
+        {min:0,max:999, t:"Convulsiones, déficit focal o signos de hipertensión endocraneana; incurvación anterior de la tibia: Rx y ortopedia"}]},
+    {k:"prem", n:"Prematurez"}
+  ];
+  let sel=new Set();
+  function m(){ const e=edad(); return e? e.months : null; }
+  function render(){
+    const C=$("condChips"), B=$("condBox"); if(!C||!B) return;
+    if($("cSD") && $("cSD").checked) sel.add("sd"); else sel.delete("sd");
+    const ch=COND.map(c=>`<button type="button" data-cond="${c.k}" class="${sel.has(c.k)?"on":""}" aria-pressed="${sel.has(c.k)}">${c.n}</button>`).join("");
+    if(C._h!==ch){ C.innerHTML=ch; C._h=ch; }
+    const mm=m(); let h="";
+    COND.filter(c=>sel.has(c.k) && c.it).forEach(c=>{
+      const v=c.it.filter(x=>mm===null || (mm>=x.min && mm<x.max)), a=(c.al||[]).filter(x=>mm===null || (mm>=x.min && mm<x.max));
+      h+=`<section class="cond-p"><h3 class="cond-t">${c.n}: seguimiento para la edad</h3><ul class="cond-l">`+v.map(x=>`<li><span>${x.t}</span>${x.e? `<button type="button" class="btn sec sm" data-cest="${x.e}">+ estudios</button>`:""}</li>`).join("")+`</ul>`+
+        (a.length? `<div class="cond-al"><b>Signos de alarma</b><ul>${a.map(x=>"<li>"+x.t+"</li>").join("")}</ul></div>`:"")+`<div class="hint">Fuente: ${c.f}. Verificado el 11/12/2026.</div></section>`; });
+    if(sel.has("prem")){ const eg=$("eg")? parseFloat($("eg").value) : NaN;
+      h+=`<section class="cond-p"><h3 class="cond-t">Prematurez</h3><p class="hint" style="margin:0">${eg && eg<37? "El seguimiento del prematuro está abierto más arriba (edad corregida, pesquisas de retinopatía, audición, anemia y neurodesarrollo)." : "Cargá la edad gestacional al nacer en la ficha del paciente (EG al nacer): se abre el seguimiento del prematuro con edad corregida y pesquisas."}</p></section>`; }
+    if(B._h!==h){ B.innerHTML=h; B._h=h; }
+    const n=sel.size; const sm=$("sumCond"); if(sm) sm.textContent = n? [...sel].map(k=>COND.find(c=>c.k===k).n.replace(/ \(.*\)/,"")).join(", ") : "ninguna";
+  }
+  document.addEventListener("click",ev=>{
+    const b=ev.target.closest("button[data-cond]");
+    if(b){ const k=b.dataset.cond;
+      if(k==="sd"){ const c=$("cSD"); c.checked=!c.checked; c.dispatchEvent(new Event("change",{bubbles:true})); if(window.renderSD) renderSD(); if(window.update) update(); }
+      else { sel.has(k)? sel.delete(k) : sel.add(k); if(k==="prem" && sel.has(k) && !($("eg")&&$("eg").value)) setTimeout(()=>{ const e=$("eg"); if(e){ e.focus(); e.scrollIntoView({block:"center"}); } },50); }
+      render(); return; }
+    const e=ev.target.closest("button[data-cest]");
+    if(e){ const t=e.dataset.cest; if(!cEstState.some(x=>x[0]===t)) cEstState.push([t,1]); else cEstState.forEach(x=>{ if(x[0]===t) x[1]=1; }); if(window.renderControl) renderControl(); if(window.update) update(); toast("Agregado a Estudios: "+t); }
+  });
+  window.renderCond=render; window.condReset=()=>{ sel=new Set(); render(); };
+})();
+</script>
+<script>
+/* v1.9.0: las tarjetas «fijas» (neurodesarrollo) no se pliegan: se pasan por alto si están cerradas (pedido de Gonzalo, 11/12/2026). */
+document.querySelectorAll("details.card.fija").forEach(d=>{ d.open=true; d.addEventListener("toggle",()=>{ if(!d.open) d.open=true; }); });
 </script>
 </body>
 </html>
