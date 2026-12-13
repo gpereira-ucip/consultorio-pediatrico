@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.9.1 (2026-12-12) — antes 1.9.0 (2026-12-11)
+  VERSION: 1.9.2 (2026-12-13) — antes 1.9.1 (2026-12-12)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.9.2 — Ítem 39 (parcial): pautas de alarma específicas en síndrome febril sin foco, parotiditis y cuerpo extraño en nariz u oído, armadas solo con las señales ya cargadas (con fuente) en sus banderas rojas. Salen en la conducta (editables).
   1.9.1 — Ítem 37 (parcial): banderas rojas y derivación de la parotiditis en pantalla (MSAL e INEI-ANLIS Malbrán, 5/7/2024). No cambia el texto generado.
   1.9.0 — Pedido de Gonzalo (11/12/2026): rediseño visual completo (banda institucional azul marino con pestañas subrayadas, ficha del paciente con borde superior, secciones del control numeradas en el orden de la evolución, campos y botones sobrios, barra de copiar marino, sin glifos ♂/♀). Neurodesarrollo siempre abierto, con aviso de que las 4 áreas vienen tildadas y las señales de alerta desplegadas. «Síndrome de Down» pasa a «Condiciones preexistentes»: síndrome de Down actualizado a la AAP 2022 (más SAP 2008), mielomeningocele (Spina Bifida Association 2018/2023 y Blount 2020), deleción 22q11.2 (Genet Med 2023), Williams (AAP 2020), NF1 (AAP 2019) y prematurez; estudios por edad, signos de alarma y botones para sumar a Estudios. 6 referencias nuevas en la bibliografía.
   1.8.1 — Ítem 37 (parcial): banderas rojas y derivación de la parálisis facial periférica en pantalla (Gómez y col., Arch Argent Pediatr 2026;124(3):e202510887; estudio observacional, no guía). No cambia el texto generado.
@@ -1390,7 +1391,7 @@ html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
 
 <script>
 "use strict";
-const VERSION = "1.9.1";
+const VERSION = "1.9.2";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -2323,7 +2324,7 @@ const INTER = [
   s:[["registros febriles",1],["tos",-1],["rinorrea",-1],["vómitos",-1],["diarrea",-1],["exantema",-1]],
   ef:[BG,HID,RESP_OK,CV,FAU0,OTO0,ABD,"Sin exantema ni petequias. Sin signos meníngeos.",RESTO],
   est:[["Orina completa y urocultivo",0],["Hemograma y PCR",0]],
-  c:[["ibu",1],["para",0],["Medios físicos",1],["Abundante hidratación",1],[PA_,1]], ctrl:"en 24-48 hs"},
+  c:[["ibu",1],["para",0],["Medios físicos",1],["Abundante hidratación",1],[PA_+" (irritabilidad que persiste después del antitérmico o de ofrecer el pecho o el biberón, petequias o lesiones purpúricas, aspecto tóxico, fiebre que se prolonga más de 24-48 hs)",1]], ctrl:"en 24-48 hs"},
  {id:"dengue",n:"Dengue / síndrome febril agudo",dx:"Síndrome febril agudo. Sospecha de dengue",
   s:[["registros febriles",1],["cefalea",1],["dolor retroocular",1],["mialgias",1],["exantema",0],["dolor abdominal",-1],["vómitos",-1],["sangrado",-1]],
   ef:[BG,HID,RESP_OK,CV,FAU0,"Abdomen blando, depresible, indoloro, sin hepatomegalia.","Sin petequias ni sangrados. Prueba del lazo negativa.",RESTO],
@@ -2338,7 +2339,7 @@ const INTER = [
   s:[["tumefacción parotídea",1],["dolor",1],["registros febriles",0],["contactos con parotiditis",0]],
   ef:[BG,"Tumefacción de región parotídea derecha, dolorosa a la palpación, borra el ángulo mandibular. Desembocadura del conducto de Stenon sin secreción purulenta.",RESP_OK,FAU0,ABD,RESTO],
   est:[["Ecografía parotídea",0]],
-  c:[["ibu",1],["Dieta blanda, evitar alimentos ácidos",1],["Evicción escolar por 5 días",1],[PA_,1]], ctrl:"en 72 hs"},
+  c:[["ibu",1],["Dieta blanda, evitar alimentos ácidos",1],["Evicción escolar por 5 días",1],[PA_+" (dolor o aumento de tamaño testicular, síntomas neurológicos, pérdida de la audición)",1]], ctrl:"en 72 hs"},
  {id:"tort",n:"Tortícolis",dx:"Tortícolis",
   s:[["dolor cervical",1],["limitación del movimiento",1],["registros febriles",-1],["traumatismo previo",-1]],
   ef:[BG,"Posición antálgica con flexión lateral de la cabeza, contractura de trapecio/esternocleidomastoideo, sin adenopatías, sin signos meníngeos. Examen neurológico sin alteraciones.",RESP_OK,RESTO],
@@ -2388,7 +2389,7 @@ const INTER = [
   s:[["introducción de un objeto referida",1],["rinorrea unilateral fétida",0],["otalgia",0],["sangrado",-1],["dificultad respiratoria",-1]],
   ef:[BG,RESP_OK,"Rinoscopia anterior: cuerpo extraño en fosa nasal derecha.",OTO0,FAU0,RESTO],
   est:[["Rx (el doble contorno sugiere pila botón)",0]],
-  c:[["Se considera pila botón hasta demostrar lo contrario: no colocar gotas (ni solución fisiológica ni vasoconstrictores) antes de examinar",1],["Extracción con gancho romo o aspiración, con buena luz y sujeción; se evitan intentos repetidos",0],["Se revisan ambas fosas nasales y oídos luego de la extracción",1],["Derivación a ORL (urgente si es pila botón o no se logra la extracción)",0],["Prevención: objetos pequeños fuera del alcance",1],[PA_,1]], rep:"", ctrl:"evolutivo"},
+  c:[["Se considera pila botón hasta demostrar lo contrario: no colocar gotas (ni solución fisiológica ni vasoconstrictores) antes de examinar",1],["Extracción con gancho romo o aspiración, con buena luz y sujeción; se evitan intentos repetidos",0],["Se revisan ambas fosas nasales y oídos luego de la extracción",1],["Derivación a ORL (urgente si es pila botón o no se logra la extracción)",0],["Prevención: objetos pequeños fuera del alcance",1],[PA_+" (sospecha de pila botón: consulta inmediata; obstrucción nasal o secreción nasal fétida de un solo lado)",1]], rep:"", ctrl:"evolutivo"},
  {id:"intox",n:"Intoxicación / ingesta accidental",dx:"Ingesta accidental de sustancia potencialmente tóxica",
   s:[["ingesta referida de un producto",1],["vómitos",0],["somnolencia o alteración de la conducta",-1],["dificultad respiratoria",-1],["convulsiones",-1]],
   ef:[BG,HID,RESP_OK,CV,"Pupilas isocóricas y reactivas. Mucosa oral sin lesiones.",ABD,"Vigil, sin foco neurológico.",RESTO],
