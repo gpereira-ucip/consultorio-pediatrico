@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.9.2 (2026-12-13) — antes 1.9.1 (2026-12-12)
+  VERSION: 1.9.3 (2026-12-14) — antes 1.9.2 (2026-12-13)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.9.3 — Ítem 38 (parcial): criterios de derivación del coqueluche en pantalla (MSAL, guía de vigilancia, prevención y control, dic. 2025). No cambia el texto generado.
   1.9.2 — Ítem 39 (parcial): pautas de alarma específicas en síndrome febril sin foco, parotiditis y cuerpo extraño en nariz u oído, armadas solo con las señales ya cargadas (con fuente) en sus banderas rojas. Salen en la conducta (editables).
   1.9.1 — Ítem 37 (parcial): banderas rojas y derivación de la parotiditis en pantalla (MSAL e INEI-ANLIS Malbrán, 5/7/2024). No cambia el texto generado.
   1.9.0 — Pedido de Gonzalo (11/12/2026): rediseño visual completo (banda institucional azul marino con pestañas subrayadas, ficha del paciente con borde superior, secciones del control numeradas en el orden de la evolución, campos y botones sobrios, barra de copiar marino, sin glifos ♂/♀). Neurodesarrollo siempre abierto, con aviso de que las 4 áreas vienen tildadas y las señales de alerta desplegadas. «Síndrome de Down» pasa a «Condiciones preexistentes»: síndrome de Down actualizado a la AAP 2022 (más SAP 2008), mielomeningocele (Spina Bifida Association 2018/2023 y Blount 2020), deleción 22q11.2 (Genet Med 2023), Williams (AAP 2020), NF1 (AAP 2019) y prematurez; estudios por edad, signos de alarma y botones para sumar a Estudios. 6 referencias nuevas en la bibliografía.
@@ -1391,7 +1392,7 @@ html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
 
 <script>
 "use strict";
-const VERSION = "1.9.2";
+const VERSION = "1.9.3";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -2663,7 +2664,7 @@ const ALERTA = {
   epist:{br:["Antecedentes familiares de discrasias, sangrado grave o recurrente sin causa local, anticoagulantes, otros sangrados o hallazgos al examen: hemograma con plaquetas, TP y KPTT.","Recurrente (> 3 episodios en 12 meses): buscar causa (rinitis, sinusitis, colonización por S. aureus, corticoides nasales, coagulopatía, tumores)."], der:["Traslado urgente a ORL: taponamiento anterior insuficiente, necesidad de taponamiento posterior, sangrado posquirúrgico, tumor, politrauma o trauma facial, coagulopatía.","Internación: sangrado grave con taponamiento posterior.","Taponamiento anterior sin sangrado activo: ORL dentro de las 48 hs (retirar a las 48-72 hs).","Recurrente autolimitada: ORL no urgente; coagulopatía o medicación que altera la coagulación: hematología."], f:"SAP, Consenso de epistaxis en pediatría, Arch Argent Pediatr 2021;119(1):S48"},
   ce:{br:["Pila botón: urgencia (en la Rx, el doble contorno la sugiere).","Obstrucción nasal unilateral o rinorrea unilateral fétida: sospechar cuerpo extraño."], der:["ORL: si no se logra la extracción, si hay daño de tejidos o para el seguimiento.","Anestesia general si no colabora, no se ve el objeto o está muy adentro."], f:"Zanetta A y col., Arch Argent Pediatr 2012;110(5):430"},
   intox:{der:["Consultar siempre con un centro de toxicología (24 hs): Posadas 0800 333 0160 · Gutiérrez 0800 444 8694 · Sor María Ludovica 0800 222 9911."], f:"MSAL, Prevención de intoxicaciones (argentina.gob.ar/node/203034)"},
-  coq:{br:["Menores de 6 meses: apneas, cianosis, estridor, vómitos después de toser; curso a menudo atípico, con fiebre mínima o ausente.","Complicaciones: neumonía, convulsiones.","Más riesgo: prematuros, no vacunados, madre no vacunada en el embarazo."], f:"SAP, Comité de Epidemiología, alerta coqueluche, oct. 2025"},
+  coq:{br:["Menores de 6 meses: apneas, cianosis, estridor, vómitos después de toser; curso a menudo atípico, con fiebre mínima o ausente.","Complicaciones: neumonía, convulsiones.","Más riesgo: prematuros, no vacunados, madre no vacunada en el embarazo."], der:["Derivar a un nivel de mayor complejidad según factores de riesgo y signos de alarma: edad menor de 6 meses, dificultad respiratoria, apneas, cianosis, deshidratación, comorbilidades.","Tras superar el cuadro: seguimiento en el primer nivel y vacunación completa.","Contactos de alto riesgo de enfermedad severa: menores de 1 año o convivientes de menores de 1 año, inmunodeficiencias o enfermedad pulmonar, embarazadas y personal de salud."], f:"SAP, Comité de Epidemiología, alerta coqueluche, oct. 2025; MSAL, Coqueluche: guía de vigilancia, prevención y control, dic. 2025 (manejo clínico y control de contactos)"},
   mono:{br:["Hipertrofia amigdalina con dificultad respiratoria (obstrucción de la vía aérea).","Dolor abdominal (rotura esplénica: < 0,5 %, en general tras un traumatismo).","Ataxia o convulsiones; anemia hemolítica."], f:"Guglielmo MC y col., Arch Argent Pediatr 2011;109(4):e88"},
   mord:{br:["Mordedura en cabeza, cuello, manos, pies, mucosas o genitales, o herida extensa o profunda: vacuna antirrábica.","Perro con antecedentes de riesgo o que no se puede observar."], der:["Coordinar con zoonosis / vigilancia veterinaria local la observación del animal."], f:"MSAL, Vacuna antirrábica de uso humano: lineamientos técnicos, 2011"},
   sincope:{br:["Síncope durante el ejercicio (causa arrítmica hasta demostrar lo contrario) o en decúbito.","Palpitaciones (el único predictor de causa cardíaca sin cardiopatía conocida).","Antecedentes personales o familiares de muerte súbita; cardiopatía conocida.","ECG con preexcitación, QT largo o patrón de Brugada."], der:["Con cualquiera de las anteriores: cardiología (prueba de esfuerzo si fue con el ejercicio)."], f:"Pace AE, Scaglione J, Arch Argent Pediatr 2004;102(5):461"},

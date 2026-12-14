@@ -3,7 +3,7 @@
 App de Gonzalo Gabriel Pereira (pediatra) para escribir evoluciones en la historia clínica del consultorio. Un único HTML sin conexión que se abre en una pestaña al lado del sistema de turnos; se copia el texto generado y se pega en la HC.
 
 ## Estado
-- Versión actual: 1.9.2 (13/12/2026)
+- Versión actual: 1.9.3 (14/12/2026)
 - Archivo de la app: `index.html` de este artifact (es el código fuente completo; no hay build).
 
 ## Qué hace (v1.0.0)
@@ -158,6 +158,7 @@ Al aprobar, la primera sería la 1.
 - (v1.4.1) Resuelto el desborde horizontal en celular. En ≤600 px las pestañas se deslizan horizontalmente y la barra inferior muestra «Ver», «Receta» y COPIAR sin el texto chico.
 
 ## Pendiente de revisión médica (Gonzalo)
+- (v1.9.3, 14/12/2026) Criterios de derivación del coqueluche (solo en pantalla). Fuente leída hoy: MSAL, «Coqueluche – Guía de vigilancia, prevención y control», dic. 2025, sección X.1.D (manejo clínico: derivar según edad < 6 meses, dificultad respiratoria, apneas, cianosis, deshidratación, comorbilidades) y X.1.E (contactos de alto riesgo). Confirmar que la redacción resumida coincide con lo que Gonzalo usa.
 - (v1.9.2, 13/12/2026) Pautas de alarma que ahora salen en la conducta (sí cambian el texto copiado; editables) en tres cuadros. Sin fuente nueva: reordenan señales ya cargadas en sus banderas rojas. SFSF (SAP 2017): irritabilidad que persiste tras el antitérmico o el pecho/biberón, petequias o lesiones purpúricas, aspecto tóxico, fiebre que se prolonga más de 24-48 hs. Parotiditis (MSAL/INEI 2024): dolor o aumento de tamaño testicular, síntomas neurológicos, pérdida de la audición. Cuerpo extraño (Zanetta 2012): sospecha de pila botón (consulta inmediata), obstrucción o secreción nasal fétida unilateral. Revisar la redacción y si falta algo.
 - (v1.9.1, 12/12/2026) Banderas rojas y derivación de la parotiditis (solo en pantalla). Fuente leída hoy: MSAL e INEI-ANLIS Malbrán, «Recomendaciones para el estudio etiológico en contextos de aumento de casos de parotiditis», 5/7/2024 (argentina.gob.ar/sites/default/files/2024/04/comunicacion-epidemiologica-parotiditis.pdf). OJO: es un documento de vigilancia de brotes, no una guía clínica; no trae tratamiento ni criterios de internación y no se cargaron. Cargado: complicaciones y frecuencias, ESAVI por triple viral, otros agentes, notificación obligatoria, definición de caso sospechoso y muestras (saliva/PCR). La plantilla (ibuprofeno, evicción 5 días) no se tocó; el documento no menciona evicción.
 - (v1.8.1, 11/12/2026) Banderas rojas y derivación de la parálisis facial periférica (solo en pantalla). Fuente: Gómez S y col., Arch Argent Pediatr 2026;124(3):e202510887 (Hospital Posadas). Es un estudio observacional de 74 niños, no una guía: revisar si te sirve como referencia. Se cargó solo lo que dice el artículo (vesículas/aciclovir, causas asociadas, recurrencia y Melkersson-Rosenthal/Moebius, House-Brackmann, seguimiento a 15 días/1/3/6 meses, corticoides dentro de las 72 hs con la dosis del protocolo del estudio, controversia). Escarlatina: busqué la guía MSAL 2023 de S. pyogenes y no se pudo abrir (bancos.salud.gob.ar dio 503); sigue pendiente.
@@ -240,6 +241,7 @@ Al aprobar, la primera sería la 1.
 - v1.4.59 Superficie corporal: fórmula de Mosteller RD, «Simplified calculation of body-surface area», N Engl J Med 1987;317:1098 (PMID 3657876), confirmada por búsqueda web (no pude abrir el artículo original); verificado con 170 cm y 70 kg = 1,82 m².
 
 ## Historial
+- 1.9.3 (14/12/2026) — Corrida diaria: ítem 38 (parcial), derivación del coqueluche en pantalla (`ALERTA.coq.der`). Autodiagnóstico 1500 comprobaciones sin fallas; sin errores de consola a 1440 y 390 px. Texto generado sin cambios. Varicela: sin criterios de internación SAP/MSAL accesibles.
 - 1.9.1 (12/12/2026) — Corrida diaria: ítem 37 (parcial), banderas rojas y derivación de la parotiditis en pantalla (`ALERTA.parot`, FUENTES y BIBLIO). Autodiagnóstico 1500 comprobaciones sin fallas; parotiditis en 3 modos × 2 sexos × 7 edades sin «undefined», «NaN» ni «{»; sin errores de consola ni scroll horizontal en 390 y 1440 px. Sin fuente SAP/MSAL/Garrahan accesible para tortícolis, muguet y herida cortante. No cambia el texto generado.
 - 1.8.1 (11/12/2026) — Corrida diaria: ítem 37 (parcial), banderas rojas y derivación de la parálisis facial periférica en pantalla (`ALERTA.pfp`, FUENTES y BIBLIO). Autodiagnóstico 1499 comprobaciones sin fallas; sin errores de consola; sin desborde a 390 px. No cambia el texto generado.
 - 1.7.5 (10/12/2026) — Corrida diaria: ítem 37 (parcial), banderas rojas y derivación del molusco contagioso en pantalla (SAP 2019). Autodiagnóstico 1498 comprobaciones sin fallas; molusco en 3 modos × 2 sexos × 7 edades sin «undefined», «NaN» ni «{»; sin errores de consola ni scroll horizontal en 390 y 1440 px. Búsquedas sin guía accesible para parotiditis, escarlatina y pediculosis.
