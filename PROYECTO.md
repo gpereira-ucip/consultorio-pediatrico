@@ -3,7 +3,7 @@
 App de Gonzalo Gabriel Pereira (pediatra) para escribir evoluciones en la historia clínica del consultorio. Un único HTML sin conexión que se abre en una pestaña al lado del sistema de turnos; se copia el texto generado y se pega en la HC.
 
 ## Estado
-- Versión actual: 1.9.11 (23/12/2026)
+- Versión actual: 1.9.12 (24/12/2026)
 - Archivo de la app: `index.html` de este artifact (es el código fuente completo; no hay build).
 
 ## Qué hace (v1.0.0)
@@ -158,6 +158,7 @@ Al aprobar, la primera sería la 1.
 - (v1.4.1) Resuelto el desborde horizontal en celular. En ≤600 px las pestañas se deslizan horizontalmente y la barra inferior muestra «Ver», «Receta» y COPIAR sin el texto chico.
 
 ## Pendiente de revisión médica (Gonzalo)
+- (v1.9.12, 24/12/2026) Conjuntivitis: banderas rojas y derivación en pantalla (`ALERTA.conj`; no cambia el texto copiado). Fuente leída hoy: García Munitis P, Ves Losada JE, Mata E, Arch Argent Pediatr 2016;114(3):272-276. Es un artículo sobre uveítis, no una guía de conjuntivitis: no cubre conjuntivitis neonatal, falta de respuesta al colirio ni compromiso corneal. La fotofobia figura entre las señales de uveítis tal como la lista el artículo.
 - 1.9.8 (19/12/2026): ítem 34 — cuadro «Convulsión febril (consulta posterior)» (`cf`: INTER, ALERTA, palabras de búsqueda y bibliografía). Contenido clínico → pendiente de revisión: definición simple/compleja, estudios por edad (punción lumbar <12 m / 12-18 m / >18 m), criterios de internación, primeros auxilios para la familia y diazepam intrarrectal 0,5 mg/kg (máx. 10 mg; en la conducta queda destildado, solo si el pediatra lo indica). Fuente: Kohn Loncarica G y col., Hospital Garrahan, Medicina Infantil 2011;18(3):285-290 (guía de emergencias de 2011, no consenso SAP: conviene cotejar con la guía que Gonzalo use). Probado con Playwright (autodiagnóstico 1520 comprobaciones sin fallas; 7 edades × 2 sexos × 3 modos sin undefined/NaN/{; 1440 y 390 px sin desborde ni errores de consola).
 - (v1.9.7, 18/12/2026) Pautas de alarma que ahora salen en la conducta (sí cambian el texto copiado; editables) en faringitis y parálisis facial periférica. Sin fuente nueva: reordenan señales ya cargadas en sus banderas rojas. Faringitis (MSAL 2023): membranas que sangran al despegarse (difteria) y hinchazón dolorosa en el cuello (abscesos, linfadenitis); no incluí fiebre persistente porque la fuente cargada no la menciona. PFP (Gómez y col. 2026, estudio observacional): ojo que no cierra o se irrita, vesículas en la oreja, otros síntomas neurológicos, sin recuperación al mes. Revisá la redacción y si falta algo. Además, una discrepancia para que mires: la plantilla de escabiosis dice permetrina «enjuagar a las 8-12 hs; repetir a los 7 días», y el documento SAP (Comité de Dermatología) dice dejar actuar 6 a 8 horas y repetir a la quinta y décima noche; no la toqué.
 - (v1.9.11, 23/12/2026) Faringitis estreptocócica y escarlatina: banderas y derivación a guardia en pantalla (`ALERTA.strep`, `ALERTA.escarl`; no cambia el texto copiado). Fuente: SAP, «Streptococcus pyogenes», 13/9/2018 (https://www.sap.org.ar/docs/pdf/files_strepto-pyogenes-13-09-18_1577061787.pdf). Es un comunicado a la comunidad, no un consenso, y habla de S. pyogenes en general. Revisar: en la escarlatina, «manchas en la piel» se superpone con el exantema propio del cuadro (se dejó el texto de la fuente). Las pautas de alarma de estos dos cuadros (ítem 39) podrían armarse con estas señales.
@@ -249,6 +250,7 @@ Al aprobar, la primera sería la 1.
 - v1.4.59 Superficie corporal: fórmula de Mosteller RD, «Simplified calculation of body-surface area», N Engl J Med 1987;317:1098 (PMID 3657876), confirmada por búsqueda web (no pude abrir el artículo original); verificado con 170 cm y 70 kg = 1,82 m².
 
 ## Historial
+- 1.9.12 (24/12/2026): ítem 38 — derivación en conjuntivitis. El ítem pasa a [!] por falta de fuentes para el resto de los cuadros; sigue el 39. Probado con Playwright.
 - v1.9.8 (19/12/2026): ítem 34 completo (convulsión febril). Garrahan permite abrir el PDF de Medicina Infantil 2011 con curl.
 - 1.9.7 (18/12/2026) — Corrida diaria: ítem 38 sin fuente nueva accesible (faringitis, mononucleosis, escabiosis, varicela, conjuntivitis); se avanzó con el ítem 39 (parcial): pautas de alarma específicas de faringitis y parálisis facial periférica. Autodiagnóstico 1500 comprobaciones sin fallas; 84 textos (2 cuadros × 3 modos × 2 sexos × 7 edades) sin «undefined», «NaN» ni «{»; sin errores de consola ni desborde a 1440 y 390 px.
 - 1.9.11 (23/12/2026) — Corrida diaria: ítem 38 (parcial), derivación a guardia en faringitis estreptocócica y escarlatina (SAP 2018).
