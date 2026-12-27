@@ -3,7 +3,7 @@
 App de Gonzalo Gabriel Pereira (pediatra) para escribir evoluciones en la historia clínica del consultorio. Un único HTML sin conexión que se abre en una pestaña al lado del sistema de turnos; se copia el texto generado y se pega en la HC.
 
 ## Estado
-- Versión actual: 1.9.13 (25/12/2026)
+- Versión actual: 1.9.14 (27/12/2026)
 - Archivo de la app: `index.html` de este artifact (es el código fuente completo; no hay build).
 
 ## Qué hace (v1.0.0)
@@ -159,6 +159,7 @@ Al aprobar, la primera sería la 1.
 - (v1.4.1) Resuelto el desborde horizontal en celular. En ≤600 px las pestañas se deslizan horizontalmente y la barra inferior muestra «Ver», «Receta» y COPIAR sin el texto chico.
 
 ## Pendiente de revisión médica (Gonzalo)
+- (v1.9.14, 27/12/2026) Ítem 47. Fuentes leídas hoy: MSAL, Remediar, «Novedades» de las entregas 191, 193, 195, 201 y 206 (listas de 2020-2022, no el vademécum vigente) y Guía Farmacoterapéutica 2017 del Hospital Posadas (paracetamol jarabe 2 % y gotas 10 %). Cambian el texto: paracetamol suma «o X ml de jarabe 100 mg/5 ml»; cefalexina 50 mg/kg/día suma la suspensión 500 mg/5 ml; amoxicilina-clavulánico por foco dentario (adenitis, 50 mg/kg/día) suma ml de 400+57 mg/5 ml (con esa relación aporta unos 7 mg/kg/día de clavulánico). Revisar: (1) en amoxicilina-clavulánico 90 mg/kg/día NO se pusieron ml: con 400+57 serían unos 12,8 mg/kg/día de clavulánico y la guía del Posadas aconseja completar dosis altas con amoxicilina sola; ¿qué presentación usás (p. ej., 14:1)?; (2) el redondeo a 0,5 ml (apagado por defecto, en Ajustes) y su margen de 5 % son criterio propio, sin fuente; (3) no se cargaron gotas por ml (varían según la marca) ni meprednisona, betametasona, penicilina V o ibuprofeno en gotas.
 - (v1.9.13, 25/12/2026) Pautas de alarma nuevas, salen en el texto y en el mensaje a la familia: faringitis estreptocócica y escarlatina (señales de la SAP, comunicado «Streptococcus pyogenes», 13/9/2018: es general para el germen y no un consenso; en escarlatina «manchas en la piel» se escribió «manchas distintas del exantema»); conjuntivitis (García Munitis y col., Arch Argent Pediatr 2016: dolor ocular, alteraciones de la visión, molestia a la luz; no se incluyó epífora por ser frecuente en la conjuntivitis común).
 - (v1.9.12, 24/12/2026) Conjuntivitis: banderas rojas y derivación en pantalla (`ALERTA.conj`; no cambia el texto copiado). Fuente leída hoy: García Munitis P, Ves Losada JE, Mata E, Arch Argent Pediatr 2016;114(3):272-276. Es un artículo sobre uveítis, no una guía de conjuntivitis: no cubre conjuntivitis neonatal, falta de respuesta al colirio ni compromiso corneal. La fotofobia figura entre las señales de uveítis tal como la lista el artículo.
 - 1.9.8 (19/12/2026): ítem 34 — cuadro «Convulsión febril (consulta posterior)» (`cf`: INTER, ALERTA, palabras de búsqueda y bibliografía). Contenido clínico → pendiente de revisión: definición simple/compleja, estudios por edad (punción lumbar <12 m / 12-18 m / >18 m), criterios de internación, primeros auxilios para la familia y diazepam intrarrectal 0,5 mg/kg (máx. 10 mg; en la conducta queda destildado, solo si el pediatra lo indica). Fuente: Kohn Loncarica G y col., Hospital Garrahan, Medicina Infantil 2011;18(3):285-290 (guía de emergencias de 2011, no consenso SAP: conviene cotejar con la guía que Gonzalo use). Probado con Playwright (autodiagnóstico 1520 comprobaciones sin fallas; 7 edades × 2 sexos × 3 modos sin undefined/NaN/{; 1440 y 390 px sin desborde ni errores de consola).
@@ -252,6 +253,7 @@ Al aprobar, la primera sería la 1.
 - v1.4.59 Superficie corporal: fórmula de Mosteller RD, «Simplified calculation of body-surface area», N Engl J Med 1987;317:1098 (PMID 3657876), confirmada por búsqueda web (no pude abrir el artículo original); verificado con 170 cm y 70 kg = 1,82 m².
 
 ## Historial
+- 1.9.14 (27/12/2026) — Ítem 47 (parcial, pasa a [!]): presentaciones con fuente en la calculadora (`PRES`, `#dcPres`) y en las dosis; `redondearMl()` + ajuste `sRed`. Autodiagnóstico 1527 comprobaciones sin fallas; 1512 textos (cuadros con las dosis afectadas × 3 modos × 2 sexos × 7 edades × 2 redondeos) sin «undefined», «NaN» ni «{»; sin errores de consola ni desborde a 1440 y 390 px.
 - 1.9.13 (25/12/2026) — Corrida diaria: ítem 39, pautas de alarma en faringitis estreptocócica, escarlatina y conjuntivitis; pasa a [!] por falta de fuentes para siete cuadros. Autodiagnóstico 1524 comprobaciones sin fallas; 3 cuadros × 3 modos × 2 sexos × 7 edades sin «undefined», «NaN» ni «{», sin errores de consola ni desborde a 1440 y 390 px.
 - 1.9.12 (24/12/2026): ítem 38 — derivación en conjuntivitis. El ítem pasa a [!] por falta de fuentes para el resto de los cuadros; sigue el 39. Probado con Playwright.
 - v1.9.8 (19/12/2026): ítem 34 completo (convulsión febril). Garrahan permite abrir el PDF de Medicina Infantil 2011 con curl.
