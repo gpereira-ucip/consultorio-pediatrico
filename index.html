@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.9.14 (2026-12-27) — antes 1.9.13 (2026-12-25)
+  VERSION: 1.9.15 (2026-12-28) — antes 1.9.14 (2026-12-27)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.9.15 — Vacunas: «Plan de recupero de atrasadas» con intervalos mínimos y fecha de cada dosis según la guía de recupero del Ministerio de Salud (2024). Usa las dosis tildadas como recibidas; pide la fecha de dosis previas cuando la conducta depende de ella.
   1.9.14 — Ítem 47: presentaciones con fuente para elegir en la calculadora de dosis (Remediar, MSAL; Hospital Posadas); paracetamol suma jarabe 100 mg/5 ml, cefalexina 500 mg/5 ml y amoxicilina-clavulánico por foco dentario los ml de 400+57. Nuevo ajuste «Redondeo de los ml» (0,5 ml opcional).
   1.9.13 — Ítem 39: pautas de alarma específicas en faringitis estreptocócica, escarlatina (SAP, comunicado sobre Streptococcus pyogenes, 2018) y conjuntivitis (García Munitis y col., Arch Argent Pediatr 2016). Salen en la conducta (editables).
   1.9.12 — Ítem 38 (parcial): conjuntivitis muestra en pantalla cuándo sospechar que un ojo rojo es una uveítis y derivar a oftalmología (García Munitis y col., Arch Argent Pediatr 2016). No cambia el texto generado.
@@ -549,6 +550,10 @@ html[data-tema="oscuro"] .cond-chips button{background:var(--field);border-color
 html[data-tema="oscuro"] .cond-chips button.on{background:#2a4a85;color:#fff}
 html[data-tema="oscuro"] .cond-t{color:#cfe0ff}
 html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
+ .recuFila{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0;font-size:13px}
+ .recuFila b{min-width:170px}
+ .recuFila select,.recuFila input,#recuMen{width:auto;display:inline-block;max-width:100%}
+ #recuRes .okbox,#recuRes .alert,#recuMenBox{margin:6px 0}
 </style>
 </head>
 <body>
@@ -987,6 +992,18 @@ html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
     <div id="vExtra" class="crecbox hidden" role="status"></div>
     <table class="vac"><thead><tr><th><span class="sr">Aplicada</span></th><th>Vacuna</th><th>Dosis</th><th>Edad</th><th>Estado</th><th class="thRec" title="Tildá las dosis que figuran en el carnet">Ya recibida</th></tr></thead><tbody id="vTabla"></tbody></table>
   </section>
+  <details class="card hidden" id="recuCard" style="margin-top:14px">
+    <summary><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-alerta"/></svg></span>Plan de recupero de atrasadas<span class="sum" id="recuSum"></span></summary>
+    <div class="inner">
+      <div class="alert hidden" id="recuSin">No hay ninguna dosis tildada como recibida: el plan considera al paciente sin vacunar (es el criterio de la guía cuando no hay registro). Si tiene carnet, tildá las dosis en la tabla.</div>
+      <div class="hint">Las dosis registradas en el carnet siempre valen y los esquemas no se reinician.</div>
+      <label class="hidden" id="recuMenBox">Meningococo: <select id="recuMen"><option value="nimenrix">Nimenrix®</option><option value="menveo">Menveo®</option></select></label>
+      <div id="recuFilas"></div>
+      <div id="recuRes" role="status"></div>
+      <div class="btns"><button type="button" class="btn sm" id="recuCopy">Copiar plan</button></div>
+      <div class="hint" style="margin-top:6px">Fuente: MSAL, Guía rápida para el recupero de esquemas de vacunación en niñas, niños y adolescentes, 2024. No incluye antigripal, fiebre amarilla ni FHA; las dosis que todavía no vencieron siguen el calendario.</div>
+    </div>
+  </details>
   <section class="card">
     <h3 style="margin-top:0"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> Mensaje para la familia <span class="hint">para pegar en WhatsApp</span></h3>
     <textarea id="vFam" class="sm" readonly style="width:100%;min-height:150px" aria-label="Mensaje de vacunas para la familia"></textarea>
@@ -1408,7 +1425,7 @@ html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
 
 <script>
 "use strict";
-const VERSION = "1.9.14";
+const VERSION = "1.9.15";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -3002,6 +3019,167 @@ function vacFamilia(){
   if($("vFirma").checked) L.push("", $("sMed").value.trim()||"");
   return L.join("\n").replace(/\n+$/,"");
 }
+/* ---------- plan de recupero de esquemas atrasados (v1.9.15, ítem 59) ----------
+   Fuente: MSAL, DiCEI, «Guía rápida para el recupero de esquemas de vacunación en niñas, niños y adolescentes», Argentina 2024
+   (tablas 1-6 y anexos 1-4). Las dosis del carnet son siempre válidas; sin registro = no vacunado; no se reinician esquemas.
+   Las fechas de dosis previas son dato del paciente: solo en memoria (`recu`). Pendiente de revisión médica. */
+let recu={}, recuMen="nimenrix", recuSig="";
+const RECU_N={BCG:"BCG",ROT:"Rotavirus",NEU:"Neumococo conjugada",DTP:"Difteria, tétanos, coqueluche",IPV:"IPV (Salk)",MEN:"Meningococo ACYW",HA:"Hepatitis A",TV:"Triple viral",VAR:"Varicela",VPH:"VPH"};
+const RECU_V={BCG:["BCG"],ROT:["ROT"],NEU:["NEU"],DTP:["QUI","DTP","DTPA"],IPV:["IPV"],MEN:["MEN"],HA:["HA"],TV:["TV"],VAR:["VAR"],VPH:["VPH"]};
+function recuFam(e){
+  const falta=vacEstado(e).filter(x=>x.st==="prev" && !x.info && !vacRec.has(x.v+"|"+x.d));
+  return Object.keys(RECU_V).filter(f=>falta.some(x=>RECU_V[f].includes(x.v)));
+}
+function recuTildadas(f){ return [...vacRec].filter(k=>RECU_V[f].includes(k.split("|")[0])).length; }
+function recuCalc(f, e, n, f1, fu){
+  const T=e.fc, fn=e.fn, M=e.months, out={f, n, dosis:[], notas:[], falta:""};
+  const sem=(d,w)=>new Date(d.getFullYear(), d.getMonth(), d.getDate()+w*7), mes=(d,k)=>addMonths(d,k), nac=m=>addMonths(fn,m);
+  const max=(...a)=>new Date(Math.max(...a.map(Number)));
+  const edadEn=d=>d? edadEntre(fn,d).months : null;
+  const a1=edadEn(n===1? (f1||fu) : f1), au=edadEn(n===1? (fu||f1) : fu), ult=n===1? (fu||f1) : fu;
+  const sig=(fun,txtInt)=>{ if(ult) return max(T, fun(ult)); out.ver=txtInt; return T; };
+  const add=(t,d)=>{ out.dosis.push({t, d, ver:out.ver||""}); out.ver=""; return d; };
+  const pide=t=>{ out.falta=t; return out; };
+  const ord=k=>k+".ª dosis";
+  const serie=(hasta, interv, desde)=>{ let d=null; for(let k=n+1;k<=hasta;k++){ d= d===null? (n? sig(x=>interv(x,k), desde) : T) : interv(d,k); add(ord(k), d); } return d; };
+  if(f==="BCG"){ if(n) return out; if(M<84) add("única dosis",T); else out.notas.push("La guía la recupera solo antes de los 7 años."); return out; }
+  if(f==="HA"){ if(n) return out; if(fn<new Date(2004,0,1)) out.notas.push("Cohorte no incluida (nacidos desde 2004)."); else add("única dosis",max(T,nac(12))); return out; }
+  if(f==="VPH"){ if(!n) add("única dosis",T); return out; }
+  if(f==="ROT"){
+    if(n>=2) return out;
+    const lim1=new Date(fn.getFullYear(), fn.getMonth(), fn.getDate()+104), lim2=nac(6);
+    if(n===0){ if(T>lim1){ out.notas.push("Ya no se inicia: la 1.ª dosis es hasta las 14 semanas y 6 días."); return out; }
+      const d=add("1.ª dosis",T), d2=mes(d,1); if(d2<=lim2) add("2.ª dosis",d2); return out; }
+    const d=sig(x=>mes(x,1),"1 mes"); if(d<=lim2) add("2.ª dosis",d); else out.notas.push("Ya no corresponde la 2.ª dosis: el máximo son los 6 meses de edad."); return out; }
+  if(f==="TV" || f==="VAR"){
+    if(f==="VAR" && fn<new Date(2013,9,1)){ out.notas.push("Cohorte no incluida (nacidos desde el 01/10/2013)."); return out; }
+    if(n>=2) return out;
+    serie(2, x=>mes(x,1), "1 mes");
+    if(f==="VAR") out.notas.push("intervalo de 1 a 3 meses entre dosis (mínimo 1 mes).");
+    return out; }
+  if(f==="IPV"){
+    const prim=(M>=84 && n===0)? 2 : 3; if(n>=prim+1) return out;
+    let d3=null;
+    if(n<prim) d3=serie(prim, x=>mes(x,1), "1 mes");
+    const r= d3? mes(d3,6) : sig(x=>mes(x,6),"6 meses");
+    if(n<prim && T.getFullYear()<fn.getFullYear()+5) out.notas.push(`Refuerzo: a los 5 años según calendario (nunca antes del ${dmy(r)}, mínimo 6 meses después de la última).`);
+    else add("refuerzo", r);
+    if(M>=84 && n>0) out.notas.push("Se asume que el esquema empezó antes de los 7 años (3 dosis + 1 refuerzo); si empezó después son 2 + 1.");
+    return out; }
+  if(f==="NEU"){
+    if(M>=60){ out.notas.push("La guía recupera neumococo hasta los 4 años y 11 meses."); return out; }
+    const R=(d)=>add("refuerzo", d), esp=()=>sig(x=>sem(x,8),"8 semanas");
+    if(M<12){
+      let d=null; if(n<2) d=serie(2, x=>sem(x,4), "4 semanas");
+      R(max(nac(12), d? sem(d,8) : esp()));
+    } else if(M<24){
+      if(n===0){ const d=add("1.ª dosis",T); R(sem(d,8)); }
+      else if(n===1){ if(a1===null) return pide("la fecha de la dosis previa"); if(a1<12){ const d=add("2.ª dosis", sig(x=>sem(x,4),"4 semanas")); R(sem(d,8)); } else R(esp()); }
+      else if(n===2){ if(a1===null) return pide("la fecha de la 1.ª dosis"); if(a1<12) R(esp()); }
+      else if(n===3){ if(au===null) return pide("la fecha de la última dosis"); if(au<12) R(esp()); }
+    } else {
+      if(n===0) add("dosis única",T);
+      else if(n===1){ if(a1===null) return pide("la fecha de la dosis previa"); if(a1<24) R(esp()); }
+      else if(n===2){ if(a1===null) return pide("la fecha de la 1.ª dosis"); if(a1<12){ if(au===null) return pide("la fecha de la última dosis"); if(au<24) R(esp()); } }
+      else if(n===3){ if(au===null) return pide("la fecha de la última dosis"); if(au<12) R(esp()); }
+    }
+    out.notas.push("Prematuros y huéspedes especiales tienen otro esquema (3 + 1 en prematuros hasta los 6 meses).");
+    return out; }
+  if(f==="MEN"){
+    if(M>=132){ if(fn<new Date(2006,0,1)){ out.notas.push("Cohorte no incluida (nacidos desde 2006)."); return out; }
+      if(![...vacRec].includes("MEN|única dosis")) add("dosis única de los 11 años (Nimenrix®)",T); return out; }
+    if(fn<new Date(2016,9,1)){ out.notas.push("Cohorte no incluida en lactancia (nacidos desde el 01/10/2016): corresponde la dosis de los 11 años."); return out; }
+    const nim=recuMen==="nimenrix", corte=nim?6:7, tope=nim?12:24, e8=()=>sig(x=>sem(x,8),"8 semanas");
+    const R=d=>add("refuerzo", d);
+    if(M<corte){ let d=null; if(n<2) d=serie(2, x=>sem(x,8), "8 semanas"); R(max(nac(15), d? sem(d,8) : e8())); }
+    else if(M<tope){
+      if(n===0){ const d=add("1.ª dosis",T); R(max(nac(15), sem(d,8))); }
+      else if(n===1){ if(a1===null) return pide("la fecha de la dosis previa");
+        if(a1<corte){ const d=add("2.ª dosis",e8()); R(max(nac(15), sem(d,8))); } else R(max(nac(15), e8())); }
+      else if(n===2){ if(a1===null) return pide("la fecha de la 1.ª dosis"); if(a1<corte) R(max(nac(15), e8()));
+        else { if(au===null) return pide("la fecha de la última dosis"); if(au<12) R(max(nac(15), e8())); } }
+      else if(n===3){ if(au===null) return pide("la fecha de la última dosis"); if(au<12) R(max(nac(15), e8())); }
+    } else {
+      if(n===0) add("dosis única",T);
+      else if(n===1){ if(a1===null) return pide("la fecha de la dosis previa"); if(a1<tope) R(e8()); }
+      else if(n===2){ if(a1===null) return pide("la fecha de la 1.ª dosis"); if(au===null) return pide("la fecha de la última dosis");
+        if((a1<12 && au<12) || (a1<corte && au<tope)) R(e8()); }
+      else if(n===3){ if(au===null) return pide("la fecha de la última dosis"); if(au<12) R(e8()); }
+    }
+    out.notas.push("Sector público con Menveo® y Nimenrix® (tablas 21 y 22): desde el año de edad, dosis única de Nimenrix®; menores de 1 año sin esquema iniciado, Nimenrix®.");
+    return out; }
+  /* DTP: quíntuple, triple bacteriana celular y acelular */
+  if(M>=216){ out.notas.push("La guía llega hasta los 17 años."); return out; }
+  const s4=x=>sem(x,4), m6=x=>mes(x,6);
+  if(M<84){
+    const nom=M<60? "quíntuple" : "DTP";
+    let d3=null; if(n<3) d3=serie(3, s4, "4 semanas");
+    if(M<48){
+      if(n<=3) add("1.er refuerzo", d3? (M<12? max(nac(15), m6(d3)) : m6(d3)) : (M<12? max(nac(15), sig(m6,"6 meses")) : sig(m6,"6 meses")));
+    } else {
+      if(n<=3) add("1.er refuerzo", d3? m6(d3) : sig(m6,"6 meses"));
+      else if(n===4){ if(au===null) return pide("la fecha de la última dosis"); if(au<48) add("2.º refuerzo", sig(m6,"6 meses")); }
+    }
+    if(out.dosis.length) out.notas.push("Usar "+nom+" (componente pertussis celular, hasta los 6 años)."+(M>=60? " Si falta hepatitis B, ver abajo.":""));
+  } else {
+    const prim= n<3;
+    if(n===0){ const d=add("1.ª dosis",T), d2=add("2.ª dosis",sem(d,4)); add("3.ª dosis",mes(d2,6)); }
+    else if(n===1){ if(a1===null) return pide("la fecha de la dosis previa"); const d=add("2.ª dosis",sig(s4,"4 semanas")); add("3.ª dosis", a1<12? sem(d,4) : mes(d,6)); }
+    else if(n===2){ if(a1===null) return pide("la fecha de la 1.ª dosis"); const d=add("3.ª dosis",sig(s4,"4 semanas")); if(a1<12) add("4.ª dosis",mes(d,6)); }
+    else if(!vacRec.has("DTPA|refuerzo")) add("1 dosis de dTpa",sig(m6,"6 meses"));
+    if(out.dosis.length) out.notas.push(prim? "Usar dTpa o dT (desde los 7 años); al menos una dosis del esquema debe ser dTpa." : "Con 3 o más dosis previas: una dTpa (tablas 1 y 2 de la guía).");
+  }
+  if(M>=60 && recuTildadas("DTP")+(vacRec.has("HB|dosis neonatal")?1:0)<3) out.notas.push("Si no acredita 3 dosis con componente hepatitis B: completar o iniciar hepatitis B monovalente (0, 1 y 6 meses).");
+  return out;
+}
+function recuDatos(e){
+  return recuFam(e).map(f=>{ const s=recu[f]||{}, n=s.n!==undefined && s.n!==""? +s.n : Math.min(recuTildadas(f),5);
+    let mal=false; const lee=v=>{ const d=parseD(v); if(!d) return null; if(d<e.fn || d>e.fc){ mal=true; return null; } return d; };
+    const f1=n>=2? lee(s.f1) : null, fu=n>=1? lee(s.fu) : null;
+    const r=recuCalc(f, e, n, f1, fu); r.mal=mal; return r; });
+}
+function recuVisitas(res, e){
+  const g={}; res.forEach(r=>r.dosis.forEach(x=>{ const k=iso(x.d); (g[k]=g[k]||[]).push(`${RECU_N[r.f]} ${x.t}`+(x.ver? ` (verificar intervalo mínimo desde la anterior: ${x.ver})`:"")); }));
+  return Object.keys(g).sort().map(k=>({cuando: k===iso(e.fc)? "Hoy ("+dmy(e.fc)+")" : "Desde el "+dmy(parseD(k)), lista:g[k]}));
+}
+function recuTexto(){
+  const e=edad(); if(!e) return "";
+  const res=recuDatos(e), vis=recuVisitas(res,e), falt=res.filter(r=>r.falta);
+  if(!vis.length && !falt.length) return "";
+  const L=["Plan de recupero de vacunas ("+edadTxt(e)+"):"];
+  vis.forEach(v=>L.push("- "+v.cuando+": "+v.lista.join(", ")+"."));
+  falt.forEach(r=>L.push("- "+RECU_N[r.f]+": a definir según "+r.falta+"."));
+  const otras=vacHoy(e).filter(x=>!vacRec.has(x.v+"|"+x.d) && !x.info && !res.some(r=>RECU_V[r.f].includes(x.v)));
+  if(otras.length) L.push("- Además, corresponde hoy por calendario: "+otras.map(x=>x.corto+" "+x.d).join(", ")+".");
+  return L.join("\n");
+}
+function renderRecu(){
+  const card=$("recuCard"); if(!card) return;
+  const e=edad(), res=e? recuDatos(e) : [], hay=res.length>0;
+  card.classList.toggle("hidden", !hay);
+  if(!hay){ recuSig=""; $("recuFilas").innerHTML=""; $("recuRes").innerHTML=""; return; }
+  $("recuSum").textContent=res.length+(res.length===1? " vacuna atrasada":" vacunas atrasadas")+(vacRec.size? "" : " (sin carnet tildado)");
+  $("recuSin").classList.toggle("hidden", !!vacRec.size);
+  $("recuMenBox").classList.toggle("hidden", !res.some(r=>r.f==="MEN") || e.months>=132);
+  const sig=res.map(r=>r.f+r.n).join("|");
+  if(sig!==recuSig){ recuSig=sig;
+    $("recuFilas").innerHTML=res.map(r=>{ const s=recu[r.f]||{};
+      const fecha=(k,t)=>`<label>${t} <input type="date" data-rf="${r.f}" data-rk="${k}" value="${s[k]||""}" aria-label="${RECU_N[r.f]}: ${t}"></label>`;
+      return `<div class="recuFila"><b>${RECU_N[r.f]}</b><label>dosis recibidas <select data-rf="${r.f}" data-rk="n" aria-label="${RECU_N[r.f]}: dosis recibidas">${[0,1,2,3,4,5].map(i=>`<option ${i===r.n?"selected":""}>${i}</option>`).join("")}</select></label>${r.n>=2? fecha("f1","fecha de la 1.ª") : ""}${r.n>=1? fecha("fu", r.n===1? "fecha de esa dosis":"fecha de la última") : ""}</div>`; }).join("");
+  }
+  const vis=recuVisitas(res,e);
+  let h=vis.map(v=>`<div class="okbox"><b>${v.cuando}:</b> ${v.lista.join(", ")}.</div>`).join("");
+  res.filter(r=>r.falta).forEach(r=>h+=`<div class="alert"><b>${RECU_N[r.f]}:</b> cargá ${r.falta} para definir la conducta.</div>`);
+  res.filter(r=>r.mal).forEach(r=>h+=`<div class="alert">${RECU_N[r.f]}: hay una fecha anterior al nacimiento o posterior al turno; no se usó.</div>`);
+  const notas=[]; res.forEach(r=>{ if(!r.dosis.length && !r.falta && !r.notas.length) notas.push(RECU_N[r.f]+": sin más dosis para recuperar según la guía."); r.notas.forEach(t=>notas.push(RECU_N[r.f]+": "+t)); });
+  if(res.some(r=>r.f==="TV"||r.f==="VAR")) notas.push("Vacunas vivas parenterales (triple viral, varicela): el mismo día o separadas al menos 4 semanas. Revisar gammaglobulina o hemoderivados recientes.");
+  notas.push("Las vacunas inactivadas pueden aplicarse juntas o con cualquier intervalo. Valen las dosis aplicadas hasta 4 días antes del intervalo o la edad mínima.");
+  h+=`<ul class="hint">${notas.map(t=>"<li>"+t+"</li>").join("")}</ul>`;
+  $("recuRes").innerHTML=h;
+}
+document.addEventListener("change", ev=>{ const t=ev.target; if(t.id==="recuMen"){ recuMen=t.value; update(); return; }
+  if(!t.dataset || !t.dataset.rf) return; (recu[t.dataset.rf]=recu[t.dataset.rf]||{})[t.dataset.rk]=t.value; update(); });
+document.addEventListener("click", ev=>{ if(!ev.target.closest || !ev.target.closest("#recuCopy")) return; const t=recuTexto(); t? copy(t,"Plan de recupero copiado") : toast("No hay dosis para recuperar"); });
 function gruposVac(sel){
   const g={}; sel.forEach(x=>{ (g[x.hito]=g[x.hito]||[]).push(`${x.corto} ${x.d}`+(x.nota?` (${x.nota})`:"")); });
   return joinY(Object.entries(g).map(([h,l])=> /^\d|recién/.test(h)? `vacunas de ${h} (${l.join(", ")})` : `${h}: ${l.join(", ")}`));
@@ -3612,14 +3790,14 @@ $("t-docs").addEventListener("focusin", ev=>{ const d=ev.target.closest("details
 /* ---------- render vacunas ---------- */
 function renderVac(){
   const e=edad();
-  if(!e){ $("vMsg").innerHTML='<div class="alert">Cargá la fecha de nacimiento.</div>'; $("vTabla").innerHTML=""; $("cVacResumen").textContent=""; return; }
+  if(!e){ renderRecu(); $("vMsg").innerHTML='<div class="alert">Cargá la fecha de nacimiento.</div>'; $("vTabla").innerHTML=""; $("cVacResumen").textContent=""; return; }
   const all=vacEstado(e); vacSeleccionadas(e);
   const hoy = all.filter(x=>x.st==="hoy" && !vacRec.has(x.v+"|"+x.d));
   const grupos=[...new Set(hoy.map(x=>x.hito))];
   const fut = all.filter(x=>x.st==="fut"); const nx = fut[0], px=vacProx(e), atr=vacAtrasadas(e);
   let msg = hoy.length ? `<div class="okbox"><b>En la cita del ${dmy(e.fc)} (${edadTxt(e)})</b> corresponde: <b>${gruposVac(hoy)}</b>.</div>`
                        : `<div class="hint">En la cita del ${dmy(e.fc)} no corresponden vacunas de calendario.</div>`;
-  if(atr.length) msg += `<div class="alert"><b>Dosis atrasadas según el carnet tildado:</b> ${atr.map(x=>x.corto+" "+x.d).join(", ")}. <button type="button" class="btn sec sm" id="vAtrSel">Tildarlas para aplicar hoy / recetar</button><div class="hint">Verificar los intervalos mínimos entre dosis (Lineamientos del MSAL) antes de indicar.</div></div>`;
+  if(atr.length) msg += `<div class="alert"><b>Dosis atrasadas según el carnet tildado:</b> ${atr.map(x=>x.corto+" "+x.d).join(", ")}. <button type="button" class="btn sec sm" id="vAtrSel">Tildarlas para aplicar hoy / recetar</button><div class="hint">Los intervalos mínimos y las fechas de cada dosis están en «Plan de recupero de atrasadas», más abajo.</div></div>`;
   if(px) msg += `<div class="hint">Próxima vacunación: <b>${px.hito}</b> (${px.lista.join(", ")}) — ${px.coh? "durante el año "+px.coh : "a partir del <b>"+dmy(px.f)+"</b>"+(px.dias>0? " (faltan "+px.dias+" días)" : "")}.</div>`;
   const venc = all.filter(x=>x.st==="venc"); if(venc.length && ($("vPrevias").checked || $("cVacEstado").value==="incompleto")) msg += `<div class="alert">${venc.map(x=>"Si no recibió "+x.corto+" "+x.d+": "+x.limTxt).join("<br>")}</div>`;
   $("vMsg").innerHTML = msg;
@@ -3630,6 +3808,7 @@ function renderVac(){
     return `<tr><td>${can?`<input type="checkbox" data-vk="${k}" aria-label="Aplicar hoy / recetar" ${vacSel.has(k)?"checked":""}>`:""}</td><td>${x.corto}</td><td>${x.d}${x.nota?'<div class="hint">'+x.nota+'</div>':""}</td><td>${x.cuando}</td><td><span class="st ${rec?"rec":atra?"venc":x.st}">${rec?"recibida ✓":atra?"atrasada":lab[x.st]}</span></td><td style="text-align:center">${x.st!=="fut"?`<input type="checkbox" data-vr="${k}" aria-label="Ya recibida" ${rec?"checked":""}>`:""}</td></tr>`;
   }).join("");
   $("vFam").value = vacFamilia();
+  renderRecu();
   $("vRecInfo").textContent = vacRec.size? vacRec.size+" dosis tildadas como recibidas (no se guardan)." : "";
   $("cVacResumen").innerHTML = hoy.length? `Corresponde hoy: <b>${gruposVac(hoy)}</b> (receta en pestaña Vacunas).` : (nx? `Sin vacunas hoy. Próximas: ${nx.hito}.`:"");
 }
@@ -3637,6 +3816,7 @@ function renderVac(){
 /* ---------- ciclo principal ---------- */
 /* ---------- fuentes y actualización (v1.5.6, ítem 95): [referencia, año/edición, uso en la app, versión y fecha de carga] ---------- */
 const FUENTES = [
+  ["MSAL, Guía rápida para el recupero de esquemas de vacunación","2024","Vacunas: plan de recupero de atrasadas","v1.9.15 (28/12/2026)"],
   ["Calendario Nacional de Vacunación (MSAL)","2026","Vacunas: qué corresponde, próximas dosis y receta","v1.0.0 (06/11/2026)"],
   ["Recomendaciones para el control en salud hasta los 6 años (MSAL)","2018","Frecuencia de controles y pesquisas por edad","v1.0.0 (06/11/2026)"],
   ["Manual Breve para la Supervisión de la Salud (SAP)","año de la edición no registrado","Controles por edad: hitos, señales de alerta, examen físico y estudios","v1.0.0 (06/11/2026)"],
@@ -3692,6 +3872,7 @@ const FUENTES = [
    t: tipo (msal | sap | int | otra) · c: cita (estilo Vancouver; entre corchetes, el tema cuando no se transcribió el título exacto) · u: enlace verificado · uso: dónde la usa la app · v: versión en que se cargó · o: observación de la auditoría (vacío si no hay). */
 const BIBLIO_AUDIT = "11/12/2026";
 const BIBLIO = [
+ {t:"msal", c:"Ministerio de Salud de la Nación, Dirección de Control de Enfermedades Inmunoprevenibles. Guía rápida para el recupero de esquemas de vacunación en niñas, niños y adolescentes. Argentina; 2024.", u:"https://www.argentina.gob.ar/sites/default/files/2018/02/guia-rapida-para-el-recupero-de-esquemas-de-vacunacion-en-ninasninos-y-adolescentes-2024.pdf", uso:"Plan de recupero de vacunas atrasadas", v:"1.9.15", o:"Describe el calendario 2024; revisar ante cambios del calendario."},
  {t:"msal", c:"Ministerio de Salud de la Nación, Programa Remediar. Novedades de las entregas 191, 195, 201 y 206 y entrega 193: medicamentos incluidos en los botiquines.", u:"https://www.argentina.gob.ar/sites/default/files/2020/04/novedades_de_la_entrega_206-_2022.pdf", uso:"Presentaciones líquidas (calculadora de dosis y dosis calculadas)", v:"1.9.14", o:"Son listas de entregas de 2020-2022, no el vademécum vigente."},
  {t:"otra", c:"Etchegoyen S, Carrera G, Figueroa T, Hoffmann A, Vela E. Guía Farmacoterapéutica 2017. Buenos Aires: Hospital Nacional Prof. Dr. Alejandro Posadas; 2017.", u:"https://www.argentina.gob.ar/sites/default/files/2022/06/guia-farmacoterapeutica-2017.pdf", uso:"Jarabe 2 % y gotas 10 % de paracetamol", v:"1.9.14", o:"Guía hospitalaria de 2017."},
  {t:"msal", c:"Ministerio de Salud de la Nación. Calendario Nacional de Vacunación 2026. Buenos Aires: MSAL; 2025 (actualizado por la Resolución 339/2026).", u:"https://www.argentina.gob.ar/sites/default/files/2025-12-23_calendario_nacional_vacunacion.pdf", uso:"Vacunas: qué corresponde, próximas dosis, receta", v:"1.0.0", o:"La segunda dosis de triple viral a los 15-18 meses (nacidos desde julio de 2024) ya está aplicada en la app."},
@@ -3962,7 +4143,7 @@ document.addEventListener("change", ev=>{
   else if(d.ce!==undefined) cEstState[+d.ce][1]=ev.target.checked;
   else if(d.ie!==undefined) iEstState[+d.ie][1]=ev.target.checked;
   else if(d.ic!==undefined) iCondState[+d.ic][1]=ev.target.checked;
-  else if(d.vr){ if(ev.target.checked){ vacRec.add(d.vr); vacSel.delete(d.vr); } else vacRec.delete(d.vr); }
+  else if(d.vr){ const rf=Object.keys(RECU_V).find(f=>RECU_V[f].includes(d.vr.split("|")[0])); if(rf && recu[rf]) delete recu[rf].n; if(ev.target.checked){ vacRec.add(d.vr); vacSel.delete(d.vr); } else vacRec.delete(d.vr); }
   else if(d.vk){ ev.target.checked? vacSel.add(d.vk) : vacSel.delete(d.vk); }
   update();
 });
@@ -3973,7 +4154,7 @@ $("vRecPrev").onclick=()=>{ const e=edad(); if(!e){ toast("Cargá la fecha de na
 $("iFamCopy").onclick=()=>copy(famInter(false), "Mensaje copiado: pegalo en WhatsApp");
 $("iFamCopyPA").onclick=()=>copy(famInter(true), "Pautas de alarma copiadas: pegalas en WhatsApp");
 $("vFamCopy").onclick=()=>{ const t=vacFamilia(); t? copy(t, "Mensaje copiado: pegalo en WhatsApp") : toast("Cargá la fecha de nacimiento"); };
-$("vRecClear").onclick=()=>{ vacRec=new Set(); update(); };
+$("vRecClear").onclick=()=>{ vacRec=new Set(); recu={}; recuSig=""; update(); };
 document.addEventListener("click", ev=>{ if(ev.target.id!=="vAtrSel") return; vacAtrasadas(edad()).forEach(x=>vacSel.add(x.v+"|"+x.d)); update(); toast("Dosis atrasadas tildadas para la receta"); });
 document.querySelectorAll("[data-a4]").forEach(b=>b.onclick=()=>a4Accion(b.dataset.a4));
 $("gCopiarTodo").onclick = ()=>{ const ks=chartsVisibles(); copiarImagen(ks.map(svgChart), ks.length>1?2:1, "curvas_crecimiento.png"); };
@@ -4214,7 +4395,7 @@ function undoGuardar(){
   UNDO={ t:Date.now(), vals, supl, sexo:S.sexo, iModo:S.iModo, cB:cB&&cB.id, iSel:$("iSel").value,
     cHitosState:cl(cHitosState), cRecState:cl(cRecState), cEstState:cl(cEstState),
     iSintState:cl(iSintState), iEstState:cl(iEstState), iCondState:cl(iCondState), talS:cl(talS), escS:cl(escS), efDirty:cl(efDirty),
-    vacSel:[...vacSel], vacKey, uso:[...usoContados], cDxDirty, pesqS:cl(pesqS), sdS:cl(sdS), fieS:cl(fieS), evoS:cl(evoS), vacRec:[...vacRec], rpItems:cl(rpItems), peSel:[...peSel] };
+    vacSel:[...vacSel], vacKey, uso:[...usoContados], cDxDirty, pesqS:cl(pesqS), sdS:cl(sdS), fieS:cl(fieS), evoS:cl(evoS), vacRec:[...vacRec], recu:cl(recu), rpItems:cl(rpItems), peSel:[...peSel] };
 }
 function undoAplicarVals(vals){ Object.keys(vals).forEach(id=>{ const el=$(id); if(!el) return; if("c" in vals[id]) el.checked=vals[id].c; else el.value=vals[id].v; }); }
 function undoRestaurar(){
@@ -4227,7 +4408,7 @@ function undoRestaurar(){
   iSintState=u.iSintState; iEstState=u.iEstState; iCondState=u.iCondState; talS=u.talS; escS=u.escS||{};
   Object.assign(efDirty, u.efDirty);
   S.iModo=u.iModo; document.querySelectorAll("#iModo button").forEach(x=>x.classList.toggle("on", x.dataset.m===S.iModo)); $("iCtrlBox").classList.toggle("hidden", S.iModo==="ini");
-  vacSel=new Set(u.vacSel); vacKey=u.vacKey; cDxDirty=u.cDxDirty; pesqS=u.pesqS||{}; sdS=u.sdS||{}; fieS=u.fieS||{}; evoS=u.evoS||{ev:0}; vacRec=new Set(u.vacRec||[]); rpItems=u.rpItems&&u.rpItems.length? u.rpItems : [{}]; renderRp(); peSel=new Set(u.peSel||[]); renderPe(); usoContados.clear(); u.uso.forEach(x=>usoContados.add(x));
+  vacSel=new Set(u.vacSel); vacKey=u.vacKey; cDxDirty=u.cDxDirty; pesqS=u.pesqS||{}; sdS=u.sdS||{}; fieS=u.fieS||{}; evoS=u.evoS||{ev:0}; vacRec=new Set(u.vacRec||[]); recu=u.recu||{}; recuSig=""; rpItems=u.rpItems&&u.rpItems.length? u.rpItems : [{}]; renderRp(); peSel=new Set(u.peSel||[]); renderPe(); usoContados.clear(); u.uso.forEach(x=>usoContados.add(x));
   renderControl();
   document.querySelectorAll("#cSupl input").forEach(i=>{ if(i.dataset.s in u.supl) i.checked=u.supl[i.dataset.s]; });
   renderInter(); if(typeof plBotones==="function") plBotones();
@@ -4249,7 +4430,7 @@ document.addEventListener("keydown", e=>{
 $("nuevo").onclick = ()=>{
   undoGuardar();
   ["fn","eg","pn","cEpds","cBuco","cPrev","cTanner","nombre","dni","peso","talla","pc","temp","fcard","fr","sat","ta","pesoAnt","fechaAnt","tMadre","tPadre","cAlimDet","cSueno","cExtra1","cExtra2","cPant","cEstOtro","cRecOtro","cObs","iEAextra","iMed","iTto","iUltFiebre","iEstOtro","iCondOtro","iAP","aTanner","aECG","aAct",
-   "cPos","iPos","aPos","cPend","iPend","aPend","cDx","pnMadreEdad","pnGPCA","pnEG","pnPeso","pnTalla","pnPC","pnApgar","pnAlta","pnGF","pnEco","pnCordon","pnSanat","pnConv","pnOtros","eEsc","eDet","eObs","iFMax","iFDias"].forEach(id=>$(id).value=""); fieS={}; evoS={ev:0}; vacRec=new Set(); rpItems=[{}]; peSel=new Set(); renderPe(); $("rpDx").value=""; renderRp(); ["crDx","crCuid","crObs","crDesde","crHasta","ceDet","ceObs","ceActOtro","cnPiel","cnUnas","cnPies","cnPelo","cnDet","cnObs","icMot","icRes","icEst","icDx","icSol","icEspOtra","peOtros","peDx","peObs"].forEach(id=>$(id).value=""); $("ceRes").value="apto"; $("cnRes").value="apto"; $("crDias").value="2"; $("crTipo").value="reposo"; $("eIncl").checked=false;
+   "cPos","iPos","aPos","cPend","iPend","aPend","cDx","pnMadreEdad","pnGPCA","pnEG","pnPeso","pnTalla","pnPC","pnApgar","pnAlta","pnGF","pnEco","pnCordon","pnSanat","pnConv","pnOtros","eEsc","eDet","eObs","iFMax","iFDias"].forEach(id=>$(id).value=""); fieS={}; evoS={ev:0}; vacRec=new Set(); recu={}; recuSig=""; rpItems=[{}]; peSel=new Set(); renderPe(); $("rpDx").value=""; renderRp(); ["crDx","crCuid","crObs","crDesde","crHasta","ceDet","ceObs","ceActOtro","cnPiel","cnUnas","cnPies","cnPelo","cnDet","cnObs","icMot","icRes","icEst","icDx","icSol","icEspOtra","peOtros","peDx","peObs"].forEach(id=>$(id).value=""); $("ceRes").value="apto"; $("cnRes").value="apto"; $("crDias").value="2"; $("crTipo").value="reposo"; $("eIncl").checked=false;
   $("cInter").value="niega"; $("primeraVez").checked=false; S.sexo=""; document.querySelectorAll("#sexoBox button").forEach(b=>b.classList.remove("on"));
   $("fc").value = isoHoy(); vacKey=""; usoContados.clear(); HL.key=""; cDxDirty=false; pesqS={}; sdS={}; if($("cSD")) $("cSD").checked=false; if(window.condReset) condReset(); HEE.forEach(d=>{ if($(d.id)) $(d.id).value=""; }); loadControl("rn"); $("ctrlBracket").value="rn"; loadInter(iCur.id); refreshEFs(); update();
   undoMostrar();
@@ -4563,6 +4744,9 @@ async function autodiag(){
       x.c.forEach(c=>{ if(typeof c[0]==="string" && /^[a-z][A-Za-z0-9]*$/.test(c[0])) ok(!!DOSIS[c[0]], `dosis inexistente «${c[0]}» en ${x.id}`); }); });
     Object.keys(ALERTA).forEach(k=>ok(ids.includes(k), "banderas rojas de un cuadro inexistente: "+k));
     VAC.forEach(x=>ok(VN[x.v] && VS[x.v], "vacuna sin nombre: "+x.v));
+    /* plan de recupero: casos de las tablas de la guía MSAL 2024 */
+    { const fc=new Date(2026,11,28), ed=m=>edadEntre(addMonths(fc,-m),fc), ds=(f,m,n,a,b)=>recuCalc(f,ed(m),n,a? addMonths(ed(m).fn,a):null, b? addMonths(ed(m).fn,b):null).dosis.map(x=>Math.round((x.d-fc)/864e5));
+      [["DTP",96,0,0,0,[0,28,-1]],["DTP",8,0,0,0,[0,28,56,-1]],["NEU",30,0,0,0,[0]],["NEU",72,0,0,0,[]],["NEU",18,0,0,0,[0,56]],["MEN",18,0,0,0,[0]],["TV",36,0,0,0,[0,-1]],["ROT",5,0,0,0,[]],["IPV",96,0,0,0,[0,-1,-1]],["DTP",108,4,0,0,[0]]].forEach(([f,m,n,a,b,esp])=>{ nCalc++; const r=ds(f,m,n,a,b); ok(r.length===esp.length && esp.every((v,i)=>v<0||r[i]===v), `recupero ${f} ${m} m con ${n} dosis: ${r.join("/")}`); }); }
     const pesoReal=$("peso").value; [null,3.2,10,20,45,70].forEach(w=>{ $("peso").value=w===null? "" : String(w); Object.keys(DOSIS).forEach(k=>{ nCalc++; let t=""; try{ t=DOSIS[k](); }catch(e){ t="undefined ("+e.message+")"; } ok(typeof t==="string" && t && !malo.test(t), `dosis ${k} ${w===null?"sin peso":"con "+w+" kg"}: «${String(t).slice(0,50)}»`); }); }); $("peso").value=pesoReal;
     /* 2. textos */
     const EDADES=[[10,3.4,50],[183,7.5,67],[457,10.5,78],[1461,16,102],[1830,18.5,109],[4020,38,145],[5115,52,162]];
@@ -4571,7 +4755,7 @@ async function autodiag(){
       await pausa();
       for(const [d,w,t] of EDADES){ $("fn").value=fnDe(d); $("peso").value=String(w); $("talla").value=String(t); $("ta").value=d>400? "100/60" : ""; onAge();
         for(const tb of ["control","perc","vac","apto"]){ irTab(tb); update(); txt(`${tb} ${d} d ${sx}`, $("out").value); }
-        txt(`certificado escolar ${d} d ${sx}`, certEscolar()); txt(`mensaje de vacunas ${d} d ${sx}`, vacFamilia()); txt(`certificados ${d} d ${sx}`, [genCr(),genCe(),genCn()].join("\n")); ok(typeof svgA4()==="string" && svgA4().length>2000 && !/NaN|undefined/.test(svgA4()), `hoja A4 ${d} d ${sx}`); }
+        txt(`plan de recupero ${d} d ${sx}`, recuTexto()||"sin atrasadas"); txt(`certificado escolar ${d} d ${sx}`, certEscolar()); txt(`mensaje de vacunas ${d} d ${sx}`, vacFamilia()); txt(`certificados ${d} d ${sx}`, [genCr(),genCe(),genCn()].join("\n")); ok(typeof svgA4()==="string" && svgA4().length>2000 && !/NaN|undefined/.test(svgA4()), `hoja A4 ${d} d ${sx}`); }
       prog.textContent="controles "+(sx==="v"?"varón":"mujer")+" ✓ …"; await pausa();
       const sel=[...$("iSel").options].map(o=>o.value).filter((v,i,a)=>a.indexOf(v)===i); irTab("inter"); let k=0;
       for(const [d,w] of [[183,7.5],[4020,38]]){ $("fn").value=fnDe(d); $("peso").value=String(w); onAge();

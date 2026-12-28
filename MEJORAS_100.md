@@ -64,14 +64,14 @@ Todo contenido clínico nuevo va con fuente oficial (SAP, MSAL, Garrahan, OMS) y
 51. [x] (v1.4.44, 11/11) Percentilo de presión arterial (tablas AAP 2017) por edad, sexo y talla. Ubica PAS y PAD respecto de P50/P90/P95 (1-17 años); no clasifica estadios de hipertensión (falta verificar los criterios en la guía original).
 52. [!] Tablas SAP (Lejarraga) 5-19 años como alternativa a OMS 2007 (solo con valores oficiales).
 53. [!] Curvas de prematuros (Intergrowth-21st o Fenton), si se consiguen los datos oficiales con licencia de uso. Bloqueado 11/11: necesita decisión de Gonzalo — (a) cuál usar (Fenton 2013 o INTERGROWTH-21st posnatal de prematuros); (b) los datos existen en paquetes de terceros (p. ej. «gigs» para INTERGROWTH-21st), pero no pude confirmar la licencia de uso de las tablas originales (sin acceso web a los sitios oficiales el 11/11).
-54. [~] Curvas para síndrome de Down (SAP), si se consiguen los datos oficiales. No empezado: sin acceso web a sap.org.ar el 11/11 (ver ítem 46). Reintentar; si la SAP no publica tablas numéricas (LMS o percentilos), pasar a [!].
+54. [!] Curvas para síndrome de Down (SAP), si se consiguen los datos oficiales. Bloqueado 28/12: no encontré tablas numéricas (LMS o percentilos) de la SAP; Kaminker y Armando (2008) remiten a las gráficas de las Guías de crecimiento de la SAP y cesni-biblioteca.org (copia del libro verde) no está permitido en la red. Necesita que Gonzalo pase las tablas o decida usar otra referencia (p. ej., las de CDC para síndrome de Down, población de EE. UU.; sin verificar).
 55. [x] (v1.4.45, 11/11) Lector de mediciones previas más tolerante (pegar «12/3 7,2kg 66cm» o el texto de la HC).
 56. [x] (v1.4.46, 11/11) Imagen única con las curvas en formato A4 para pegar o imprimir.
 57. [x] (v1.4.47, 11/11) Blanco genético dibujado en la curva de talla.
 58. [x] (v1.4.48, 11/11) Frase automática de crecimiento («crece en el canal del Pc 50, sin cruces de líneas»).
 
 ## E. Vacunas
-59. [~] Esquemas atrasados: plan de recupero con intervalos mínimos (Lineamientos MSAL). No empezado: sin acceso web a las fuentes oficiales el 11/11 (red del entorno limitada; ver «Problemas conocidos» en PROYECTO.md). Reintentar. La v1.4.49 ya lista las dosis atrasadas según el carnet tildado, sin intervalos.
+59. [x] (v1.9.15, 28/12) Esquemas atrasados: plan de recupero con intervalos mínimos (MSAL, Guía rápida para el recupero de esquemas, 2024). Tarjeta «Plan de recupero de atrasadas» en Vacunas, con fecha de cada dosis y texto para copiar. ⚕
 60. [~] Vacunas para grupos de riesgo como recordatorio (antigripal, neumococo, meningococo B, etc.). No empezado: sin acceso web a las fuentes oficiales el 11/11 (red del entorno limitada; ver «Problemas conocidos» en PROYECTO.md). Reintentar.
 61. [x] (v1.7.1, 08/12) Dengue: casilla «Reside en un departamento priorizado para dengue» en Vacunas; según la edad: 15-39 años corresponde (estrategia focalizada MSAL, Qdenga 2 dosis separadas por 3 meses); 4-14 años indicación individual (ANMAT desde 4 años); < 4 años no corresponde. Fuente: argentina.gob.ar/node/490259 (21/01/2026).
 62. [x] (v1.4.49, 11/11) Tildar dosis recibidas en la tabla y calcular la próxima fecha exacta.
