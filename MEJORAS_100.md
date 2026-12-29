@@ -72,7 +72,7 @@ Todo contenido clínico nuevo va con fuente oficial (SAP, MSAL, Garrahan, OMS) y
 
 ## E. Vacunas
 59. [x] (v1.9.15, 28/12) Esquemas atrasados: plan de recupero con intervalos mínimos (MSAL, Guía rápida para el recupero de esquemas, 2024). Tarjeta «Plan de recupero de atrasadas» en Vacunas, con fecha de cada dosis y texto para copiar. ⚕
-60. [~] Vacunas para grupos de riesgo como recordatorio (antigripal, neumococo, meningococo B, etc.). No empezado: sin acceso web a las fuentes oficiales el 11/11 (red del entorno limitada; ver «Problemas conocidos» en PROYECTO.md). Reintentar.
+60. [x] (v1.9.16, 29/12) Vacunas para grupos de riesgo como recordatorio: tarjeta «Grupos de riesgo» en Vacunas (antigripal, neumococo VCN20, meningococo ACYW y B, VPH), según las condiciones tildadas y la edad. Solo en pantalla. ⚕
 61. [x] (v1.7.1, 08/12) Dengue: casilla «Reside en un departamento priorizado para dengue» en Vacunas; según la edad: 15-39 años corresponde (estrategia focalizada MSAL, Qdenga 2 dosis separadas por 3 meses); 4-14 años indicación individual (ANMAT desde 4 años); < 4 años no corresponde. Fuente: argentina.gob.ar/node/490259 (21/01/2026).
 62. [x] (v1.4.49, 11/11) Tildar dosis recibidas en la tabla y calcular la próxima fecha exacta.
 63. [x] (v1.7.1, 08/12) Aviso antigripal según el mes de la fecha del turno (marzo-julio: período de campaña; resto: confirmar disponibilidad). Campaña 2026 iniciada el 11/03/2026. Revisar la fecha cada año.
