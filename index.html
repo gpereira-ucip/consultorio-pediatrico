@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.9.16 (2026-12-29) — antes 1.9.15 (2026-12-28)
+  VERSION: 1.9.17 (2026-12-30) — antes 1.9.16 (2026-12-29)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.9.17 — El mensaje para la familia (Intercurrencia) sale en lenguaje llano: indicaciones, pautas de alarma, reposo y control sin abreviaturas ni tecnicismos. La historia clínica no cambia.
   1.9.16 — Vacunas: tarjeta «Grupos de riesgo»: tildás las condiciones del paciente y muestra qué corresponde de antigripal, neumococo, meningococo ACYW y B y VPH según la edad (Ministerio de Salud y SAP). Solo en pantalla.
   1.9.15 — Vacunas: «Plan de recupero de atrasadas» con intervalos mínimos y fecha de cada dosis según la guía de recupero del Ministerio de Salud (2024). Usa las dosis tildadas como recibidas; pide la fecha de dosis previas cuando la conducta depende de ella.
   1.9.14 — Ítem 47: presentaciones con fuente para elegir en la calculadora de dosis (Remediar, MSAL; Hospital Posadas); paracetamol suma jarabe 100 mg/5 ml, cefalexina 500 mg/5 ml y amoxicilina-clavulánico por foco dentario los ml de 400+57. Nuevo ajuste «Redondeo de los ml» (0,5 ml opcional).
@@ -955,7 +956,8 @@ html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
     <summary><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>Mensaje para la familia<span class="sum">indicaciones y pautas de alarma para WhatsApp</span></summary>
     <div class="inner">
       <textarea id="iFam" class="sm" readonly style="width:100%;min-height:170px" aria-label="Mensaje para la familia"></textarea>
-      <div class="btns" style="margin-top:8px"><button type="button" class="btn sm" id="iFamCopy">Copiar indicaciones + alarma</button><button type="button" class="btn sec sm" id="iFamCopyPA">Copiar solo pautas de alarma</button><span class="hint">Se arma con la conducta tildada, las pautas de alarma del cuadro, el reposo y el control. Revisalo antes de enviarlo.</span></div>
+      <div class="btns" style="margin-top:8px"><button type="button" class="btn sm" id="iFamCopy">Copiar indicaciones + alarma</button><button type="button" class="btn sec sm" id="iFamCopyPA">Copiar solo pautas de alarma</button><span class="hint">Se arma con la conducta tildada, las pautas de alarma del cuadro, el reposo y el control. Está en lenguaje llano (la HC no cambia). Revisalo antes de enviarlo.</span></div>
+      <p class="hint" id="iFamPeso" hidden>Cargá el peso: sin él las dosis salen en mg/kg, que la familia no puede usar.</p>
     </div>
   </details>
 </div>
@@ -1439,7 +1441,7 @@ html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
 
 <script>
 "use strict";
-const VERSION = "1.9.16";
+const VERSION = "1.9.17";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -3550,19 +3552,224 @@ function planControl(m){
 /* mensaje para la familia (v1.4.55, ítems 71-72): mismas indicaciones y pautas de alarma del cuadro, en lista, sin el cálculo en mg/kg.
    No agrega contenido clínico: reordena lo tildado en la conducta. */
 function famItem(t){ return t.replace(/\(\s*[^()=]*mg\/kg[^()=]*=\s*/g,"(").replace(/\s*\([^()]*(?:mg|mcg)\/kg[^()]*\)/g,"").replace(/\s+/g," ").trim(); }
+/* v1.9.17 (ítem 71): lenguaje llano SOLO para el mensaje a la familia; la HC no cambia. Redacción propia a partir de cada indicación, sin agregar contenido clínico.
+   Clave = texto exacto de la conducta del cuadro. "" = indicación interna de la HC, no se envía. Lo que no está acá (texto propio o de Mis plantillas) solo pasa por famSimple. */
+const FAM_LL = {
+"Medidas higiénico-dietéticas":"",
+"Alta médica":"Alta médica",
+"Completar tratamiento indicado":"Completen el tratamiento indicado",
+"Alta escolar":"Puede volver a la escuela",
+"Recomendaciones y pautas de alarma":"",
+"Continuar tratamiento indicado hasta completar _ días":"Sigan con el tratamiento indicado hasta completarlo",
+"Lavados nasales con solución fisiológica y aspiración de secreciones":"Laven la nariz con solución fisiológica y aspiren los mocos",
+"Lavados nasales con solución fisiológica":"Laven la nariz con solución fisiológica",
+"Lavados nasales con solución fisiológica o hipertónica":"Laven la nariz con solución fisiológica o salina hipertónica",
+"Lavados nasales y aspiración de secreciones":"Laven la nariz y aspiren los mocos",
+"Aspiración de secreciones":"Aspiren los mocos",
+"Vaporterapia (vapor de ducha)":"Vapor de la ducha",
+"Vaporterapia":"Vapor de la ducha",
+"Vapor de ducha, ambiente tranquilo":"Vapor de la ducha y ambiente tranquilo",
+"Vapor de ducha y posición semisentada para dormir":"Vapor de la ducha y dormir semisentad{o}",
+"Posición semisentada para dormir":"Que duerma semisentad{o}",
+"Posición semisentada, fraccionar la alimentación":"Manténganl{o} semisentad{o} y denle de comer menos cantidad, más seguido",
+"Abundante hidratación":"Ofrezcan mucho líquido",
+"Medios físicos":"Medidas físicas para bajar la temperatura, como les explicó su pediatra",
+"Dieta blanda y fría":"Comidas blandas y frías",
+"Dieta blanda y fría, ofrecer líquidos frecuentes":"Comidas blandas y frías; ofrezcan líquidos seguido",
+"Dieta blanda y fría, abundantes líquidos":"Comidas blandas y frías y mucho líquido",
+"Dieta habitual, liviana e hipofermentativa":"Su comida de siempre, liviana y evitando alimentos que producen gases",
+"Dieta liviana":"Comidas livianas",
+"Dieta blanda, evitar alimentos ácidos":"Comidas blandas; eviten los alimentos ácidos",
+"Control con resultado del cultivo":"Vuelvan a control con el resultado del cultivo",
+"Control con resultado de urocultivo":"Vuelvan a control con el resultado del urocultivo (cultivo de orina)",
+"Lavado de manos, evitar compartir utensilios":"Lávense las manos y no compartan vasos ni cubiertos",
+"Lavado de manos":"Lávense bien las manos",
+"Lavado de manos, toallas individuales":"Lávense las manos y usen toallas separadas",
+"Colutorio tópico sin anestésicos":"Enjuague para la boca sin anestésicos",
+"Pautas de deshidratación":"Estén atentos a signos de deshidratación",
+"Ciprofloxacina gotas óticas 3 gotas en oído afectado cada 12 hs por 7 días":"Gotas para el oído de ciprofloxacina: 3 gotas en el oído enfermo cada 12 horas por 7 días",
+"No mojar los oídos, no natación hasta finalizar el tratamiento":"No mojen los oídos ni vaya a natación hasta terminar el tratamiento",
+"Nebulización con adrenalina (estridor en reposo)":"Nebulización con adrenalina (si hace ruido al tomar aire estando tranquil{o}), según indicación médica",
+"Reevaluación clínica post serie: buena respuesta":"",
+"Kinesioterapia respiratoria":"Kinesiología respiratoria",
+"Prueba terapéutica con salbutamol 2 puff con aerocámara":"",
+"Ambiente libre de humo":"Que nadie fume en la casa ni cerca",
+"Prueba de tolerancia oral con agua fría: buena tolerancia":"",
+"Prueba de tolerancia oral":"Prueben darle líquidos de a poco y vean si los tolera",
+"Hidratación con agua":"Que tome agua",
+"Dieta rica en fibra: frutas y verduras con cáscara, legumbres, cereales integrales":"Comidas con fibra: frutas y verduras con cáscara, legumbres y cereales integrales",
+"Hábito evacuatorio: sentarse en el inodoro 5-10 minutos después de las comidas, con apoyo de pies":"Que se siente en el inodoro de 5 a 10 minutos después de las comidas, con los pies apoyados",
+"Vaselina líquida (mayores de 1 año)":"Vaselina líquida (solo mayores de 1 año)",
+"Abundante hidratación, micciones frecuentes, higiene perineal adelante-atrás":"Mucho líquido, que haga pis seguido y limpien la zona íntima de adelante hacia atrás",
+"Higiene ocular con solución fisiológica":"Limpien los ojos con solución fisiológica",
+"Tobramicina colirio 1 gota en cada ojo cada 4-6 hs por 7 días":"Gotas para los ojos de tobramicina: 1 gota en cada ojo cada 4 a 6 horas por 7 días",
+"Tratamiento sintomático":"Tratamiento para aliviar los síntomas",
+"Hidratación de la piel":"Usen crema hidratante",
+"Evitar el desencadenante identificado":"Eviten lo que le provocó las ronchas",
+"Permetrina 5 % loción de cuello a pies por la noche, enjuagar a las 8-12 hs; repetir a los 7 días":"Loción de permetrina 5 %: pónganla a la noche desde el cuello hasta los pies y enjuaguen a las 8 a 12 horas; repitan a los 7 días",
+"Tratamiento simultáneo de todos los convivientes":"Todos los que viven en la casa tienen que hacer el tratamiento al mismo tiempo",
+"Lavado de ropa de cama y vestimenta con agua caliente, lo no lavable en bolsa cerrada 72 hs":"Laven sábanas y ropa con agua caliente; lo que no se pueda lavar, guárdenlo en una bolsa cerrada 72 horas",
+"Uñas cortas":"Uñas cortas",
+"Mebendazol 100 mg (5 ml de susp.) dosis única, repetir a los 14 días":"Mebendazol 100 mg (5 ml de la suspensión), una sola toma; repitan a los 14 días",
+"Tratamiento a todo el grupo familiar":"Toda la familia tiene que hacer el tratamiento",
+"Higiene de manos y uñas cortas, lavado de ropa de cama":"Manos limpias, uñas cortas y laven la ropa de cama",
+"Higiene de lesiones con agua y jabón, retirar costras":"Laven las lesiones con agua y jabón y saquen las costras",
+"Mupirocina 2 % tópica cada 8 hs por 5-7 días":"Mupirocina 2 % en la piel cada 8 horas por 5-7 días",
+"Uñas cortas, toallas individuales":"Uñas cortas y toallas separadas",
+"Se marcan los bordes de la lesión":"",
+"Frío local 15 minutos cada 4-6 hs las primeras 48 hs":"Frío en la zona 15 minutos cada 4 a 6 horas durante las primeras 48 horas",
+"Reposo y elevación del miembro":"Reposo, con el brazo o la pierna en alto",
+"Control con traumatología":"Control con el traumatólogo",
+"Cura plana de la herida":"Curación de la herida con apósito",
+"Sutura con _ puntos":"Le pusieron puntos en la herida",
+"Antitetánica según esquema":"Vacuna antitetánica si le corresponde según sus vacunas",
+"Higiene diaria con agua y jabón / solución fisiológica":"Limpien la herida todos los días con agua y jabón o solución fisiológica",
+"Extracción de puntos en 7-10 días":"Vuelvan a sacar los puntos en 7 a 10 días",
+"Observación en domicilio por adulto responsable 24-48 hs":"Un adulto responsable tiene que observarl{o} en casa durante 24 a 48 horas",
+"Frío local":"Frío en la zona",
+"Contraindicados AINEs (ibuprofeno, aspirina)":"No le den ibuprofeno, aspirina ni otros antiinflamatorios",
+"Reposo, uso de repelente y mosquitero":"Reposo, repelente y mosquitero",
+"Notificación epidemiológica":"",
+"No administrar aspirina ni ibuprofeno":"No le den aspirina ni ibuprofeno",
+"Baño diario, uñas cortas":"Baño todos los días y uñas cortas",
+"Aislamiento hasta que todas las lesiones estén en costra":"Que no tenga contacto con otras personas hasta que todas las lesiones sean costras",
+"Evicción escolar por 5 días":"Que no vaya a la escuela por 5 días",
+"Calor local":"Calor en la zona",
+"Reposo":"Reposo",
+"Lágrimas artificiales durante el día y oclusión ocular nocturna":"Lágrimas artificiales durante el día y ojo tapado a la noche",
+"Corticoides según evaluación (dentro de las 72 hs)":"Corticoides solo si su pediatra los indica (se empiezan dentro de las 72 horas)",
+"Valoración por neurología":"Consulta con neurología",
+"Ejercicios de rehabilitación facial":"Ejercicios para recuperar los movimientos de la cara",
+"Nistatina suspensión 1 ml en cada carrillo cada 6 hs por 7-10 días":"Nistatina: 1 ml de cada lado de la boca (en la mejilla) cada 6 horas por 7-10 días",
+"Hervir tetinas y chupetes":"Hiervan tetinas y chupetes",
+"Tratamiento del pezón materno si amamanta":"Si toma pecho, la mamá también tiene que tratarse los pezones",
+"Cambio frecuente de pañales, higiene con agua tibia":"Cambien el pañal seguido y limpien con agua tibia",
+"Crema barrera con óxido de zinc en cada cambio":"Crema protectora con óxido de zinc en cada cambio",
+"Clotrimazol crema cada 12 hs (si lesiones satélite)":"Crema de clotrimazol cada 12 horas (si hay granitos separados alrededor de la zona roja)",
+"Dejar la zona al aire":"Dejen la cola al aire",
+"Alergia a amoxicilina (no grave): cefalosporina de 2.ª generación (no cefaclor); macrólido solo en alergia grave":"",
+"No se indican antihistamínicos, descongestivos, mucolíticos ni nebulizaciones":"No hacen falta antialérgicos, descongestivos, remedios para el moco ni nebulizaciones",
+"Ante un nuevo sangrado: compresión de la parte inferior (cartilaginosa) de la nariz con la cabeza en posición neutra":"Si vuelve a sangrar: aprieten la parte blanda de la nariz, con la cabeza derecha (ni hacia atrás ni hacia adelante)",
+"Humidificación de la mucosa nasal con solución fisiológica":"Humedezcan la nariz con solución fisiológica",
+"Interconsulta con ORL (no urgente) por epistaxis recurrente":"Consulta con el otorrinolaringólogo (no es urgente) porque el sangrado de nariz se repite",
+"Interconsulta con hematología (alteración de la coagulación o sangrado en otros sitios)":"Consulta con hematología (problemas de coagulación o sangrado en otros lugares)",
+"Se considera pila botón hasta demostrar lo contrario: no colocar gotas (ni solución fisiológica ni vasoconstrictores) antes de examinar":"No pongan gotas (tampoco solución fisiológica ni descongestivos) en la nariz o el oído antes de que l{o} revise un médico: podría ser una pila botón",
+"Extracción con gancho romo o aspiración, con buena luz y sujeción; se evitan intentos repetidos":"",
+"Se revisan ambas fosas nasales y oídos luego de la extracción":"",
+"Derivación a ORL (urgente si es pila botón o no se logra la extracción)":"Consulta con el otorrinolaringólogo (urgente si es una pila botón o no se pudo sacar el objeto)",
+"Prevención: objetos pequeños fuera del alcance":"Guarden los objetos chicos fuera de su alcance",
+"Consulta con centro de toxicología (24 hs): Centro Nacional de Intoxicaciones, Hospital Posadas 0800 333 0160 · Unidad de Toxicología, Hospital de Niños R. Gutiérrez 0800 444 8694 · CAAT, Hospital Sor María Ludovica 0800 222 9911":"Teléfonos de intoxicaciones (las 24 horas): Hospital Posadas 0800 333 0160 · Hospital de Niños R. Gutiérrez 0800 444 8694 · Hospital Sor María Ludovica 0800 222 9911",
+"Se registran el producto, la cantidad estimada y la hora de la ingesta":"",
+"Prevención: medicamentos y productos de limpieza fuera del alcance, en sus envases originales; no guardar lavandina ni químicos en envases de bebidas":"Guarden remedios y productos de limpieza fuera de su alcance y en sus envases originales; nunca pongan lavandina ni químicos en botellas de bebidas",
+"Retiro manual de liendres con peine fino (facilita el enjuague previo con vinagre tibio)":"Saquen las liendres con peine fino (ayuda enjuagar antes con vinagre tibio)",
+"Champú pediculicida a base de piretrinas o piretroides (p. ej., permetrina): una aplicación por día 2-3 días seguidos; repetir a los 7 días si reaparecen piojos adultos":"Champú para piojos con piretrinas o permetrina: una vez por día, 2-3 días seguidos; repitan a los 7 días si vuelven a aparecer piojos grandes",
+"Revisar la cabeza cada 24 hs durante y después del tratamiento":"Revisen la cabeza todos los días durante y después del tratamiento",
+"Revisar a los convivientes y tratar a los que tengan piojos":"Revisen a quienes viven en la casa y traten a los que tengan piojos",
+"Lavar sábanas, fundas y toallas con agua caliente y secar al sol o planchar":"Laven sábanas, fundas y toallas con agua caliente y sequen al sol o planchen",
+"No usar pediculicidas en forma preventiva ni insecticidas; guardar los productos fuera del alcance":"No usen productos para piojos como prevención ni insecticidas; guárdenlos fuera de su alcance",
+"Se explica a la familia: infección benigna y autolimitada (suele durar alrededor de un año); el tratamiento es opcional":"Es una infección benigna que se cura sola (suele durar alrededor de un año); tratarla es opcional",
+"Curetaje de las lesiones en consultorio (crema anestésica bajo parche 40 minutos antes); recomendable si tiene dermatitis atópica":"Las lesiones se pueden sacar en el consultorio (antes se pone crema anestésica con un parche, 40 minutos); conviene si tiene dermatitis atópica",
+"Emolientes para mantener la piel hidratada":"Crema hidratante para la piel",
+"No rascar ni manipular las lesiones; no compartir toallas, ropa ni colchonetas":"Que no se rasque ni toque las lesiones; no compartan toallas, ropa ni colchonetas",
+"No es necesario dejar de ir a la escuela (algunas piletas públicas pueden no permitir el ingreso)":"Puede seguir yendo a la escuela (algunas piletas públicas pueden no dejarl{o} entrar)",
+"El tratamiento debe ser por vía oral (el tópico solo no alcanza)":"El remedio se toma por boca (las cremas solas no alcanzan)",
+"Champú con ketoconazol 2 % como complemento (disminuye el contagio)":"Además, champú con ketoconazol 2 % (ayuda a no contagiar)",
+"Control de convivientes y del entorno escolar; tratar a los familiares afectados; no compartir peines, gorros ni toallas":"Revisen a la familia y avisen en la escuela; traten a los que estén afectados; no compartan peines, gorros ni toallas",
+"Ropa interior de algodón; lavado de genitales con jabón neutro; higiene perineal que no lleve gérmenes de la zona anal a la vulva":"Ropa interior de algodón; laven los genitales con jabón neutro y limpien de adelante hacia atrás",
+"Evitar baños de inmersión, bidet y esponjas; no compartir toallas ni ropa interior":"Eviten la bañera, el bidet y las esponjas; no compartan toallas ni ropa interior",
+"Baños de asiento con malva o manzanilla (1 cucharada colmada por litro de agua hervida, entibiada y colada) 5-10 minutos, 2 veces por día durante el episodio agudo":"Baños de asiento con malva o manzanilla (1 cucharada colmada por litro de agua hervida, entibiada y colada), de 5 a 10 minutos, 2 veces por día mientras tenga molestias",
+"Si persiste a los 14 días: test de Graham y cultivo de flujo":"Si sigue igual a los 14 días, vuelvan: se van a pedir estudios (test de Graham y cultivo del flujo)",
+"Crema local con antibiótico y antiinflamatorio por no más de 10 días si persisten inflamación y prurito":"Si siguen la irritación y la picazón: crema con antibiótico y antiinflamatorio, no más de 10 días",
+"Asintomática y con fusión leve: solo observación y pautas de higiene":"Si no molesta y la unión es leve: solo observar y cuidar la higiene",
+"Crema con estrógenos sobre la línea de fusión, con presión local suave, 2 veces por día por 3 semanas":"Crema con estrógenos sobre la línea de unión, apretando suave, 2 veces por día por 3 semanas",
+"Pautas de higiene vulvar":"Cuidados de higiene de la zona genital",
+"Se revisa la técnica inhalatoria con aerocámara y la adherencia al tratamiento controlador":"Usen el aerosol siempre con aerocámara, como lo repasamos, y cumplan el tratamiento de control",
+"Plan de acción escrito para la crisis":"Sigan el plan escrito para las crisis",
+"Completar los 10 días de tratamiento aunque mejore antes":"Completen los 10 días de antibiótico aunque mejore antes",
+"Tratamiento sintomático y reposo":"Reposo y tratamiento para aliviar los síntomas",
+"No indicar amoxicilina ni derivados (exantema en hasta el 80 %)":"No le den amoxicilina ni antibióticos parecidos (pueden causar un sarpullido)",
+"Evitar deportes de contacto las primeras 3 semanas o mientras haya esplenomegalia":"Nada de deportes de contacto las primeras 3 semanas o mientras tenga el bazo agrandado",
+"Notificación epidemiológica (caso sospechoso)":"",
+"Quimioprofilaxis con macrólido a todos los contactos cercanos, con el mismo esquema":"Todas las personas en contacto cercano tienen que tomar el mismo antibiótico como prevención (consulten)",
+"Contactos menores de 7 años con vacunación incompleta: no concurren a la escuela hasta completar 5 días de antibiótico":"Los chicos en contacto menores de 7 años con vacunas incompletas no van a la escuela hasta completar 5 días de antibiótico",
+"Completar esquema de vacunación del paciente y convivientes":"Pongan al día las vacunas {del} paciente y de quienes viven en la casa",
+"Lavado abundante de la herida con agua y jabón neutro; antisepsia con iodopovidona, clorhexidina 2 % o alcohol 70 %":"Laven mucho la herida con agua y jabón neutro y desinfecten con iodopovidona, clorhexidina 2 % o alcohol 70 %",
+"Evitar la sutura si es posible (si hace falta, la menor cantidad de puntos)":"",
+"Observación del perro durante 10 días con certificación veterinaria; coordinar con zoonosis local":"Hay que observar al perro durante 10 días, con certificado del veterinario; avisen a zoonosis de su zona",
+"Vacuna antirrábica (3 dosis; continuar según la observación del animal): perro de riesgo, herida grave o en cabeza, cuello, manos, pies, mucosas o genitales":"Vacuna antirrábica (3 dosis; se sigue según cómo esté el animal) si el perro es de riesgo, o la herida es grave o está en cabeza, cuello, manos, pies, mucosas o genitales",
+"Antitetánica si el último refuerzo fue hace más de 5 años":"Vacuna antitetánica si el último refuerzo fue hace más de 5 años",
+"Profilaxis antibiótica con amoxicilina-clavulánico (heridas de riesgo)":"Antibiótico preventivo: amoxicilina-clavulánico",
+"Se explica a la familia el mecanismo benigno del cuadro":"Como les explicamos, es un cuadro benigno",
+"Evitar los desencadenantes (mucho tiempo de pie, lugares concurridos o calurosos)":"Eviten lo que lo provoca (estar mucho tiempo de pie, lugares llenos o calurosos)",
+"Buena ingesta de líquidos y sal":"Que tome bastante líquido y coma con sal",
+"Ante los pródromos: acostarse con las piernas elevadas":"Si siente que se va a desmayar: que se acueste con las piernas en alto",
+"Interconsulta con cardiología (síncope con el ejercicio o acostado, palpitaciones, antecedentes familiares de muerte súbita o ECG anormal)":"Consulta con cardiología (desmayo haciendo ejercicio o acostad{o}, palpitaciones, muerte súbita en la familia o electrocardiograma alterado)",
+"Se informa a la familia sobre la naturaleza de las crisis, su frecuencia, el riesgo de recurrencia y su evolución natural (benigna en la convulsión febril simple)":"Como les explicamos, las convulsiones con fiebre pueden repetirse; la convulsión febril simple es benigna",
+"Medios físicos. Los antitérmicos no reducen el riesgo de nuevas convulsiones; sirven para el confort del niño":"Medidas físicas para la temperatura. Los remedios para la fiebre no evitan nuevas convulsiones: sirven para que esté más cómod{o}",
+"Ante una nueva crisis: mantener la calma, evitar que se lastime, aflojar la ropa, ponerlo de costado, no forzar la apertura de la boca, no darle líquidos ni medicamentos por boca, anotar el tipo y la duración":"Si vuelve a convulsionar: mantengan la calma, eviten que se lastime, aflójenle la ropa, pónganl{o} de costado, no le abran la boca a la fuerza, no le den líquidos ni remedios por boca y anoten cómo fue y cuánto duró",
+"Diazepam intrarrectal 0,5 mg/kg (máx. 10 mg) si la crisis se prolonga más de 2-3 minutos, solo si el pediatra lo indica a la familia":"Diazepam por la cola (vía rectal): úsenlo solo si su pediatra se lo indicó, cuando la convulsión dura más de 2-3 minutos, en la dosis que les dijo",
+"Interconsulta con neurología (crisis repetidas o complejas)":"Consulta con neurología (si las convulsiones se repiten o son complicadas)",
+"Baño breve (5 minutos) con agua templada (27-30 °C) y jabón suave sin perfume":"Baños cortos (5 minutos), con agua tibia (27-30 °C) y jabón suave sin perfume",
+"Emolientes 1 a 3 veces por día sobre la piel sana, dentro de los 3 minutos de terminado el baño":"Crema hidratante 1 a 3 veces por día sobre la piel sana, dentro de los 3 minutos de salir del baño",
+"Corticoide tópico de potencia baja o moderada (p. ej., desonida, budesonida o fluticasona) en crema, 1-2 veces por día sobre las lesiones por 5-10 días; cuidado en párpados, cara, pliegues y zona del pañal":"Crema con corticoide suave o moderado (por ejemplo desonida, budesonida o fluticasona) 1-2 veces por día sobre las lesiones por 5-10 días; cuidado en párpados, cara, pliegues y zona del pañal",
+"Ropa de algodón suave, holgada y clara; lavar con jabón neutro y sin suavizante; evitar lana, sintéticos y transpiración":"Ropa de algodón suave, suelta y clara, lavada con jabón neutro y sin suavizante; eviten la lana, las telas sintéticas y que transpire",
+"Mupirocina 2 % tópica cada 8 hs por 5-7 días en lesiones impetiginizadas pequeñas":"En las lesiones chicas que estén infectadas: mupirocina 2 % cada 8 horas por 5-7 días",
+"Se explica a la familia el carácter benigno y autolimitado del cuadro (suele resolver hacia los 3-4 meses)":"Los cólicos son benignos y se van solos, en general hacia los 3 o 4 meses",
+"Técnicas para calmar al bebé y mejorar la técnica de alimentación para disminuir la aerofagia":"Usen las maneras de calmarlo que charlamos y cuiden cómo se alimenta para que trague menos aire",
+"Continuar con la lactancia materna (no suspenderla)":"Sigan con el pecho (no lo suspendan)",
+"No se recomiendan simeticona, antiespasmódicos, tés de hierbas ni cambios de fórmula":"No se recomiendan gotas para gases (simeticona), remedios para los retorcijones, tés de yuyos ni cambiar la leche de fórmula",
+"Contención a la familia; consultar si el llanto genera agotamiento o angustia":"Consulten si el llanto los agota o los angustia: no están solos",
+"Se tranquiliza a la familia: suele resolver solo cerca del año de vida":"Las regurgitaciones suelen irse solas cerca del año de vida",
+"Luego de las tomas, mantener erguid{o} (o de costado izquierdo, despiert{o} y con supervisión); para dormir, siempre boca arriba":"Después de comer, manténganl{o} derech{o} (o de costado izquierdo, despiert{o} y mirándol{o}); para dormir, siempre boca arriba",
+"No suspender la lactancia materna":"No suspendan el pecho",
+"Si toma fórmula: fórmula antirreflujo (espesada, de preferencia con harina de semilla de algarrobo); no espesar en forma casera":"Si toma fórmula: fórmula antirreflujo (espesada, mejor con harina de semilla de algarrobo); no la espesen en casa",
+"Evitar la exposición al humo de tabaco":"Que no respire humo de cigarrillo",
+"Higiene de las lesiones con agua limpia":"Laven las picaduras con agua limpia",
+"Compresas frías para disminuir el dolor y la hinchazón":"Paños fríos para aliviar el dolor y la hinchazón",
+"Repelente con DEET desde los 2 meses: lo aplica un adulto sobre piel expuesta y sobre la ropa, sin tocar ojos, nariz, boca, heridas ni piel irritada; renovar según el envase":"Repelente con DEET desde los 2 meses: lo pone un adulto en la piel descubierta y en la ropa, sin tocar ojos, nariz, boca, heridas ni piel irritada; repongan como dice el envase",
+"Mosquitero tipo tul en cuna y cochecito":"Tul mosquitero en la cuna y el cochecito",
+"Si usa protector solar: primero el protector y después el repelente":"Si usa protector solar: primero el protector y después el repelente"
+};
+/* abreviaturas y notas de la HC en las dosis calculadas y el control */
+function famSimple(t){ return [
+  [/\s*—\s*mayores de 12 años o grupos de riesgo/g,""], [/\s*\(alergia a penicilina\)/g,""], [/\s*\(dosis por peso:[^()]*\)/g,""], [/\s*\(\d+ ml\/kg\)/g,""], [/;\s*si < 72-96 hs de evolución/g,""],
+  [/\(máx\. 1 g\/día\)/g,"(máximo 1 g por día)"], [/Si hay foco dentario:/g,"Si la infección viene de un diente:"],
+  [/(\d) mg\/dosis/g,"$1 mg por toma"], [/(\d) mg\/día/g,"$1 mg por día"], [/(\d) g\/día/g,"$1 g por día"],
+  [/susp\./g,"suspensión"], [/máx\./g,"máximo"], [/si fiebre o dolor/g,"si tiene fiebre o dolor"],
+  [/200 mcg\) con aerocámara/g,"200 mcg) con aerocámara"], [/(\d) puff(?: \(200 mcg\))?/g,"$1 disparos del aerosol"], [/, luego espaciar según evolución/g,"; después, separen las tomas a medida que mejore"], [/Evitar tomas de gran volumen/g,"Eviten las tomas muy grandes"],
+  [/dosis única VO\/IM/g,"en una sola dosis (por boca o inyectable)"], [/UI IM dosis única/g,"UI, una sola inyección"], [/dosis única sublingual/g,"una sola dosis debajo de la lengua"], [/dosis única/g,"en una sola toma"],
+  [/como mínimo \(hasta 7 días después de resueltos los síntomas\)/g,"como mínimo (y hasta 7 días después de que se vayan los síntomas)"], [/\(hasta 7 días después de resueltos los síntomas\)/g,"(y hasta 7 días después de que se vayan los síntomas)"],
+  [/cada deposición líquida/g,"cada caca líquida"], [/ajustar según respuesta/g,"ajustar como les indique su pediatra"],
+  [/o antes si pautas de alarma/g,"o antes si aparece algún signo de alarma"], [/\bhs\b/g,"horas"]
+].reduce((x,[a,b])=>x.replace(a,b), t); }
+/* tecnicismos de las pautas de alarma (las frases largas van primero) */
+const FAM_AL = [["vómitos incoercibles","vómitos que no paran"],["petequias o lesiones purpúricas","puntitos o manchas rojas o violáceas que no se borran al apretar"],["petequias","puntitos rojos que no se borran al apretar"],
+  ["estridor en reposo","ruido al tomar aire estando tranquil{o}"],["dificultad respiratoria","dificultad para respirar"],["apneas","pausas en la respiración"],["cianosis","labios o piel azulados"],
+  ["dolor que se intensifica o localiza en fosa ilíaca derecha","dolor de panza que aumenta o se ubica abajo a la derecha"],["sangre en materia fecal","sangre en la caca"],["signos de deshidratación","signos de deshidratación (boca seca, poco pis)"],
+  ["compromiso del estado general","mal estado general"],["intolerancia a la vía oral","no tolera líquidos ni remedios por boca"],["aspecto tóxico","se l{o} ve muy enferm{o}"],["después del antitérmico","después del remedio para la fiebre"],
+  ["rechazo del alimento","no quiere comer ni tomar"],["somnolencia excesiva","demasiado sueño"],["somnolencia","más sueño que lo habitual"],["cefalea intensa","dolor de cabeza fuerte"],["fluctuación","bulto blando como con líquido"],
+  ["edema o enrojecimiento de párpados","párpados hinchados o rojos"],["edema de labios o lengua","hinchazón de labios o lengua"],["dolor ocular","dolor en el ojo"],["parálisis facial","un lado de la cara sin movimiento"],
+  ["progresión del eritema","la zona roja se extiende"],["compromiso ocular","molestias en el ojo"],["vesículas o erosiones agrupadas","ampollitas o lastimaduras juntas"],["vesículas en la oreja","ampollitas en la oreja"],
+  ["manchas distintas del exantema","manchas distintas del sarpullido"],["lesiones sobreinfectadas","lesiones infectadas"],["mal progreso de peso","no aumenta bien de peso"],["distensión abdominal recurrente","panza hinchada que se repite"],["distensión abdominal","panza hinchada"],
+  ["alteración de la marcha","dificultad para caminar"],["alteración prolongada de la conciencia","tarda mucho en despertarse y responder bien"],["convulsión focal","convulsión de una sola parte del cuerpo"],["no cede con la compresión","no para al apretar la nariz"],["no cede","no se detiene"],
+  ["rash","sarpullido"],["secreción nasal fétida","moco con mal olor"],["síncope durante el ejercicio","desmayo haciendo ejercicio"],["fiebre ≥ 39 °C","fiebre de 39 °C o más"]];
+function famAlLlano(t){ return famSimple(FAM_AL.reduce((x,[a,b])=>x.replace(new RegExp("(^|[^a-záéíóúñ])"+a+"(?![a-záéíóúñ])","gi"),(m,p)=>p+b), t)); }
+/* una indicación de la conducta (clave del cuadro) en lenguaje llano */
+function famLlano(k){ if(FAM_LL.hasOwnProperty(k)) return finTto(FAM_LL[k]);
+  const t=famItem(condOut(k)); return /^(Reevaluación|Salbutamol 2 puff \(200 mcg\) con aerocámara cada 20 minutos|Ivermectina: no indicada)/.test(t)? "" : famSimple(t); }
 function famAlarma(){ const i=paIdx(); if(i<0 || !iCondState[i][1]) return []; const v=$("iPA").value.trim(); return v? v.split(/\s*[,;]\s*(?![^()]*\))/).map(x=>x.trim()).filter(Boolean) : []; }
 function famInter(soloPA){
   if(!iCur) return ""; const nom=($("nombre").value||"").trim().split(/\s+/)[0], L=[], al=famAlarma(), i=paIdx();
   if(!soloPA){
     L.push("Indicaciones"+(nom? " para "+nom : "")+" — "+dmy(parseD($("fc").value)));
     if($("iDx").value.trim()) L.push("Diagnóstico"+($("iDxPres").checked && S.iModo==="ini"? " presuntivo" : "")+": "+$("iDx").value.trim());
-    const its=iCondState.filter((s,j)=>s[1] && j!==i).map(s=>famItem(condOut(s[0]))).filter(t=>!/^(Notificación|Se marcan|Reevaluación|Prueba de tolerancia|Prueba terapéutica|Salbutamol 2 puff \(200 mcg\) con aerocámara cada 20 minutos)/.test(t)); if($("iCondOtro").value.trim()) its.push(famItem(finTto($("iCondOtro").value.trim())));
+    const its=iCondState.filter((s,j)=>s[1] && j!==i).map(s=>famLlano(s[0])).filter(Boolean); if($("iCondOtro").value.trim()) its.push(famItem(finTto($("iCondOtro").value.trim())));
     if(its.length){ L.push("", "Qué hacer en casa:"); its.forEach(t=>L.push("• "+t)); }
-    const rep=$("iRep").value, tipo=$("iRepTipo").value; if(rep && tipo!=="const") L.push("• "+(tipo==="evic"? "No concurrir a la escuela" : "Reposo")+" por "+rep+" hs");
+    const rep=$("iRep").value, tipo=$("iRepTipo").value; if(rep && tipo!=="const") L.push("• "+(tipo==="evic"? "Que no vaya a la escuela" : "Reposo")+" por "+rep+" horas");
   } else L.push("Pautas de alarma"+(nom? " para "+nom : "")+" — "+$("iDx").value.trim());
   L.push("", "Consulten nuevamente o concurran a la guardia si presenta:");
-  if(al.length) al.forEach(t=>L.push("• "+cap(t))); else L.push("• Empeoramiento o cualquier síntoma que les preocupe");
-  if(!soloPA && $("iControl").value.trim()) L.push("", "Control "+(/^(en|a |evolutivo|si |con |al |según )/.test($("iControl").value)? "" : "en ")+$("iControl").value.trim()+".");
+  if(al.length) al.forEach(t=>L.push("• "+cap(famAlLlano(t)))); else L.push("• Empeoramiento o cualquier síntoma que les preocupe");
+  if(!soloPA && $("iControl").value.trim()) L.push("", "Control "+(/^(en|a |evolutivo|si |con |al |según )/.test($("iControl").value)? "" : "en ")+famSimple($("iControl").value.trim())+".");
   const m=$("sMed").value.trim(); if(m) L.push("", m);
   return G(L.join("\n")); }
 function conductaInter(){
@@ -4138,7 +4345,7 @@ function update(){
     el.innerHTML = tp? `<b>${tp.corto.replace(/</g,"&lt;")}</b> · ${tp.clase}<small>AAP 2017 · ${edad().y} años, talla P${tp.col}${tp.sinTalla?" (sin talla: se asume P50)":""} · P90 ${tp.p90} · P95 ${tp.p95} · P95+12 ${tp.p95m12}</small>` : why? why : ""; } }
   if(S.tab==="perc") renderCharts();
   updateSums(e, pr);
-  if(iCur){ renderInterDoses(); renderTal(); renderEscalas(); if($("iFam")) $("iFam").value=famInter(false); }
+  if(iCur){ renderInterDoses(); renderTal(); renderEscalas(); if($("iFam")){ $("iFam").value=famInter(false); $("iFamPeso").hidden = !/mg\/kg/.test($("iFam").value); } }
   let txt = S.tab==="control"? genControl() : S.tab==="inter"? genInter() : S.tab==="apto"? genApto() : S.tab==="vac"? (genReceta()||"No hay vacunas seleccionadas para recetar.") : S.tab==="perc"? genPerc() : S.tab==="docs"? genDoc(S.doc) : "";
   if($("sMay").value==="mayus") txt = txt.toUpperCase();
   $("out").value = txt;
@@ -4877,6 +5084,7 @@ async function autodiag(){
       for(const [d,w] of [[183,7.5],[4020,38]]){ $("fn").value=fnDe(d); $("peso").value=String(w); onAge();
         for(const id of sel){ for(const m of ["ini","ctrl","alta"]){ loadInter(id); document.querySelector('#iModo button[data-m="ini"]').click(); if(m!=="ini") document.querySelector('#iModo button[data-m="'+m+'"]').click();
             iCondState.forEach(s=>s[1]=1); iEstState.forEach(s=>s[1]=1); if(m==="ini") iSintState.forEach((s,i)=>s[1]=i%2?1:-1); renderInter(); update(); txt(`${id} ${m} ${d} d ${sx}`, $("out").value); if(m==="ini") txt(`mensaje familia ${id} ${sx}`, famInter(false)); }
+          INTER.filter(x=>x.id===id).forEach(x=>x.c.forEach(c=>{ const k=c[0]; if(!DOSIS[k] && !k.startsWith(PA_)) ok(FAM_LL.hasOwnProperty(k), `lenguaje llano: ${id}: ${k}`); }));
           if(++k%12===0){ prog.textContent=`intercurrencias ${sx==="v"?"varón":"mujer"}: ${k}/${sel.length*2} …`; await pausa(); } }
         document.querySelector('#iModo button[data-m="ini"]').click(); } }
   }catch(e){ ok(false, "error inesperado: "+e.message); }
