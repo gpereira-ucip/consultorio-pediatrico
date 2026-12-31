@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.9.17 (2026-12-30) — antes 1.9.16 (2026-12-29)
+  VERSION: 1.9.18 (2026-12-31) — antes 1.9.17 (2026-12-30)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.9.18 — Calculadoras: «Déficit de líquidos» en la deshidratación, por peso previo, % estimado o grado clínico (Hospital Garrahan, 2014).
   1.9.17 — El mensaje para la familia (Intercurrencia) sale en lenguaje llano: indicaciones, pautas de alarma, reposo y control sin abreviaturas ni tecnicismos. La historia clínica no cambia.
   1.9.16 — Vacunas: tarjeta «Grupos de riesgo»: tildás las condiciones del paciente y muestra qué corresponde de antigripal, neumococo, meningococo ACYW y B y VPH según la edad (Ministerio de Salud y SAP). Solo en pantalla.
   1.9.15 — Vacunas: «Plan de recupero de atrasadas» con intervalos mínimos y fecha de cada dosis según la guía de recupero del Ministerio de Salud (2024). Usa las dosis tildadas como recibidas; pide la fecha de dosis previas cuando la conducta depende de ella.
@@ -1357,7 +1358,19 @@ html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
           <label class="f">Peso kg<input id="hsPeso" class="n" inputmode="decimal"></label>
         </div>
         <div id="hsRes" class="calcres"></div>
-        <div class="btns"><button type="button" class="btn sec sm" id="hsCopy">Copiar</button><span class="hint">Requerimientos basales: primeros 10 kg 100 ml/kg/día; segundos 10 kg 50 ml/kg/día; cada kg adicional 20 ml/kg/día (Holliday y Segar; Bilkis y col., Arch Argent Pediatr 2007;105(5):436). Solo el volumen basal: no incluye el déficit ni las pérdidas, ni la composición de la solución. Verificá siempre.</span></div>
+        <div class="btns"><button type="button" class="btn sec sm" id="hsCopy">Copiar</button><span class="hint">Requerimientos basales: primeros 10 kg 100 ml/kg/día; segundos 10 kg 50 ml/kg/día; cada kg adicional 20 ml/kg/día (Holliday y Segar; Bilkis y col., Arch Argent Pediatr 2007;105(5):436). Solo el volumen basal: no incluye el déficit (se calcula abajo) ni las pérdidas, ni la composición de la solución. Verificá siempre.</span></div>
+      </section>
+      <section class="calcsec">
+        <h3>Déficit de líquidos <span class="hint">deshidratación</span></h3>
+        <div class="row">
+          <label class="f">Peso actual kg<input id="dfPeso" class="n" inputmode="decimal"></label>
+          <label class="f">Edad<select id="dfEdad"><option value="">elegir</option><option value="lact">lactante</option><option value="may">niño mayor</option></select></label>
+          <label class="f">Peso previo kg<input id="dfPrev" class="n" inputmode="decimal"></label>
+          <label class="f">o % estimado<input id="dfPct" class="n" inputmode="decimal"></label>
+          <label class="f">o grado clínico<select id="dfGrado"><option value="">elegir</option><option value="0">leve</option><option value="1">moderada</option><option value="2">grave</option></select></label>
+        </div>
+        <div id="dfRes" class="calcres"></div>
+        <div class="btns"><button type="button" class="btn sec sm" id="dfCopy">Copiar</button><span class="hint">Pérdida de peso leve / moderada / grave: lactante &lt; 5 / 5-10 / &gt; 10 % (déficit &lt; 50 / 50-100 / &gt; 100 ml/kg); niño mayor &lt; 3 / 3-7 / &gt; 7 % (&lt; 30 / 30-70 / &gt; 70 ml/kg). Con peso previo o %, déficit = peso perdido (1 kg = 1000 ml). Si cargás más de un dato, se usa en este orden: peso previo, %, grado. En la rehidratación endovenosa convencional se repone en 24 h, además de las necesidades basales y las pérdidas concurrentes; con signos de shock, primero la expansión. Hospital Garrahan, «Hidratación endovenosa», MIP, 2014. Verificá siempre.</span></div>
       </section>
       <section class="calcsec">
         <h3>Conversor de unidades</h3>
@@ -1441,7 +1454,7 @@ html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
 
 <script>
 "use strict";
-const VERSION = "1.9.17";
+const VERSION = "1.9.18";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -4260,7 +4273,7 @@ const BIBLIO = [
  {t:"msal", g:1, c:"Ministerio de Salud de la Nación. Algoritmo de manejo ambulatorio de faringitis, sinusitis y otitis. Buenos Aires: MSAL; 2023.", u:"https://www.argentina.gob.ar/sites/default/files/bancos/2023-12/algoritmo-faringitis-sinusitis-otitis.pdf", uso:"OMA, faringitis y sinusitis: complicaciones y derivación", v:"1.5.12", o:"Orientado al primer nivel; no se tomaron sus dosis."},
  {t:"sap", g:1, c:"Marcó del Pont J, De Cunto CL. Faringitis estreptocócica. Arch Argent Pediatr. 2001;99(2):179.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2001/179.pdf", uso:"Escarlatina", v:"1.4.30", o:"Referencia de 2001."},
  {t:"sap", g:1, c:"Guglielmo MC, et al. [Caso clínico de mononucleosis infecciosa]. Arch Argent Pediatr. 2011;109(4):e88-e90.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2011/v109n4a20.pdf", uso:"Mononucleosis", v:"1.4.30", o:"Es un caso clínico: nivel de evidencia bajo."},
- {t:"otra", g:1, c:"Hospital de Pediatría Prof. Dr. Juan P. Garrahan. Hidratación endovenosa. MIP, Medicina Interna Pediátrica (año octavo). Buenos Aires: Garrahan; 2014.", u:"https://www.garrahan.gov.ar/images/intranet/guias_atencion/protocolo/Hidratacion_endovenosa_2014.pdf", uso:"Gastroenteritis: banderas rojas e indicación de hidratación endovenosa", v:"1.9.9", o:"Capítulo de formación del Garrahan (29 páginas), no es un consenso SAP/MSAL; no figuran autores en el texto extraído. Incluye el cuadro de la OPS 2008."},
+ {t:"otra", g:1, c:"Hospital de Pediatría Prof. Dr. Juan P. Garrahan. Hidratación endovenosa. MIP, Medicina Interna Pediátrica (año octavo). Buenos Aires: Garrahan; 2014.", u:"https://www.garrahan.gov.ar/images/intranet/guias_atencion/protocolo/Hidratacion_endovenosa_2014.pdf", uso:"Gastroenteritis: banderas rojas e indicación de hidratación endovenosa; calculadora de déficit de líquidos", v:"1.9.9", o:"Capítulo de formación del Garrahan (29 páginas), no es un consenso SAP/MSAL; no figuran autores en el texto extraído. Incluye el cuadro de la OPS 2008."},
  {t:"sap", g:1, c:"Neyro SE, Ferolla FM, Molise C, Stach P, et al. Impacto clínico y epidemiológico de las infecciones por varicela en niños previo a la introducción de la vacuna al Calendario Nacional de Argentina. Arch Argent Pediatr. 2019;117(1):12-8.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2019/v117n1a04.pdf", uso:"Varicela: complicaciones que motivaron internación y grupos de mayor riesgo", v:"1.9.10", o:"Estudio retrospectivo en 3 hospitales (2011-2013): describe, no es una guía ni da criterios de internación."},
  {t:"sap", g:1, c:"García Munitis P, Ves Losada JE, Mata E. Uveítis: cuando la interconsulta es al pediatra. Arch Argent Pediatr. 2016;114(3):272-6.", u:"https://www.sap.org.ar/docs/publicaciones/archivosarg/2016/v114n3a28.pdf", uso:"Conjuntivitis: señales para sospechar uveítis y derivar a oftalmología", v:"1.9.12", o:"Artículo de Pediatría práctica sobre uveítis; no es una guía de conjuntivitis."},
  {t:"sap", g:1, c:"Sociedad Argentina de Pediatría. Streptococcus pyogenes [comunicado a la comunidad]. Buenos Aires: SAP; 13 de septiembre de 2018.", u:"https://www.sap.org.ar/docs/pdf/files_strepto-pyogenes-13-09-18_1577061787.pdf", uso:"Faringitis estreptocócica y escarlatina: cuándo ir a guardia", v:"1.9.11", o:"Texto dirigido a las familias, general para S. pyogenes; no es un consenso ni fija criterios de internación."},
@@ -4590,8 +4603,8 @@ document.addEventListener("keydown", e=>{ if(e.key==="Escape") novAbrir(false); 
 const nv=id=>{ const v=parseFloat(($(id).value||"").replace(",",".")); return isNaN(v)? null : v; };
 const fmg=x=> x<10? fmtN(x,2) : x<100? fmtN(x,1) : fmtN(x,0);
 function calcAbrir(v){ const m=$("calc"), show = v===undefined? m.classList.contains("hidden") : v; m.classList.toggle("hidden", !show);
-  if(show){ const p=$("peso").value, t=$("talla").value; if(p){ if(!$("dcPeso").value || $("dcPeso").dataset.auto) { $("dcPeso").value=p; $("dcPeso").dataset.auto="1"; } if(!$("scPeso").value || $("scPeso").dataset.auto){ $("scPeso").value=p; $("scPeso").dataset.auto="1"; } if(!$("hsPeso").value || $("hsPeso").dataset.auto){ $("hsPeso").value=p; $("hsPeso").dataset.auto="1"; } }
-    if(t && (!$("scTalla").value || $("scTalla").dataset.auto)){ $("scTalla").value=t; $("scTalla").dataset.auto="1"; } calcDosis(); calcSC(); calcHS(); setTimeout(()=>$("dcF").focus(),0); } }
+  if(show){ const p=$("peso").value, t=$("talla").value; if(p){ if(!$("dcPeso").value || $("dcPeso").dataset.auto) { $("dcPeso").value=p; $("dcPeso").dataset.auto="1"; } if(!$("scPeso").value || $("scPeso").dataset.auto){ $("scPeso").value=p; $("scPeso").dataset.auto="1"; } if(!$("hsPeso").value || $("hsPeso").dataset.auto){ $("hsPeso").value=p; $("hsPeso").dataset.auto="1"; } if(!$("dfPeso").value || $("dfPeso").dataset.auto){ if($("dfPeso").value && $("dfPeso").value!==p) dfReset(); $("dfPeso").value=p; $("dfPeso").dataset.auto="1"; } }
+    if(t && (!$("scTalla").value || $("scTalla").dataset.auto)){ $("scTalla").value=t; $("scTalla").dataset.auto="1"; } calcDosis(); calcSC(); calcHS(); calcDF(); setTimeout(()=>$("dcF").focus(),0); } }
 function dosisCalc(){ const w=nv("dcPeso"), d=nv("dcDosis"); if(!w || !d || w<=0 || d<=0) return null;
   const h=+$("dcInt").value, n=24/h, base=$("dcBase").value, max=nv("dcMax"); let por, dia, tope=false;
   if(base==="dia"){ dia=d*w; if(max && dia>max){ dia=max; tope=true; } por=dia/n; } else { por=d*w; if(max && por>max){ por=max; tope=true; } dia=por*n; }
@@ -4638,6 +4651,23 @@ function hsTxt(r){ return `Líquidos de mantenimiento (Holliday-Segar), peso ${f
 function calcHS(){ const r=hsCalc(); $("hsRes").textContent = r? hsTxt(r) : ""; }
 $("hsPeso").addEventListener("input", ev=>{ $("hsPeso").dataset.auto=""; ev.stopImmediatePropagation(); calcHS(); }, true);
 $("hsCopy").onclick=()=>{ const r=hsCalc(); r? copy(hsTxt(r), "Copiado") : toast("Cargá el peso"); };
+/* déficit de líquidos (v1.9.18, ítem 81) — Hospital Garrahan, «Hidratación endovenosa», MIP 2014, cuadro 3 y ejemplo (7 % de 6 kg = 420 ml). Prioridad: peso previo, % estimado, grado clínico. */
+const DF={lact:{n:"lactante", pct:[5,10], ml:[50,100]}, may:{n:"niño mayor", pct:[3,7], ml:[30,70]}}, DF_G=["leve","moderada","grave"];
+function dfCalc(){ const w=nv("dfPeso"), prev=nv("dfPrev"), pc=nv("dfPct"), ed=$("dfEdad").value, g=$("dfGrado").value, E=DF[ed];
+  const grado=p=> E? (p<E.pct[0]? 0 : p<=E.pct[1]? 1 : 2) : null;
+  if(!w || w<=0) return null;
+  if($("dfPrev").value.trim()){ if(!prev || prev<=w) return {err:"El peso previo tiene que ser mayor que el actual."}; const p=(prev-w)/prev*100; if(p>30) return {err:"La diferencia supera el 30 % del peso: revisá los pesos."}; return {via:"prev", w, prev, pct:p, ml:(prev-w)*1000, E, g:grado(p)}; }
+  if($("dfPct").value.trim()){ if(!pc || pc<=0 || pc>30) return {err:"El % estimado tiene que estar entre 0 y 30."}; return {via:"pct", w, pct:pc, ml:pc*w*10, E, g:grado(pc)}; }
+  if(g==="") return null; if(!E) return {err:"Elegí lactante o niño mayor: los ml/kg cambian con la edad."};
+  return {via:"grado", w, E, g:+g}; }
+function dfTxt(r){ if(!r || r.err) return ""; const w=fmtN(r.w,2), f=x=>fmtN(x,0);
+  if(r.via==="grado"){ const [a,b]=r.E.ml, v=r.g===0? "menos de "+f(a*r.w)+" ml (< "+a+" ml/kg)" : r.g===1? f(a*r.w)+" a "+f(b*r.w)+" ml ("+a+"-"+b+" ml/kg)" : "más de "+f(b*r.w)+" ml (> "+b+" ml/kg)";
+    return `Déficit de líquidos estimado (${r.E.n}, deshidratación ${DF_G[r.g]}, peso ${w} kg): ${v}.`; }
+  return `Déficit de líquidos estimado: ${f(r.ml)} ml (pérdida de peso ${fmtN(r.pct,1)} %`+(r.via==="prev"? `; peso previo ${fmtN(r.prev,2)} kg, actual ${w} kg` : ` sobre ${w} kg`)+")."+(r.g!==null && r.E? ` Deshidratación ${DF_G[r.g]} para ${r.E.n}.` : ""); }
+function calcDF(){ const r=dfCalc(); $("dfRes").textContent = !r? "" : r.err? r.err : dfTxt(r); }
+function dfReset(){ ["dfPeso","dfEdad","dfPrev","dfPct","dfGrado"].forEach(id=>{ $(id).value=""; $(id).dataset.auto=""; }); calcDF(); }
+["dfPeso","dfEdad","dfPrev","dfPct","dfGrado"].forEach(id=>["input","change"].forEach(t=>$(id).addEventListener(t, ev=>{ if(id==="dfPeso") $(id).dataset.auto=""; ev.stopImmediatePropagation(); calcDF(); }, true)));
+$("dfCopy").onclick=()=>{ const t=dfTxt(dfCalc()); t? copy(t, "Copiado") : toast("Completá el peso y un dato de deshidratación"); };
 /* conversor de unidades: 1 lb = 0,45359237 kg; 1 oz = 1/16 lb; °C = (°F − 32) × 5/9; 1 in = 2,54 cm (definiciones exactas). */
 const cvSet=(id,x,d)=>{ $(id).value = x===null||isNaN(x)? "" : fmtN(x,d); };
 function cvCalc(src){ const LB=0.45359237;
@@ -4751,7 +4781,7 @@ document.addEventListener("keydown", e=>{
   if(UNDO && (e.ctrlKey||e.metaKey) && !e.shiftKey && (e.key==="z"||e.key==="Z") && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){ e.preventDefault(); undoRestaurar(); }
 });
 $("nuevo").onclick = ()=>{
-  undoGuardar();
+  undoGuardar(); dfReset();
   ["fn","eg","pn","cEpds","cBuco","cPrev","cTanner","nombre","dni","peso","talla","pc","temp","fcard","fr","sat","ta","pesoAnt","fechaAnt","tMadre","tPadre","cAlimDet","cSueno","cExtra1","cExtra2","cPant","cEstOtro","cRecOtro","cObs","iEAextra","iMed","iTto","iUltFiebre","iEstOtro","iCondOtro","iAP","aTanner","aECG","aAct",
    "cPos","iPos","aPos","cPend","iPend","aPend","cDx","pnMadreEdad","pnGPCA","pnEG","pnPeso","pnTalla","pnPC","pnApgar","pnAlta","pnGF","pnEco","pnCordon","pnSanat","pnConv","pnOtros","eEsc","eDet","eObs","iFMax","iFDias"].forEach(id=>$(id).value=""); VR_COND.forEach(c=>{ const el=$("vr_"+c[0]); if(el) el.checked=false; }); fieS={}; evoS={ev:0}; vacRec=new Set(); recu={}; recuSig=""; rpItems=[{}]; peSel=new Set(); renderPe(); $("rpDx").value=""; renderRp(); ["crDx","crCuid","crObs","crDesde","crHasta","ceDet","ceObs","ceActOtro","cnPiel","cnUnas","cnPies","cnPelo","cnDet","cnObs","icMot","icRes","icEst","icDx","icSol","icEspOtra","peOtros","peDx","peObs"].forEach(id=>$(id).value=""); $("ceRes").value="apto"; $("cnRes").value="apto"; $("crDias").value="2"; $("crTipo").value="reposo"; $("eIncl").checked=false;
   $("cInter").value="niega"; $("primeraVez").checked=false; S.sexo=""; document.querySelectorAll("#sexoBox button").forEach(b=>b.classList.remove("on"));
@@ -5050,6 +5080,12 @@ async function autodiag(){
     ["l","h"].forEach(tp=>["v","m"].forEach(sx=>{ const t=LMS_PT[tp][sx], l=ptLMS(sx,t[5][0],tp); nCalc++; ok(l && Math.abs(l[1]-t[5][2])<1e-9, "peso/talla "+tp+" "+sx); ok(ptLMS(sx,t[0][0]-1,tp)===null, "peso/talla fuera de tabla "+tp+" "+sx); }));
     nCalc+=6; ok(Math.abs(zAdj(xOf(3,[1,10,0.1])+ (xOf(3,[1,10,0.1])-xOf(2,[1,10,0.1])),[1,10,0.1])-4)<1e-9, "z ajustado OMS (> 3)");
     ok(Math.abs(Math.sqrt(170*70/3600)-1.818)<0.001, "Mosteller"); $("hsPeso").value="25"; ok(hsCalc().dia===1600 && Math.abs(hsCalc().h-66.67)<0.01, "Holliday-Segar 25 kg = 1600 ml/día"); $("hsPeso").value="8"; ok(hsCalc().dia===800, "Holliday-Segar 8 kg");
+    { const ids=["dfPeso","dfEdad","dfPrev","dfPct","dfGrado"], bk=ids.map(i=>[$(i).value,$(i).dataset.auto||""]), set=(...v)=>ids.forEach((i,k)=>$(i).value=v[k]);
+      set("6","lact","","7",""); ok(dfCalc().ml===420, "déficit: 7 % de 6 kg = 420 ml (ejemplo del Garrahan)");
+      set("9","lact","10","",""); ok(Math.round(dfCalc().ml)===1000 && dfCalc().g===1, "déficit por peso previo");
+      set("20","may","","","2"); ok(/más de 1400 ml|más de 1\.400 ml/.test(dfTxt(dfCalc())), "déficit grave niño mayor");
+      set("10","","","","1"); ok(!!dfCalc().err, "déficit por grado sin edad avisa"); set("10","lact","9","",""); ok(!!dfCalc().err, "déficit: peso previo menor avisa");
+      ids.forEach((i,k)=>{ $(i).value=bk[k][0]; $(i).dataset.auto=bk[k][1]; }); }
     { const bk=escS; escS={westley:{est:2,ret:2,ent:1,cia:0,con:0}, pulm:{fr:1,sib:2,ecm:1}, glas:{o:0,v:0,m:0}, desh:{sed:1,ori:0,asp:0,ojo:1,boc:1,res:0,pli:0,fon:0,pul:0,rel:0}};
       ok(escTotal("westley")===5 && ESC.westley.grav(5)[0]==="moderada", "Westley 5 = moderada");
       ok(escTotal("pulm")===4, "Pulmonary Score 4"); ok(escTotal("glas")===15 && /^Glasgow 15\/15 \(O4 V5 M6\)/.test(escLinea("glas")), "Glasgow 15");

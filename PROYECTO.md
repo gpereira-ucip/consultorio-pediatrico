@@ -3,7 +3,7 @@
 App de Gonzalo Gabriel Pereira (pediatra) para escribir evoluciones en la historia clínica del consultorio. Un único HTML sin conexión que se abre en una pestaña al lado del sistema de turnos; se copia el texto generado y se pega en la HC.
 
 ## Estado
-- Versión actual: 1.9.17 (30/12/2026)
+- Versión actual: 1.9.18 (31/12/2026)
 - Archivo de la app: `index.html` de este artifact (es el código fuente completo; no hay build).
 
 ## Qué hace (v1.0.0)
@@ -88,6 +88,7 @@ App de Gonzalo Gabriel Pereira (pediatra) para escribir evoluciones en la histor
 - **Plan de recupero de vacunas** (v1.9.15, ítem 59): tarjeta `#recuCard` en Vacunas (oculta si no hay atrasadas). Lógica `recuCalc(fam, e, n, f1, fu)` (tablas de la guía MSAL 2024), `recuDatos`, `recuVisitas`, `recuTexto`, `renderRecu` (llamada desde `renderVac`). Dosis recibidas = tildes del carnet (`vacRec`), corregibles en la tarjeta; fechas previas solo cuando cambian la conducta, en memoria (`recu`; se borran con «Nuevo paciente»; deshacer las recupera). Selector Nimenrix/Menveo. Si cambia el calendario o sale una guía nueva, actualizar `recuCalc` y sus casos en `autodiag`.
 - **Mensaje para la familia en lenguaje llano** (v1.9.17, ítem 71): `FAM_LL` (clave = texto exacto de la conducta del cuadro; "" = no se envía), `famSimple` (abreviaturas de las dosis) y `FAM_AL` (tecnicismos de las pautas de alarma). Solo afecta `famInter`; la HC no cambia. **Al agregar o editar una indicación en `INTER`, sumar su entrada en `FAM_LL`** (el autodiagnóstico avisa si falta).
 - **Vacunas para grupos de riesgo** (v1.9.16, ítem 60): tarjeta `#vRiesgo` en Vacunas (`VR_COND`, `vrTexto`, `renderVacRiesgo`); casillas `vr_*` (se borran con «Nuevo paciente», deshacer las recupera; no se guardan). Antigripal, neumococo, meningococo ACYW y B, VPH según edad. Solo en pantalla.
+- **Déficit de líquidos** (v1.9.18, ítem 81): sección en la ventana Calculadoras (`dfCalc`, `dfTxt`, `dfReset`, tabla `DF`). Prioridad: peso previo, % estimado, grado clínico. No sale en la HC (solo botón Copiar); se borra con «Nuevo paciente».
 
 ## Identidad visual
 - **Rediseño v1.5.0 (pedido directo de Gonzalo, 13/11/2026; reemplaza lo anterior):** un solo logo, dibujado en SVG (`<symbol id="logo">`: corazón con pulso sobre degradé verde azulado), en el encabezado y la pantalla de inicio. Sin dibujos en pestañas ni en Control / Intercurrencia / Apto (íconos de línea del sprite). Los logos viejos (niño rompecabezas, figura collage) se quitaron.
@@ -109,7 +110,14 @@ App de Gonzalo Gabriel Pereira (pediatra) para escribir evoluciones en la histor
 ## Qué sigue
 **Desde el 09/11/2026 la lista de trabajo es MEJORAS_100.md** (100 mejoras pedidas por Gonzalo, en orden; la tarea diaria resuelve todas las que pueda por día y las tacha ahí). El backlog de abajo quedó incorporado a esa lista y se conserva solo como referencia (tiene notas útiles, por ejemplo dónde buscar la tabla del Pulmonary Score).
 
-### Propuesta de nueva tanda (20/11/2026, sin implementar — a aprobar por Gonzalo)
+### Las 100 quedaron cerradas (31/12/2026): propuesta de nueva tanda, sin implementar — a aprobar por Gonzalo
+Orden sugerido:
+- A. Revisión de fin de año (hoy es el cambio a 2027): confirmar el Calendario de Vacunación vigente en 2027 (la app dice 2026), actualizar la fecha de inicio de la campaña antigripal (escrita en el texto) y revisar las fuentes con más años.
+- B. Trabajar la sección «Pendiente de revisión médica» con Gonzalo y corregir lo que marque.
+- C. Destrabar los [!] a medida que Gonzalo pase referencias o decisiones (8, 22, 23, 33, 35, 37-39, 47, 52-54, 79, 98).
+- D. Las ideas de abajo (propuestas el 20/11), que no suman contenido clínico.
+
+Propuesta del 20/11/2026:
 Las 100 están resueltas o bloqueadas; lo que queda necesita fuentes oficiales hoy inaccesibles. Ideas que **no suman contenido clínico nuevo** (o usan solo lo ya cargado en la app):
 1. Buscador global (Ctrl+K ampliado) que abra también frases, plantillas, calculadoras y vacunas.
 2. Ordenar y fijar «Mis frases» y «Mis plantillas» (arrastrar, fijar arriba, duplicar).
@@ -163,6 +171,7 @@ Al aprobar, la primera sería la 1.
 - (v1.4.1) Resuelto el desborde horizontal en celular. En ≤600 px las pestañas se deslizan horizontalmente y la barra inferior muestra «Ver», «Receta» y COPIAR sin el texto chico.
 
 ## Pendiente de revisión médica (Gonzalo)
+- (v1.9.18, 31/12/2026, ítem 81) Calculadora de déficit de líquidos. Fuente leída hoy: Hospital Garrahan, «Hidratación endovenosa», MIP año octavo, 2014, cuadro 3 («elaborado por los autores») y ejemplo de la p. 27. Es material de formación, no consenso SAP/MSAL. Revisar: (1) el texto no define hasta qué edad es «lactante»: la app no lo elige sola; (2) los cortes compartidos (5 y 10 %, 3 y 7 %) los puse en «moderada»; (3) con peso previo, el % se calcula sobre el peso previo y los ml son la diferencia de pesos (1 kg = 1000 ml); (4) el rechazo de diferencias > 30 % es un control de carga mío; (5) no se suma con el mantenimiento ni las pérdidas concurrentes.
 - (v1.9.17, 30/12/2026, ítem 71) Revisar la redacción del mensaje a la familia (es propia, sin contenido clínico nuevo; probá unos cuadros en «Mensaje para la familia»). Decisiones: (1) no se envían las notas internas (notificación, registro de la ingesta, técnica de extracción o sutura, alternativas por alergia); (2) «Medidas higiénico-dietéticas» se omite; (3) el diazepam va sin mg/kg, «en la dosis que les dijo» (la HC lo conserva); (4) «No indicar amoxicilina… (exantema en hasta el 80 %)» sale como «pueden causar un sarpullido»; (5) sin peso, las dosis salen en mg/kg y hay un aviso en pantalla.
 - (30/12/2026) Observado al reescribir, sin cambiarlo: CVAS y broncoespasmo indican «Posición semisentada para dormir», sin límite de edad. En lactantes puede chocar con el sueño seguro (boca arriba, superficie plana; hojas de la app, SAP 2025). Decidí si se quita o se limita por edad.
 - (v1.9.16, ítem 60) Tarjeta «Grupos de riesgo» (Vacunas): revisar la lista de condiciones y los esquemas por edad. Fuentes: antigripal, argentina.gob.ar/salud/vacunas/antigripal (2026) y Guía de vigilancia IRA 2024 (2 dosis en menores de 9 años sin 2 previas; el BEN 802 de 2026 dice «dosis anual» para riesgo sin aclarar la primera vez: confirmar con los lineamientos 2026); neumococo, Lineamientos VCN20 2024 y transición 26/02/2025; meningococo, MSAL «Huéspedes especiales» 2020 (tablas copiadas de SAP, Actualización en vacunas 2025, pp. 101-102; esa tabla es para MenACWY-CRM y el texto dice que TT es similar; el refuerzo de MenB en 3-5 meses difiere de la tabla general de Bexsero del mismo libro: se usó la del Ministerio); VPH 3 dosis en inmunocompromiso, mismo libro.
@@ -261,6 +270,7 @@ Al aprobar, la primera sería la 1.
 - v1.4.59 Superficie corporal: fórmula de Mosteller RD, «Simplified calculation of body-surface area», N Engl J Med 1987;317:1098 (PMID 3657876), confirmada por búsqueda web (no pude abrir el artículo original); verificado con 170 cm y 70 kg = 1,82 m².
 
 ## Historial
+- 1.9.18 (31/12/2026) — Ítem 81: déficit de líquidos en Calculadoras. Con esto las 100 quedan resueltas o bloqueadas. Autodiagnóstico 2304 comprobaciones sin fallas; control e intercurrencia en ambos sexos × 7 edades sin «undefined», «NaN» ni «{»; sin errores de consola ni desborde a 1440 y 390 px.
 - 1.9.17 (30/12/2026) — Ítem 71: mensaje para la familia en lenguaje llano. Era el primer [~] y las corridas del 28 y 29/12 lo habían salteado. Autodiagnóstico 2299 comprobaciones sin fallas; 2640 combinaciones (cuadros × 3 modos × 2 sexos × 7 edades y una sin peso) sin «undefined», «NaN» ni «{», con el texto de la HC idéntico al de v1.9.16; sin errores de consola ni desborde a 1440 y 390 px.
 - 1.9.16 (29/12/2026) — Ítem 60: recordatorio de vacunas para grupos de riesgo. Acceso web OK a argentina.gob.ar y sap.org.ar; buenosaires.gob.ar bloqueado. Playwright 279 combinaciones por ancho (1440 y 390), ambos sexos, sin errores; autodiagnóstico 1551 sin fallas.
 - 1.9.15 (28/12/2026) — Ítem 59: plan de recupero de vacunas. El ítem 54 pasa a [!] (sin tablas numéricas de la SAP). Autodiagnóstico 1551 comprobaciones sin fallas; 84 planes (2 sexos × 7 edades × 3 carnets × 2 marcas) sin «undefined», «NaN» ni «{»; sin errores de consola ni desborde a 1440 y 390 px.
