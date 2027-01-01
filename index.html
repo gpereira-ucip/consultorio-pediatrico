@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.9.18 (2026-12-31) — antes 1.9.17 (2026-12-30)
+  VERSION: 1.9.19 (2027-01-01) — antes 1.9.18 (2026-12-31)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.9.19 — Condiciones preexistentes: síndrome de Turner, con seguimiento por edad, botones «+ estudios» y signos de alarma (guía internacional 2024).
   1.9.18 — Calculadoras: «Déficit de líquidos» en la deshidratación, por peso previo, % estimado o grado clínico (Hospital Garrahan, 2014).
   1.9.17 — El mensaje para la familia (Intercurrencia) sale en lenguaje llano: indicaciones, pautas de alarma, reposo y control sin abreviaturas ni tecnicismos. La historia clínica no cambia.
   1.9.16 — Vacunas: tarjeta «Grupos de riesgo»: tildás las condiciones del paciente y muestra qué corresponde de antigripal, neumococo, meningococo ACYW y B y VPH según la edad (Ministerio de Salud y SAP). Solo en pantalla.
@@ -1454,7 +1455,7 @@ html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
 
 <script>
 "use strict";
-const VERSION = "1.9.18";
+const VERSION = "1.9.19";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -4267,6 +4268,7 @@ const BIBLIO = [
  {t:"int", c:"Blount JP, Bowman R, Dias MS, et al. Neurosurgery guidelines for the care of people with spina bifida. J Pediatr Rehabil Med. 2020;13(4):467-77. doi:10.3233/PRM-200782", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC7838965/", uso:"Condiciones preexistentes: mielomeningocele (válvula, Chiari II, médula anclada)", v:"1.9.0", o:""},
  {t:"int", c:"Óskarsdóttir S, Boot E, Crowley TB, et al. Updated clinical practice recommendations for managing children with 22q11.2 deletion syndrome. Genet Med. 2023;25(3):100338. doi:10.1016/j.gim.2022.11.006", u:"https://doi.org/10.1016/j.gim.2022.11.006", uso:"Condiciones preexistentes: deleción 22q11.2", v:"1.9.0", o:""},
  {t:"int", c:"Morris CA, Braddock SR; AAP Council on Genetics. Health care supervision for children with Williams syndrome. Pediatrics. 2020;145(2):e20193761. doi:10.1542/peds.2019-3761", u:"https://doi.org/10.1542/peds.2019-3761", uso:"Condiciones preexistentes: síndrome de Williams", v:"1.9.0", o:""},
+ {t:"int", c:"Gravholt CH, Andersen NH, Christin-Maitre S, et al. Clinical practice guidelines for the care of girls and women with Turner syndrome: proceedings from the 2023 Aarhus International Turner Syndrome Meeting. Eur J Endocrinol. 2024;190(6):G53-G151. doi:10.1093/ejendo/lvae050", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11759048/", uso:"Condiciones preexistentes: síndrome de Turner", v:"1.9.19", o:"Guía internacional; verificada el 01/01/2027."},
  {t:"int", c:"Miller DT, Freedenberg D, Schorry E, et al. Health supervision for children with neurofibromatosis type 1. Pediatrics. 2019;143(5):e20190660. doi:10.1542/peds.2019-0660", u:"https://doi.org/10.1542/peds.2019-0660", uso:"Condiciones preexistentes: neurofibromatosis tipo 1", v:"1.9.0", o:""},
  /* Fuentes de cuadros de intercurrencia (banderas rojas, derivación y dosis), cada una leída al cargarla (detalle en PROYECTO.md). */
  {t:"sap", g:1, c:"Sociedad Argentina de Pediatría, Comité Nacional de Neumonología y otros. Recomendaciones para el manejo de las infecciones respiratorias agudas bajas en menores de 2 años. Actualización 2021. Arch Argent Pediatr. 2021;119(4):S171-S197.", u:"https://www.sap.org.ar/storage/app/media/pdf/consensos_consenso-irab-2021-121.pdf", uso:"Neumonía, CVAS, rinofaringitis y bronquiolitis: banderas rojas e internación", v:"1.5.12", o:"Aplica a menores de 2 años; la app lo aclara en pantalla."},
@@ -5406,7 +5408,8 @@ $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(tr
    - Mielomeningocele: Spina Bifida Association, Guidelines for the Care of People with Spina Bifida (4.ª ed., 2018; urología actualizada 2023) y Blount JP y col., Neurosurgery guidelines, J Pediatr Rehabil Med 2020;13(4):467-77.
    - 22q11.2: Óskarsdóttir S y col., Genet Med 2023;25(3):100338.
    - Williams: Morris CA, Braddock SR, AAP, Pediatrics 2020;145(2):e20193761.
-   - NF1: Miller DT y col., AAP, Pediatrics 2019;143(5):e20190660. */
+   - NF1: Miller DT y col., AAP, Pediatrics 2019;143(5):e20190660.
+   - Turner (verificada el 01/01/2027): Gravholt CH y col., Eur J Endocrinol 2024;190(6):G53-G151. */
 (function(){
   const COND=[
     {k:"sd", n:"Síndrome de Down"},
@@ -5467,6 +5470,44 @@ $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(tr
         {min:0,max:999, t:"Pérdida de visión, pubertad precoz o crecimiento acelerado: resonancia de cerebro y endocrinología"},
         {min:0,max:999, t:"Neurofibroma plexiforme con dolor, crecimiento rápido o consistencia más dura: derivar"},
         {min:0,max:999, t:"Convulsiones, déficit focal o signos de hipertensión endocraneana; incurvación anterior de la tibia: Rx y ortopedia"}]},
+    {k:"turner", n:"Síndrome de Turner", f:"Gravholt y col., Eur J Endocrinol 2024;190(6):G53-G151 (guía internacional; no hay consenso argentino cargado)", v:"01/01/2027",
+      it:[
+        {min:0,max:1, t:"Antes del alta: ecocardiograma (entre el 2.º y 3.er día de vida, antes si se sospecha cardiopatía), ecografía renal, y examen de caderas y linfedema", e:"ecocardiograma y ecografía renal"},
+        {min:0,max:1, t:"Glucemia antes de las tomas en las primeras 48 horas; euglucemia antes del alta", e:"glucemia"},
+        {min:0,max:12, t:"Controlar dificultades de alimentación y poco aumento de peso; hitos motores y desarrollo cada 3 meses"},
+        {min:0,max:999, t:"Al diagnóstico: ecocardiograma (con origen de las coronarias), ECG y ecografía renal", e:"ecocardiograma, ECG y ecografía renal"},
+        {min:0,max:999, t:"Resonancia cardiovascular inicial: puede diferirse hasta poder hacerla sin anestesia general (si el ecocardiograma ve bien corazón y aorta y no hay síntomas); en adolescentes recién diagnosticadas, idealmente dentro de los 12 meses", e:"resonancia cardiovascular"},
+        {min:108,max:144, t:"Ecocardiograma entre los 9 y 11 años si el estudio inicial no mostró enfermedad cardiovascular significativa", e:"ecocardiograma"},
+        {min:0,max:999, t:"Presión arterial al menos una vez por año (preferentemente con monitoreo ambulatorio)"},
+        {min:60,max:999, t:"Perfil lipídico (a más tardar a la edad de la pesquisa habitual) y luego cada 3 años", e:"perfil lipídico"},
+        {min:24,max:216, t:"Talla baja, velocidad baja o en descenso, o talla baja probable: endocrinología para hormona de crecimiento (se puede indicar desde los 2 años, mientras las epífisis estén abiertas); en tratamiento, talla cada 6 meses e IGF-I anual"},
+        {min:96,max:156, t:"LH, FSH y hormona antimülleriana a los 8-9 años y anual hasta los 11-12 (derivación oportuna para preservar fertilidad)", e:"LH, FSH y hormona antimülleriana"},
+        {min:132,max:216, t:"Pubertad: con FSH alta en al menos 2 determinaciones seguidas, reemplazo estrogénico en dosis baja entre los 11 y 12 años (endocrinología)"},
+        {min:24,max:999, t:"TSH cada 1 a 2 años desde los 2 años (anticuerpos antitiroideos si está alta)", e:"TSH"},
+        {min:24,max:999, t:"Celiaquía: antitransglutaminasa IgA con IgA total desde los 2 años, cada 2 a 5 años (antes si hay síntomas)", e:"antitransglutaminasa IgA e IgA total"},
+        {min:0,max:120, t:"Hepatograma (ALT como mínimo) durante la infancia", e:"ALT"},
+        {min:120,max:999, t:"ALT cada 1 a 2 años desde los 10", e:"ALT"},
+        {min:120,max:999, t:"Glucemia en ayunas o HbA1c cada 1 a 2 años desde los 10 a 12 años (antes si hay síntomas)", e:"glucemia en ayunas o HbA1c"},
+        {min:144,max:999, t:"Hemograma cada 1 a 2 años en la adolescencia", e:"hemograma"},
+        {min:108,max:999, t:"25-OH vitamina D entre los 9 y 11 años y luego cada 2 a 3 años", e:"25-OH vitamina D"},
+        {min:168,max:999, t:"Densitometría (DXA) al terminar el crecimiento, antes de los 21 años", e:"densitometría ósea (DXA)"},
+        {min:0,max:999, t:"Oftalmología completa entre los 6 y 12 meses (o al diagnóstico si es mayor); repetir si fue anormal o aparecen síntomas", e:"control oftalmológico"},
+        {min:0,max:12, t:"Audición: completar la pesquisa neonatal", e:"pesquisa auditiva"},
+        {min:12,max:999, t:"Audiometría acorde a la edad cada 2 a 3 años (desde que pueda hacerse, al año o 2) y ante sospecha de hipoacusia", e:"audiometría"},
+        {min:0,max:72, t:"Timpanometría anual hasta los 5 años, si está disponible", e:"timpanometría"},
+        {min:0,max:999, t:"Otoscopia anual y con síntomas; otitis media aguda: tratar como paciente de alto riesgo y reexaminar hasta la resolución"},
+        {min:0,max:999, t:"Escoliosis: examen al diagnóstico y al menos anual hasta la madurez esquelética; ortopedia (genu valgo, deformidad de Madelung)"},
+        {min:0,max:999, t:"Piel anual, linfedema y trastornos respiratorios del sueño (ronquidos, apneas)"},
+        {min:6,max:999, t:"Odontología al menos anual desde el primer diente; ortodoncia tras la erupción de los permanentes"},
+        {min:0,max:999, t:"Agenesia renal, hipoplasia bilateral o riñón en herradura: orina anual (proteinuria)"},
+        {min:12,max:60, t:"Desarrollo: vigilancia anual de hitos motores y del desarrollo"},
+        {min:60,max:999, t:"Pesquisa anual de aprendizaje, atención y funciones ejecutivas, ansiedad y ánimo, y cognición social"},
+        {min:144,max:999, t:"Transición a la atención de adultos planificada; consejería sobre salud sexual"},
+        {min:0,max:999, t:"Material del cromosoma Y en el cariotipo o FISH: decisión individualizada sobre gonadectomía (riesgo de gonadoblastoma)"}],
+      al:[
+        {min:0,max:999, t:"Dolor de pecho, cuello, hombro, espalda o flanco, sobre todo si es súbito e intenso: guardia ya (disección aórtica; más riesgo con aorta dilatada o aorta bicúspide)"},
+        {min:0,max:999, t:"Dolor de pecho nuevo, a cualquier edad: evaluación por cardiología"},
+        {min:0,max:48, t:"Síntomas de hipoglucemia en los primeros años"}]},
     {k:"prem", n:"Prematurez"}
   ];
   let sel=new Set();
@@ -5480,7 +5521,7 @@ $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(tr
     COND.filter(c=>sel.has(c.k) && c.it).forEach(c=>{
       const v=c.it.filter(x=>mm===null || (mm>=x.min && mm<x.max)), a=(c.al||[]).filter(x=>mm===null || (mm>=x.min && mm<x.max));
       h+=`<section class="cond-p"><h3 class="cond-t">${c.n}: seguimiento para la edad</h3><ul class="cond-l">`+v.map(x=>`<li><span>${x.t}</span>${x.e? `<button type="button" class="btn sec sm" data-cest="${x.e}">+ estudios</button>`:""}</li>`).join("")+`</ul>`+
-        (a.length? `<div class="cond-al"><b>Signos de alarma</b><ul>${a.map(x=>"<li>"+x.t+"</li>").join("")}</ul></div>`:"")+`<div class="hint">Fuente: ${c.f}. Verificado el 11/12/2026.</div></section>`; });
+        (a.length? `<div class="cond-al"><b>Signos de alarma</b><ul>${a.map(x=>"<li>"+x.t+"</li>").join("")}</ul></div>`:"")+`<div class="hint">${c.k==="turner" && S.sexo==="v"? "Atención: la guía se refiere a niñas y mujeres; revisá el sexo cargado. " : ""}Fuente: ${c.f}. Verificado el ${c.v||"11/12/2026"}.</div></section>`; });
     if(sel.has("prem")){ const eg=$("eg")? parseFloat($("eg").value) : NaN;
       h+=`<section class="cond-p"><h3 class="cond-t">Prematurez</h3><p class="hint" style="margin:0">${eg && eg<37? "El seguimiento del prematuro está abierto más arriba (edad corregida, pesquisas de retinopatía, audición, anemia y neurodesarrollo)." : "Cargá la edad gestacional al nacer en la ficha del paciente (EG al nacer): se abre el seguimiento del prematuro con edad corregida y pesquisas."}</p></section>`; }
     if(B._h!==h){ B.innerHTML=h; B._h=h; }

@@ -134,10 +134,10 @@ Todo contenido clínico nuevo va con fuente oficial (SAP, MSAL, Garrahan, OMS) y
 - [x] «Acerca de»: autor, método, límites, privacidad.
 - [x] Neurodesarrollo de 2 meses a 5 años en 4 áreas (CDC 2022).
 - [x] Hoja de lactancia (MSAL/Hospital Posadas).
-- [ ] Pendiente de Gonzalo: confirmar Manual Breve SAP (edición), cotejar cronograma MSAL 2025, libro verde SAP 4.ª ed. 2021, INTERGROWTH vs Fenton, PALS vs Garrahan.
+- [!] Pendiente de Gonzalo: confirmar Manual Breve SAP (edición), cotejar cronograma MSAL 2025, libro verde SAP 4.ª ed. 2021, INTERGROWTH vs Fenton, PALS vs Garrahan.
 
 ## Pedido de Gonzalo del 11/12/2026 (v1.9.0)
 - [x] Rediseño visual completo (no solo pantallas nuevas).
 - [x] Neurodesarrollo siempre desplegado, sin «acorde a edad» escondido.
 - [x] «Condiciones preexistentes»: Down (AAP 2022 + SAP 2008), mielomeningocele, 22q11.2, Williams, NF1, prematurez.
-- [ ] Sumar Turner, X frágil, acondroplasia, Prader-Willi y parálisis cerebral, cada uno con guía verificada.
+- [~] Sumar Turner, X frágil, acondroplasia, Prader-Willi y parálisis cerebral, cada uno con guía verificada. Hecho: Turner (v1.9.19, 01/01/2027; Gravholt y col. 2024). Falta: X frágil, acondroplasia, Prader-Willi y parálisis cerebral (uno por corrida).
