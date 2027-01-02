@@ -18,10 +18,11 @@
   Autor: Dr. Gonzalo Gabriel Pereira
   Fuentes: Plantillas propias de evoluciones e HC; Manual Breve para la Supervisión de la Salud (SAP);
            Recomendaciones para el control en salud hasta los 6 años (MSAL 2018); Calendario Nacional de Vacunación 2026 (MSAL).
-  VERSION: 1.9.19 (2027-01-01) — antes 1.9.18 (2026-12-31)
+  VERSION: 1.9.20 (2027-01-02) — antes 1.9.19 (2027-01-01)
 
   BACKLOG: ver MEJORAS_100.md en el repositorio.
   CHANGELOG:
+  1.9.20 — Condiciones preexistentes: síndrome X frágil, con seguimiento por edad y signos de alarma (a partir de revisiones de 2016 y 2017, no de una guía).
   1.9.19 — Condiciones preexistentes: síndrome de Turner, con seguimiento por edad, botones «+ estudios» y signos de alarma (guía internacional 2024).
   1.9.18 — Calculadoras: «Déficit de líquidos» en la deshidratación, por peso previo, % estimado o grado clínico (Hospital Garrahan, 2014).
   1.9.17 — El mensaje para la familia (Intercurrencia) sale en lenguaje llano: indicaciones, pautas de alarma, reposo y control sin abreviaturas ni tecnicismos. La historia clínica no cambia.
@@ -1455,7 +1456,7 @@ html[data-tema="oscuro"] .cond-al{background:#2a1714;border-color:#5a2c25}
 
 <script>
 "use strict";
-const VERSION = "1.9.19";
+const VERSION = "1.9.20";
 const $ = id => document.getElementById(id);
 const S = { sexo:"", tab:"control", iModo:"ini", vFmt:"junta", doc:"rp" };
 
@@ -4269,6 +4270,8 @@ const BIBLIO = [
  {t:"int", c:"Óskarsdóttir S, Boot E, Crowley TB, et al. Updated clinical practice recommendations for managing children with 22q11.2 deletion syndrome. Genet Med. 2023;25(3):100338. doi:10.1016/j.gim.2022.11.006", u:"https://doi.org/10.1016/j.gim.2022.11.006", uso:"Condiciones preexistentes: deleción 22q11.2", v:"1.9.0", o:""},
  {t:"int", c:"Morris CA, Braddock SR; AAP Council on Genetics. Health care supervision for children with Williams syndrome. Pediatrics. 2020;145(2):e20193761. doi:10.1542/peds.2019-3761", u:"https://doi.org/10.1542/peds.2019-3761", uso:"Condiciones preexistentes: síndrome de Williams", v:"1.9.0", o:""},
  {t:"int", c:"Gravholt CH, Andersen NH, Christin-Maitre S, et al. Clinical practice guidelines for the care of girls and women with Turner syndrome: proceedings from the 2023 Aarhus International Turner Syndrome Meeting. Eur J Endocrinol. 2024;190(6):G53-G151. doi:10.1093/ejendo/lvae050", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11759048/", uso:"Condiciones preexistentes: síndrome de Turner", v:"1.9.19", o:"Guía internacional; verificada el 01/01/2027."},
+ {t:"int", c:"Lozano R, Azarang A, Wilaisakditipakorn T, Hagerman RJ. Fragile X syndrome: a review of clinical management. Intractable Rare Dis Res. 2016;5(3):145-157. doi:10.5582/irdr.2016.01048", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4995426/", uso:"Condiciones preexistentes: síndrome X frágil", v:"1.9.20", o:"Revisión, no guía. Pendiente de cotejar con el informe de la AAP (Hersh y Saul, Pediatrics 2011;127(5):994-1006), que no se pudo leer."},
+ {t:"int", c:"Raspa M, Wheeler AC, Riley C. Public health literature review of fragile X syndrome. Pediatrics. 2017;139(Suppl 3):S153-S171. doi:10.1542/peds.2016-1159C", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC5621610/", uso:"Condiciones preexistentes: síndrome X frágil (ortopedia y asesoramiento genético)", v:"1.9.20", o:"Revisión, no guía."},
  {t:"int", c:"Miller DT, Freedenberg D, Schorry E, et al. Health supervision for children with neurofibromatosis type 1. Pediatrics. 2019;143(5):e20190660. doi:10.1542/peds.2019-0660", u:"https://doi.org/10.1542/peds.2019-0660", uso:"Condiciones preexistentes: neurofibromatosis tipo 1", v:"1.9.0", o:""},
  /* Fuentes de cuadros de intercurrencia (banderas rojas, derivación y dosis), cada una leída al cargarla (detalle en PROYECTO.md). */
  {t:"sap", g:1, c:"Sociedad Argentina de Pediatría, Comité Nacional de Neumonología y otros. Recomendaciones para el manejo de las infecciones respiratorias agudas bajas en menores de 2 años. Actualización 2021. Arch Argent Pediatr. 2021;119(4):S171-S197.", u:"https://www.sap.org.ar/storage/app/media/pdf/consensos_consenso-irab-2021-121.pdf", uso:"Neumonía, CVAS, rinofaringitis y bronquiolitis: banderas rojas e internación", v:"1.5.12", o:"Aplica a menores de 2 años; la app lo aclara en pantalla."},
@@ -5409,7 +5412,8 @@ $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(tr
    - 22q11.2: Óskarsdóttir S y col., Genet Med 2023;25(3):100338.
    - Williams: Morris CA, Braddock SR, AAP, Pediatrics 2020;145(2):e20193761.
    - NF1: Miller DT y col., AAP, Pediatrics 2019;143(5):e20190660.
-   - Turner (verificada el 01/01/2027): Gravholt CH y col., Eur J Endocrinol 2024;190(6):G53-G151. */
+   - Turner (verificada el 01/01/2027): Gravholt CH y col., Eur J Endocrinol 2024;190(6):G53-G151.
+   - X frágil (leídas el 02/01/2027; revisiones, no guías): Lozano R y col., Intractable Rare Dis Res 2016;5(3):145-157 (PMC4995426) y Raspa M y col., Pediatrics 2017;139(Suppl 3):S153-S171 (PMC5621610). */
 (function(){
   const COND=[
     {k:"sd", n:"Síndrome de Down"},
@@ -5508,6 +5512,25 @@ $("bkSumar").onclick=()=>bkAplicar(false); $("bkReemp").onclick=()=>bkAplicar(tr
         {min:0,max:999, t:"Dolor de pecho, cuello, hombro, espalda o flanco, sobre todo si es súbito e intenso: guardia ya (disección aórtica; más riesgo con aorta dilatada o aorta bicúspide)"},
         {min:0,max:999, t:"Dolor de pecho nuevo, a cualquier edad: evaluación por cardiología"},
         {min:0,max:48, t:"Síntomas de hipoglucemia en los primeros años"}]},
+    {k:"fx", n:"Síndrome X frágil", f:"Lozano R y col., Intractable Rare Dis Res 2016;5(3):145-157, y Raspa M y col., Pediatrics 2017;139(Supl 3):S153 (revisiones, no guías; no se pudo leer el informe de la AAP de 2011)", v:"02/01/2027",
+      it:[
+        {min:0,max:999, t:"Peso, talla y perímetro cefálico en cada control (el PC suele estar por encima del percentilo 50); vigilar tanto el mal progreso de peso como el sobrepeso"},
+        {min:0,max:999, t:"Oídos: la otitis media es muy frecuente. Otoscopia ante fiebre, vómitos, cefalea o cambios de conducta o de sueño; si recurre, ORL (umbral bajo para tubos de ventilación)"},
+        {min:0,max:999, t:"Vacunas antineumocócica y antigripal; evitar el humo de tabaco"},
+        {min:0,max:999, t:"Oftalmología: examen completo a más tardar a los 4 años, o antes si hay estrabismo", e:"control oftalmológico"},
+        {min:0,max:999, t:"Corazón: auscultar con atención en cada control anual (prolapso mitral, dilatación de la raíz aórtica); ante soplo o clic, cardiología con ecocardiograma"},
+        {min:0,max:999, t:"Sueño: preguntar en cada consulta (por ejemplo, si tarda más de 30 minutos en dormirse)"},
+        {min:0,max:999, t:"Apnea obstructiva: preguntar por ronquido fuerte, pausas, despertares con ahogo, enuresis o somnolencia diurna; si están, polisomnografía"},
+        {min:0,max:999, t:"Digestivo: reflujo y constipación; el umbral de dolor es alto y el dolor abdominal puede pasar inadvertido. Con mal progreso, gastroenterología y nutrición"},
+        {min:9,max:72, t:"Esfínteres: conversarlo alrededor del año; suele lograrse varios años más tarde. Empezar según la madurez, sin retos ni castigos"},
+        {min:0,max:72, t:"Terapia ocupacional (integración sensorial), fonoaudiología y kinesiología, con trabajo en equipo junto a psicología y la escuela"},
+        {min:0,max:999, t:"Desarrollo y conducta: son frecuentes la discapacidad intelectual, el trastorno del espectro autista, la ansiedad y el déficit de atención"},
+        {min:12,max:999, t:"Ortopedia: hiperlaxitud, pie plano y escoliosis son más frecuentes; examinar columna y pies"},
+        {min:24,max:216, t:"Tics: descartar causas secundarias (algunos fármacos); tratar solo los graves"},
+        {min:0,max:999, t:"Asesoramiento genético para la familia (portadores de la premutación)"},
+        {min:0,max:999, t:"Precauciones: la revisión aconseja evitar la fórmula de soja en niños pequeños. Si hay que indicar anticonvulsivantes, definirlo con neurología (fenobarbital y gabapentina pueden empeorar la conducta; la fenitoína agranda las encías)"}],
+      al:[
+        {min:0,max:999, t:"Posibles convulsiones: mirada fija, conductas o gestos inexplicables, vómitos nocturnos, regresión, cambios de lenguaje o conducta, sueño muy alterado: EEG en vigilia y sueño y neurología"}]},
     {k:"prem", n:"Prematurez"}
   ];
   let sel=new Set();

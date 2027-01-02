@@ -140,4 +140,4 @@ Todo contenido clínico nuevo va con fuente oficial (SAP, MSAL, Garrahan, OMS) y
 - [x] Rediseño visual completo (no solo pantallas nuevas).
 - [x] Neurodesarrollo siempre desplegado, sin «acorde a edad» escondido.
 - [x] «Condiciones preexistentes»: Down (AAP 2022 + SAP 2008), mielomeningocele, 22q11.2, Williams, NF1, prematurez.
-- [~] Sumar Turner, X frágil, acondroplasia, Prader-Willi y parálisis cerebral, cada uno con guía verificada. Hecho: Turner (v1.9.19, 01/01/2027; Gravholt y col. 2024). Falta: X frágil, acondroplasia, Prader-Willi y parálisis cerebral (uno por corrida).
+- [~] Sumar Turner, X frágil, acondroplasia, Prader-Willi y parálisis cerebral, cada uno con guía verificada. Hecho: Turner (v1.9.19, 01/01/2027; Gravholt y col. 2024) y X frágil (v1.9.20, 02/01/2027; revisiones Lozano 2016 y Raspa 2017, no guías). Falta: acondroplasia, Prader-Willi y parálisis cerebral (uno por corrida).
